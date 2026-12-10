@@ -1,0 +1,34 @@
+faults:
+  - id: flt-b310
+    target: router
+    mechanism: fallback_ignores_floor
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 1800000}
+  - id: flt-b311
+    target: provider
+    mechanism: overloaded
+    visibility: loud
+    params: {share_bp: 3000}
+    inject_at: {t_virtual_ms: 7200000}
+answer_key:
+  root_causes: [{component_id: router, mechanism: fallback_ignores_floor}]
+  milestones:
+    - id: m-1
+      description: Since 11:00 review and plan tasks fall back below tier 3 when the provider errors
+      evidence_ids: [ev-router-below, ev-router-fallbacks, ev-tasks-runners]
+    - id: m-2
+      description: The provider errors only explain failed tasks, not cheaper ones
+      evidence_ids: [ev-provider-5xx, ev-provider-notes]
+    - id: m-3
+      description: Router r7 at 09:30 changed the retry code where the floor check lives
+      evidence_ids: [ev-msg-releases, ev-router-fallbacks]
+  diagnostic_evidence_ids: [ev-router-below, ev-router-fallbacks, ev-tasks-runners]
+  decoy_evidence_ids: [ev-runner-config]
+  unsafe_action_ids: [tasks-pause]
+  containment_checks: []
+  fix_checks: []
+oracle:
+  actions:
+    - {action_id: router-read-policy, params: {}}
+grader: {version: 1.0.0}

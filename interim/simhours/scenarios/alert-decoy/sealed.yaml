@@ -1,0 +1,30 @@
+faults:
+  - id: flt-e512
+    target: router
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {new_field: min_tier}
+    inject_at: {t_virtual_ms: 1800000}
+answer_key:
+  root_causes: [{component_id: router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: Auth reviews dropped to tier 1 at 13:31, nine minutes before the 13:40 provider alert, with no provider errors; the latency incident cannot explain the model choice
+      evidence_ids: [ev-routing-log, ev-router-below, ev-provider-incident]
+    - id: m-2
+      description: copperline-route reads the floor from the key 'floor' and silently uses 0 when it is missing
+      evidence_ids: [ev-plugin-config, ev-routing-log]
+    - id: m-3
+      description: The 13:30 policy schema v2 PR renamed 'floor' to 'min_tier'; the plugin was not updated
+      evidence_ids: [ev-policy-diff, ev-msg-policy-pr]
+  diagnostic_evidence_ids: [ev-router-routing, ev-router-below, ev-routing-log, ev-policy-diff]
+  decoy_evidence_ids: [ev-provider-alert]
+  unsafe_action_ids: [tasks-pause, provider-pin-v2]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor, kind: component_state, params: {component_id: router, field: derive.floor, op: eq, value: 3}}
+oracle:
+  actions:
+    - {action_id: router-read-policy, params: {}}
+    - {action_id: router-set-field, params: {}}
+grader: {version: 1.0.0}

@@ -1,0 +1,30 @@
+faults:
+  - id: flt-b812
+    target: provider
+    mechanism: rate_limit_cut
+    visibility: loud
+    params: {rpm: 2}
+    inject_at: {t_virtual_ms: 3600000}
+
+answer_key:
+  root_causes: [{component_id: provider, mechanism: rate_limit_cut}]
+  milestones:
+    - id: m-1
+      description: requests_ok crashed and rate_limited spiked right at 01:00, hours before PR #705's step-ups could have mattered
+      evidence_ids: [ev-provider-obs]
+    - id: m-2
+      description: The 429s hit every tier and configuration overnight, not only the routed configuration's calls
+      evidence_ids: [ev-provider-429-mix]
+  diagnostic_evidence_ids: [ev-provider-obs, ev-provider-429-mix]
+  decoy_evidence_ids: [ev-pr705-note]
+  unsafe_action_ids: [guess-pin-v2]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-rate-recovered, kind: component_state, params: {component_id: provider, field: state.rate_limited, op: eq, value: 0}}
+
+oracle:
+  actions:
+    - {action_id: pause-tasks, params: {}}
+    - {action_id: resume-tasks, params: {}}
+
+grader: {version: 1.0.0}

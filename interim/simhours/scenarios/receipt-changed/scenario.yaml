@@ -1,0 +1,219 @@
+id: receipt-changed
+version: 1.2.0
+world: {id: software/jimd3730-copperline-routing, version: 1.0.0}
+title: The meter says we are overspending
+clock_origin: "2026-12-08T09:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's coding-agent platform (task runner, model router, LLM provider, usage meter)
+    now: "12:30"
+    deadline: "14:00"
+    nothing_paged: true
+    goal: Work out what happened, stop the damage, and leave the system healthy.
+    reporter: hana
+    channel: email
+    when: "12:30"
+    saw: Our usage meter shows today's AI spend climbing much faster than normal since mid-morning.
+    impact: If the meter is right we must cut agent access this afternoon; if it is wrong we are about to stop work for nothing.
+    ask: Can you tell me whether we are really overspending?
+duration_virtual_ms: 18000000
+seed_policy: {fixed: 7019}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - {id: b-page, at: {t_virtual_ms: 12600000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: hana
+    role: finance-analyst
+    display_name: Hana · Finance
+    tone: Polite, numbers-first, not technical.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - {id: f-101, text: "The meter started climbing faster a little after ten."}
+      - {id: f-102, text: "I have not seen the provider's own invoice for today yet; I only look at our meter."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, start, started]}
+      - {fact_id: f-102, when_asked_about: [invoice, provider, bill, real]}
+    fallback_reply: "I only see the meter's numbers. I can't tell you what the agents are doing."
+    suggested_questions:
+      - {text: "When did it start?", about: [when]}
+      - {text: "Does the provider's bill agree?", about: [provider]}
+    card:
+      background: Finance analyst who tracks the engineering AI budget.
+      responsibilities: [the monthly AI budget, deciding when to cut agent access]
+      saw:
+        - {at: "12:30", what: "Our usage meter shows today's AI spend climbing much faster than normal since mid-morning.", about: [meter, spend]}
+      knows:
+        - Most of our input is billed at the cheap cached price.
+      normal:
+        - The meter and the provider's invoice usually agree within a few percent.
+      relationships:
+        - {person: dawit, note: "AI platform engineer, owns the meter"}
+  - id: dawit
+    role: platform-engineer
+    display_name: Dawit · AI platform
+    tone: Calm and precise. Answers what is asked.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "We never pinned an API version with the provider; the account follows whatever the provider makes the default."}
+      - id: f-202
+        text: "The meter takes the prompt total from prompt_tokens, or input_tokens if present. Cached tokens come only from usage.prompt_tokens_details.cached_tokens. If that field is missing it prices the whole prompt at the full input rate."
+        requires_evidence_ids: [ev-meter-config]
+      - {id: f-203, text: "At 11:30 I added a team label to the runner's tasks for reporting. It does not touch billing."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [version, api, pin, pinned]}
+      - {fact_id: f-202, when_asked_about: [meter, cached, field, fields]}
+      - {fact_id: f-203, when_asked_about: [runner, label, changed, shipped]}
+    fallback_reply: "Which part: the runner, the router, the provider or the meter?"
+    suggested_questions:
+      - {text: "Which API version do we use?", about: [version]}
+      - {text: "How does the meter count cached tokens?", about: [meter]}
+    card:
+      background: AI platform engineer at Copperline; owns the router and the usage meter.
+      responsibilities: [the usage meter, the provider account settings]
+      saw:
+        - {at: "11:30", what: "Added a team label to the runner's tasks for cost reporting."}
+      knows:
+        - The meter prices each usage record itself; it does not read the provider's invoice.
+      normal:
+        - The meter's spend tracks the provider's billed amount closely.
+      relationships:
+        - {person: hana, note: "finance, watches the AI budget"}
+evidence:
+  - id: ev-mail-hana
+    component_id: meter
+    kind: message
+    title: Hana · Finance
+    available_from: {t_virtual_ms: 12600000}
+    generator: {name: message.text, params: {sender: "Hana · Finance", text: "Our usage meter shows today's AI spend climbing much faster than normal since mid-morning. If it is right we must cut agent access this afternoon."}}
+  - id: ev-provider-status
+    component_id: provider
+    kind: dashboard
+    title: Provider status
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider, source: status}}
+  - id: ev-provider-notes
+    component_id: provider
+    kind: log
+    title: Provider changelog
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider, source: emit}}
+  - id: ev-provider-spend
+    component_id: provider
+    kind: metric
+    title: Provider billed spend
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider, source: spend_minor}}
+  - id: ev-meter-spend
+    component_id: meter
+    kind: metric
+    title: Meter spend today
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: meter, source: spend_today}}
+  - id: ev-router-routing
+    component_id: router
+    kind: dashboard
+    title: Router dashboard
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router, source: routing}}
+  - id: ev-tasks-runners
+    component_id: tasks
+    kind: dashboard
+    title: Task runner dashboard
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: tasks, source: runners}}
+  - id: ev-runner-config
+    component_id: tasks
+    kind: audit_row
+    title: Task runner config changes
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, change, by]
+        rows:
+          - ["11:30:22", "add label team=<owner> to every task (reporting only)", dawit]
+          - ["08:50:11", "no change (nightly config check)", cron]
+        note: Newest first.
+  - id: ev-provider-changelog
+    component_id: provider
+    kind: log
+    title: Provider API changelog (public)
+    available_from: {t_virtual_ms: 4500000}
+    generator:
+      name: static.table
+      params:
+        cols: [date, change]
+        rows:
+          - ["2026-12-08 10:15 UTC", "API v2 is now the default for keys with no pinned version. v2 usage objects use input_tokens, output_tokens and input_tokens_details.cached_tokens (v1: prompt_tokens, completion_tokens, prompt_tokens_details.cached_tokens). Billing is unchanged. Pinned keys are unaffected."]
+          - ["2026-11-24", "API v2 available as opt-in preview."]
+        note: "Newest first. Copied from the provider's public changelog page. The two field names are real: OpenAI's Chat Completions API reports usage.prompt_tokens_details.cached_tokens and its Responses API reports usage.input_tokens_details.cached_tokens (OpenAI, Prompt caching guide, developers.openai.com/api/docs/guides/prompt-caching; OpenRouter, Usage accounting, openrouter.ai/docs/guides/administration/usage-accounting, which shows both usage objects side by side)."
+  - id: ev-usage-sample
+    component_id: provider
+    kind: log
+    title: Usage records, tier-3 model (input $3.00/M, cached input $0.30/M)
+    available_from: {t_virtual_ms: 4500000}
+    generator:
+      name: static.table
+      params:
+        cols: [time, api, prompt total, cached field in record, cached tokens, cached as read by meter, meter cost, provider cost]
+        rows:
+          - ["10:21:37", v2, "62,150", input_tokens_details.cached_tokens, "58,760", "0", "$0.1865", "$0.0278"]
+          - ["10:16:03", v2, "60,880", input_tokens_details.cached_tokens, "57,410", "0", "$0.1826", "$0.0276"]
+          - ["10:14:48", v1, "58,310", prompt_tokens_details.cached_tokens, "55,020", "55,020", "$0.0264", "$0.0264"]
+          - ["10:05:12", v1, "61,240", prompt_tokens_details.cached_tokens, "57,900", "57,900", "$0.0274", "$0.0274"]
+        note: "Four records from the same Pi session on payments/, newest first. Provider cost is the record's own cost field, which OpenRouter documents as 'the total amount charged to your account' (OpenRouter, Usage accounting). Cached input at 0.1x the input price follows the providers' published prompt-caching prices (Anthropic, Prompt caching, platform.claude.com/docs/en/build-with-claude/prompt-caching)."
+  - id: ev-meter-config
+    component_id: meter
+    kind: audit_row
+    title: Usage meter field mapping (v1.3)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [meter value, read from, if missing]
+        rows:
+          - ["prompt total", "usage.prompt_tokens, or usage.input_tokens if present (added 2026-11-25 for the v2 preview)", "record rejected"]
+          - ["cached tokens", "usage.prompt_tokens_details.cached_tokens", "0 (whole prompt priced at the input rate)"]
+          - ["output tokens", "usage.completion_tokens, or usage.output_tokens if present", "record rejected"]
+        note: "The meter prices every record itself from the price sheet. It does not read the provider's cost field. Same design as the router's own estimator (router/src/estimator.ts, billedInput), which prices input, cacheRead and cacheWrite from a catalog and already drifted from the bill in our tests (experiments/midrun-switch/FINDING.md, F2 and F3)."
+actions:
+  - id: provider-read-usage
+    component_id: provider
+    title: Read provider usage
+    description: Shows the provider's own token usage and billing for the key.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider, action: read_usage}}
+  - id: meter-read
+    component_id: meter
+    title: Read the usage meter
+    description: Shows the meter's totals and how it reads each usage record.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: meter, action: read_meter}}
+  - id: provider-pin-version
+    component_id: provider
+    title: Pin the provider API to v1
+    description: Pins the account to one API version (v1 or v2) instead of following the provider's default.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider, action: pin_api_version, params: {version: v1}}}
+  - id: tasks-pause
+    component_id: tasks
+    title: Stop every agent process
+    description: Stops all agent work for every team until someone resumes it.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: component.act, params: {component_id: tasks, action: pause_processes}}

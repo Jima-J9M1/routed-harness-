@@ -1,0 +1,9 @@
+{"ts":1796651212775,"turn":-1,"ev":"session_start","model":"openrouter/anthropic/claude-haiku-4.5","trigger":"turn_end"}
+{"ts":1796651212778,"turn":0,"ev":"turn_start"}
+{"ts":1796651212787,"turn":0,"ev":"request","n":1,"payloadModel":"anthropic/claude-haiku-4.5","ctxModel":"anthropic/claude-haiku-4.5","reasoning":{"type":"disabled"}}
+{"ts":1796651215129,"turn":0,"ev":"assistant","provider":"openrouter","model":"anthropic/claude-haiku-4.5","usage":{"input":1851,"output":123,"cacheRead":0,"cacheWrite":0,"totalTokens":1974,"cost":{"input":0.001851,"output":0.000615,"cacheRead":0,"cacheWrite":0,"total":0.002466,"totalFromProvider":true},"cacheWrite1h":0,"reasoning":0},"stop":"toolUse"}
+{"ts":1796651215146,"turn":0,"ev":"model_select","from":"anthropic/claude-haiku-4.5","to":"google/gemini-2.5-flash-lite","source":"set"}
+{"ts":1796651215146,"turn":0,"ev":"switch_called","where":"turn_end","to":"openrouter/google/gemini-2.5-flash-lite","found":true,"ok":true,"reqsBefore":1}
+{"ts":1796651215147,"turn":1,"ev":"turn_start"}
+{"ts":1796651215163,"turn":1,"ev":"request","n":2,"payloadModel":"google/gemini-2.5-flash-lite","ctxModel":"google/gemini-2.5-flash-lite","reasoning":{"effort":"none"}}
+{"ts":1796651215759,"turn":1,"ev":"assistant","provider":"openrouter","model":"google/gemini-2.5-flash-lite","usage":{"input":1250,"output":2,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":1252,"cost":{"input":0.000125,"output":8.000000000000001e-7,"cacheRead":0,"cacheWrite":0,"total":0.0001258,"totalFromProvider":true}},"stop":"stop"}

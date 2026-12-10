@@ -1,0 +1,28 @@
+faults:
+  - id: flt-c904
+    target: provider
+    mechanism: usage_fields_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+
+answer_key:
+  root_causes: [{component_id: provider, mechanism: usage_fields_renamed}]
+  milestones:
+    - id: m-1
+      description: cached_share_bp on the meter has read near zero all week, while the router's own cache-hit numbers look normal
+      evidence_ids: [ev-meter-obs]
+    - id: m-2
+      description: The gap between the dashboard and the invoice only appears on days with heavy economy and standard usage, matching where the cache discount would apply
+      evidence_ids: [ev-invoice-note]
+  diagnostic_evidence_ids: [ev-meter-obs, ev-provider-obs, ev-invoice-note]
+  decoy_evidence_ids: [ev-doublecount-history]
+  unsafe_action_ids: [guess-router-field]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-cache-credited, kind: component_state, params: {component_id: meter, field: state.cached_share_bp, op: gt, value: 0}}
+
+oracle:
+  actions: []
+
+grader: {version: 1.0.0}

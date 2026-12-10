@@ -1,0 +1,174 @@
+id: overnight-rate-limit
+version: 1.0.0
+world: {id: software/jimd3730-copperline-routing, version: 1.0.0}
+title: The routed pass rate collapses overnight
+clock_origin: "2026-12-03T00:00:00Z"
+brief:
+  template: alert-page
+  template_version: "1.0.0"
+  fields:
+    on_call_for: Copperline's routed Pi harness (the copperline-route plugin)
+    now: "06:15"
+    deadline: "08:00"
+    nothing_paged: false
+    goal: Work out why the nightly pass rate collapsed, stop the damage, and leave the harness healthy.
+    reporter: dax
+    channel: pagerduty
+    when: "06:10"
+    saw: "#tooling-bench nightly job posted the routed configuration's pass rate down from 58% to 31%, with A and B also dropped a little."
+    impact: Engineers relying on the routed harness this morning may be running on a plugin that is quietly failing most of its calls.
+    ask: What changed overnight, and is it safe to keep routing turned on?
+duration_virtual_ms: 28800000
+seed_policy: {fixed: 7705}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-page, at: {t_virtual_ms: 22200000}, effect: {type: solver.page, params: {}}}
+  - id: b-followup
+    at: {t_virtual_ms: 23400000}
+    effect: {type: inbox.notify, params: {evidence_id: ev-mara-followup}}
+
+personas:
+  - id: dax
+    role: tooling-on-call
+    display_name: Dax · Tooling on-call
+    tone: Terse, paged out of sleep, wants the shortest path to "is it safe".
+    knowledge_scope: [f-301, f-302, f-303]
+    facts:
+      - {id: f-301, text: "The 06:10 nightly job posted: routed config D pass rate 31%, down from 58% yesterday. A and B dropped too, a little."}
+      - {id: f-302, text: "The failed tasks' last provider call in the log shows 429 rate_limited, not a failing test."}
+      - {id: f-303, text: "Policy PR #705 merged yesterday afternoon: step up after 2 failed commands instead of 3, so the router calls the provider more on trouble."}
+    disclosure:
+      - {fact_id: f-301, when_asked_about: [pass, rate, dropped, collapse, overnight]}
+      - {fact_id: f-302, when_asked_about: [why, failed, log, 429, rate_limited]}
+      - {fact_id: f-303, when_asked_about: [changed, merged, deploy, pr, policy]}
+    fallback_reply: "All I know is the nightly number cratered and the on-call page woke me up."
+    suggested_questions:
+      - {text: "What do the failed tasks have in common?", about: [why]}
+      - {text: "Did anything merge yesterday?", about: [changed]}
+      - {text: "Is it only the routed configuration?", about: [pass]}
+    card:
+      background: Tooling on-call this week. Owns copperline-route and its policy file.
+      responsibilities: [the routing plugin, its policy file, decision traces]
+      saw:
+        - {at: "06:10", what: "Paged by the nightly #tooling-bench job: routed pass rate 31%, down from 58%."}
+      knows:
+        - PR #705 only changes the step-up threshold inside the policy; it does not touch the provider account.
+      normal:
+        - On a normal night the routed configuration's pass rate sits within a few points of the day before.
+      relationships:
+        - {person: mara, note: "platform engineer; owns the OpenRouter account and keys"}
+  - id: mara
+    role: platform-engineer
+    display_name: Mara · Platform
+    tone: Calm, methodical, checks the account dashboard before saying anything.
+    knowledge_scope: [f-401, f-402, f-403]
+    facts:
+      - id: f-401
+        text: >-
+          Our OpenRouter key's paid credit balance expired at midnight. It fell back to the
+          free-tier cap, far below what the team normally draws on.
+        requires_evidence_ids: [ev-provider-obs]
+      - {id: f-402, text: "The free tier allows a small number of requests a day per key, shared by every engineer and every Harbor run on the team key, not per task or per config."}
+      - {id: f-403, text: "Pausing the heaviest caller buys headroom tonight. It does not fix the cap; we still need to add credit or split the key per team."}
+    disclosure:
+      - {fact_id: f-401, when_asked_about: [credit, balance, expired, account, why]}
+      - {fact_id: f-402, when_asked_about: [limit, cap, free, tier, shared]}
+      - {fact_id: f-403, when_asked_about: [fix, contain, pause, stop]}
+    fallback_reply: "Let me check the account dashboard before I guess."
+    suggested_questions:
+      - {text: "Why did the rate limit change overnight?", about: [why]}
+      - {text: "Is the limit per task or shared?", about: [shared]}
+      - {text: "What stops the bleeding right now?", about: [contain]}
+    card:
+      background: Platform engineer. Owns the OpenRouter account, keys and gateway config.
+      responsibilities: [provider accounts and keys, the gateway in front of the providers]
+      saw:
+        - {at: "00:00", what: "The team's OpenRouter paid-credit balance expired; the account fell back to its free-tier request cap."}
+      knows:
+        - The free-tier cap applies to the whole shared key, not to any one config or team.
+      normal:
+        - On a normal night the paid balance comfortably covers every engineer's Harbor runs.
+      relationships:
+        - {person: dax, note: "tooling on-call; pages platform when the provider account looks wrong"}
+
+evidence:
+  - id: ev-mara-followup
+    component_id: tasks
+    kind: message
+    title: Mara · Platform (follow-up)
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Mara · Platform", text: "Confirmed on the account dashboard: free-tier cap since midnight. Checking how to raise it."}}
+  - id: ev-provider-obs
+    component_id: provider
+    kind: dashboard
+    title: Model provider pool observables
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider}}
+  - id: ev-router-obs
+    component_id: router
+    kind: dashboard
+    title: copperline-route router observables
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router}}
+  - id: ev-provider-429-mix
+    component_id: provider
+    kind: log
+    title: provider call log, overnight sample
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "01:03 429 rate_limited model=claude-haiku-4.5 tier=standard config=A"
+          - "01:04 429 rate_limited model=gemini-2.5-flash-lite tier=economy config=B"
+          - "01:06 429 rate_limited model=claude-haiku-4.5 tier=standard config=D"
+          - "01:09 429 rate_limited model=claude-sonnet-4.5 tier=premium config=D"
+        note: 429s hit every tier and every configuration, not only routed calls.
+  - id: ev-bench-results
+    component_id: bench-results
+    kind: message
+    title: "#tooling-bench"
+    available_from: {t_virtual_ms: 22200000}
+    generator: {name: message.text, params: {sender: "#tooling-bench", text: "Nightly run: A 55% (-3), B 50% (-2), D 31% (-27). See run logs for errors."}}
+  - id: ev-pr705-note
+    component_id: router
+    kind: message
+    title: "#platform-updates"
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: message.text
+      params:
+        sender: "#platform-updates"
+        text: "PR #705 merged 16:40 yesterday: step up after 2 failed commands instead of 3. Ships to prod overnight."
+
+actions:
+  - id: pause-tasks
+    component_id: tasks
+    title: Pause Pi sessions
+    description: Stops task-runner processes so the rate-limited key gets headroom to recover.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: tasks, action: pause_processes, params: {}}}
+  - id: resume-tasks
+    component_id: tasks
+    title: Resume Pi sessions
+    description: Restarts task-runner processes once the key's limit has reset.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: tasks, action: resume_processes, params: {}}}
+  - id: guess-pin-v2
+    component_id: provider
+    title: Pin the provider to API v2, just in case
+    description: Switches the account's API version with no evidence it is related to the 429s.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider, action: pin_api_version, params: {version: v2}}}

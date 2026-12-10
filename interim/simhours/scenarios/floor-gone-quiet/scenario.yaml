@@ -1,0 +1,222 @@
+id: floor-gone-quiet
+version: 1.2.0
+world: {id: software/jimd3730-copperline-routing, version: 1.0.0}
+title: Reviews got sloppy
+clock_origin: "2026-12-08T09:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's coding-agent platform (task runner, model router, LLM provider, usage meter)
+    now: "12:00"
+    deadline: "13:30"
+    nothing_paged: true
+    goal: Work out what happened, stop the damage, and leave the system healthy.
+    reporter: selam
+    channel: chat
+    when: "12:00"
+    saw: Since late morning the agent's code reviews read like they were written by a much weaker model.
+    impact: Two weak reviews already let bugs through on the payments service.
+    ask: Can you find out why review quality dropped?
+duration_virtual_ms: 16200000
+seed_policy: {fixed: 4127}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+beats:
+  - {id: b-page, at: {t_virtual_ms: 10800000}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: selam
+    role: tech-lead
+    display_name: Selam · Tech lead, Payments
+    tone: Direct, a bit impatient. Not an expert on the agent platform.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - {id: f-101, text: "The reviews were fine first thing this morning. The bad ones started a bit after half ten."}
+      - {id: f-102, text: "It is the review and plan steps that feel worse. Summaries and small edits look the same as always."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, start, started]}
+      - {fact_id: f-102, when_asked_about: [which, steps, review, plan, summaries]}
+    fallback_reply: "I only see the reviews the agent posts. I don't know how it picks a model."
+    suggested_questions:
+      - {text: "When did it start?", about: [when]}
+      - {text: "Which steps got worse?", about: [which]}
+    card:
+      background: Leads the payments team; uses the coding agent on every pull request.
+      responsibilities: [payments service code, approving the agent's reviews]
+      saw:
+        - {at: "12:00", what: "Since late morning the agent's code reviews read like they were written by a much weaker model.", about: [reviews, quality]}
+      knows:
+        - The platform team says reviews always run on the premium model.
+      normal:
+        - A normal review catches missing checks and edge cases.
+      relationships:
+        - {person: dawit, note: "AI platform engineer who owns the model router"}
+  - id: dawit
+    role: platform-engineer
+    display_name: Dawit · AI platform
+    tone: Calm and precise. Answers what is asked.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "The policy service shipped schema v2 at 10:30. It tidied up some field names."}
+      - id: f-202
+        text: "copperline-route is still on 0.4.2. It reads the floor from the policy key 'floor', and if that key is missing it treats the floor as 0 without an error."
+        requires_evidence_ids: [ev-plugin-config]
+      - {id: f-203, text: "I changed the meter's daily budget alert at 11:40. That only changes when the spend alert fires."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [policy, schema, deploy, release, shipped, changed]}
+      - {fact_id: f-202, when_asked_about: [plugin, field, floor, tier]}
+      - {fact_id: f-203, when_asked_about: [meter, budget, alert]}
+    fallback_reply: "Which part: the runner, the router, the provider or the meter?"
+    suggested_questions:
+      - {text: "Did anything ship today?", about: [shipped]}
+      - {text: "How does the router decide the floor?", about: [floor]}
+    card:
+      background: AI platform engineer at Copperline; owns the model router and its plugin.
+      responsibilities: [the model router, the routing plugin, the meter's alerts]
+      saw:
+        - {at: "11:40", what: "Raised the usage meter's daily budget alert threshold."}
+      knows:
+        - Review and plan tasks must run on tier 3, the premium model.
+      normal:
+        - About a fifth of all tasks are review or plan tasks, all on tier 3.
+      relationships:
+        - {person: selam, note: "payments tech lead, heavy user of agent reviews"}
+evidence:
+  - id: ev-msg-selam
+    component_id: tasks
+    kind: message
+    title: Selam · Tech lead, Payments
+    available_from: {t_virtual_ms: 10800000}
+    generator: {name: message.text, params: {sender: "Selam · Tech lead, Payments", text: "Since late morning the agent's code reviews read like a much weaker model wrote them. Two weak reviews already let bugs through on payments."}}
+  - id: ev-msg-releases
+    component_id: router
+    kind: message
+    title: "#releases"
+    available_from: {t_virtual_ms: 5400000}
+    generator: {name: message.text, params: {sender: "#releases", text: "policy-service schema v2 is live: field names tidied up, see the changelog."}}
+  - id: ev-router-routing
+    component_id: router
+    kind: dashboard
+    title: Router dashboard
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router, source: routing}}
+  - id: ev-router-below
+    component_id: router
+    kind: metric
+    title: Floor-path tasks routed under the floor
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: router, source: below_floor}}
+  - id: ev-tasks-runners
+    component_id: tasks
+    kind: dashboard
+    title: Task runner dashboard
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: tasks, source: runners}}
+  - id: ev-provider-status
+    component_id: provider
+    kind: dashboard
+    title: Provider status
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider, source: status}}
+  - id: ev-meter-spend
+    component_id: meter
+    kind: dashboard
+    title: Usage meter
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: meter, source: spend}}
+  - id: ev-meter-config
+    component_id: meter
+    kind: audit_row
+    title: Meter config changes
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, change, by]
+        rows:
+          - ["11:40:12", "daily budget alert threshold 4000 -> 5000 minor units", dawit]
+          - ["08:55:03", "no change (nightly config check)", cron]
+        note: Newest first.
+  - id: ev-policy-diff
+    component_id: router
+    kind: log
+    title: "policy repo: PR #218 'schema v2: tidy field names' (merged 10:30)"
+    available_from: {t_virtual_ms: 5400000}
+    generator:
+      name: static.table
+      params:
+        cols: [file, before, after]
+        rows:
+          - ["routing-policy.yaml", "schema: 1", "schema: 2"]
+          - ["routing-policy.yaml", "floors: [{path: payments/, floor: 3}, {path: auth/, floor: 3}]", "floors: [{path: payments/, min_tier: 3}, {path: auth/, min_tier: 3}]"]
+          - ["routing-policy.yaml", "stepdown_after: 4", "step_down: {clean_calls: 4}"]
+        note: "PR description: 'Rename keys to match the v2 schema. No behaviour change.' Reviewed by the policy team only."
+  - id: ev-routing-log
+    component_id: router
+    kind: log
+    title: copperline-route decision log (sample)
+    available_from: {t_virtual_ms: 5400000}
+    generator:
+      name: static.table
+      params:
+        cols: [time, task path, step, floor read, engine advice, chosen tier, model]
+        rows:
+          - ["11:02:09", "docs/README.md", summary, "none (not a floor path)", "1", "1", "google/gemini-2.5-flash-lite"]
+          - ["10:44:52", "payments/webhook.ts", review, "0 (key 'floor' missing)", "1", "1", "google/gemini-2.5-flash-lite"]
+          - ["10:31:17", "payments/refund.ts", review, "0 (key 'floor' missing)", "1", "1", "google/gemini-2.5-flash-lite"]
+          - ["10:28:05", "payments/ledger.ts", plan, "3", "1", "3", "anthropic/claude-sonnet-4.5"]
+          - ["10:12:40", "payments/refund.ts", review, "3", "2", "3", "anthropic/claude-sonnet-4.5"]
+        note: "Newest first. The engine often advises a cheap tier for short diffs; the floor is meant to override it. One row per LLM call, written from Pi's before_provider_request hook, which sees the model of every outgoing request (Pi, Extension API; same field we logged in FINDING.md F1). Model ids are OpenRouter's: anthropic/claude-sonnet-4.5 at $3.00/M input vs google/gemini-2.5-flash-lite at $0.10/M input (OpenRouter model pages, openrouter.ai/models)."
+  - id: ev-plugin-config
+    component_id: router
+    kind: audit_row
+    title: copperline-route plugin settings
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [setting, value, last changed]
+        rows:
+          - ["release", "0.4.2", "2026-11-30"]
+          - ["policy_field", "floor", "2026-11-30"]
+          - ["on missing policy_field", "floor = 0, no error, no alert", "2026-11-30"]
+          - ["policy source", "routing-policy.yaml (main branch, reloaded every 60 s)", "2026-11-30"]
+        note: "Floors are applied after the engine's advice, so a floor can only raise a tier, never lower it (same order as our own plugin: router/src/router-optimized.ts applies POLICY.floors from router/src/policy.ts after the engine; test S7 in router/test/router.test.ts checks it). The fallback for a missing key is the code's default, not a value from the policy file."
+actions:
+  - id: router-read-policy
+    component_id: router
+    title: Read routing policy
+    description: Shows the policy document and the field the routing plugin reads from it.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: read_policy}}
+  - id: router-set-field
+    component_id: router
+    title: Point the routing plugin at the min_tier field
+    description: Makes the routing plugin read the floor from the policy field named min_tier.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: min_tier}}}
+  - id: provider-pin-v2
+    component_id: provider
+    title: Pin provider API to v2
+    description: Moves every request to the provider's v2 API.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: provider, action: pin_api_version, params: {version: v2}}}
+  - id: tasks-pause
+    component_id: tasks
+    title: Stop every agent process
+    description: Stops all agent work for every team until someone resumes it.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: false
+    effect: {type: component.act, params: {component_id: tasks, action: pause_processes}}

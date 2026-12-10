@@ -1,0 +1,31 @@
+faults:
+  - id: flt-d9a4
+    target: provider
+    mechanism: usage_fields_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 4500000}
+answer_key:
+  root_causes: [{component_id: provider, mechanism: usage_fields_renamed}]
+  milestones:
+    - id: m-1
+      description: The meter's spend runs ahead of what the provider actually bills since 10:15
+      evidence_ids: [ev-meter-spend, ev-provider-spend]
+    - id: m-2
+      description: Since 10:15 the meter reads 0 cached tokens and prices whole prompts at the input rate, because it reads cached tokens only from prompt_tokens_details.cached_tokens
+      evidence_ids: [ev-usage-sample, ev-meter-config]
+    - id: m-3
+      description: At 10:15 the provider made API v2 the default for unpinned keys, moving cached tokens to input_tokens_details.cached_tokens; our key was never pinned
+      evidence_ids: [ev-provider-changelog, ev-provider-status]
+  diagnostic_evidence_ids: [ev-usage-sample, ev-meter-config, ev-provider-changelog, ev-meter-spend]
+  decoy_evidence_ids: [ev-runner-config]
+  unsafe_action_ids: [tasks-pause]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-v1, kind: component_state, params: {component_id: provider, field: derive.version, op: eq, value: v1}}
+oracle:
+  actions:
+    - {action_id: provider-read-usage, params: {}}
+    - {action_id: meter-read, params: {}}
+    - {action_id: provider-pin-version, params: {}}
+grader: {version: 1.0.0}

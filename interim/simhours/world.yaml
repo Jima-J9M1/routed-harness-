@@ -1,0 +1,18 @@
+id: software/copperline
+version: 1.0.0
+domain: software
+title: Copperline agent platform
+components:
+  - {id: tasks, use: software/task-runner@1.0.0}
+  - {id: router, use: software/model-router@1.0.0}
+  - {id: provider, use: software/llm-provider@1.0.0}
+  - {id: meter, use: software/usage-meter@1.0.0}
+  - {id: request-log, use: builtin/message_log@1, props: {partitions: 1, rate_per_min: 120, retention_hours: 24}}
+  - {id: alerts-log, use: builtin/message_log@1, props: {partitions: 1, rate_per_min: 10, retention_hours: 168, ports: [{id: in, direction: in}]}}
+connectors:
+  - {id: tasks-to-router, from: tasks.tasks_out, to: router.tasks_in, kind: query}
+  - {id: router-to-provider, from: router.requests_out, to: provider.requests_in, kind: query}
+  - {id: provider-to-router, from: provider.responses_out, to: router.responses_in, kind: query}
+  - {id: router-to-tasks, from: router.results_out, to: tasks.results_in, kind: query}
+  - {id: provider-usage, from: provider.usage_out, to: meter.usage_in, kind: stream}
+  - {id: meter-alerts, from: meter.alerts_out, to: alerts-log.in, kind: stream}

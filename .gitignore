@@ -1,0 +1,19 @@
+# Secrets: never commit keys
+.env
+.env.*
+*.key
+auth.json
+**/agent/auth.json
+
+# Course material (not our work)
+docs/course/
+
+# Dependencies and build output
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Harbor scratch space (graded output goes in runs/ and traces/)
+jobs/
+tmp/

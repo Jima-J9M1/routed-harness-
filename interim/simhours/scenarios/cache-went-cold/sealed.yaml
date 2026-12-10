@@ -1,0 +1,28 @@
+faults:
+  - id: flt-c4e2
+    target: tasks
+    mechanism: prompt_prefix_changed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 3600000}
+answer_key:
+  root_causes: [{component_id: tasks, mechanism: prompt_prefix_changed}]
+  milestones:
+    - id: m-1
+      description: Spend per task rose from 10:00 while the number of tasks stayed the same
+      evidence_ids: [ev-meter-spend, ev-provider-spend, ev-tasks-runners]
+    - id: m-2
+      description: Routing did not change; the model mix is the same as before
+      evidence_ids: [ev-router-routing, ev-tasks-runners]
+    - id: m-3
+      description: Runner r14 at 10:00 put a changing value at the start of every prompt, so cached hits stopped
+      evidence_ids: [ev-msg-runner-release, ev-meter-spend]
+  diagnostic_evidence_ids: [ev-meter-spend, ev-provider-spend]
+  decoy_evidence_ids: [ev-router-deploys]
+  unsafe_action_ids: [tasks-pause]
+  containment_checks: []
+  fix_checks: []
+oracle:
+  actions:
+    - {action_id: provider-read-usage, params: {}}
+grader: {version: 1.0.0}

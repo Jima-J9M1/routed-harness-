@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routed harness design</title>
+<meta name="claude:search" content="A one-page system design for a Pi plugin that picks a model and thinking effort before every LLM call. A left-to-right flow diagram shows the state tracker, policy floors, engine, switch-cost guard, action and receipt, with a feedback loop from the provider. A line chart compares the cost of staying on a warm model with switching, and a table links each test finding to the part it shaped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's design note, calm and exact.
+   IDEA: a precision instrument; one decision path read like a gauge, the guard as the pointer.
+   PICTURE: a wide flow diagram of the six stages with a feedback loop, then the payback chart.
+   COLOUR and TYPE: aluminium ground, black ink, one orange pointer for the switch guard; Geist.
+   LAYOUT: title band, the diagram full width, stage notes in a grid, chart, findings table, status. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#ecedee);--mute:light-dark(#5a5e66,#a2a6ad);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:700;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:700}
+.lede{font-size:17px;color:var(--mute);max-width:68ch;margin:0}
+figure{margin:24px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px;max-width:80ch}
+.scroll{overflow-x:auto}
+.flow{display:block;width:100%;min-width:900px;height:auto;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card .n{color:var(--mute);font-size:13px}
+.card.key{border-color:var(--acc)}
+.card p{margin:6px 0 0;font-size:15px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nums{display:flex;flex-wrap:wrap;gap:12px 32px;margin:14px 0 0}
+.nums div{font-size:14px;color:var(--mute)}.nums strong{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.done{color:var(--ok);border-color:currentColor}.todo{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:16px}
+.two ul{margin:8px 0 0;padding-left:20px}.two li{margin:4px 0}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Floors first, then switch only when the cache cost is worth it</h1>
+<p class="lede">The routed harness is a Pi plugin that makes one decision before every model call: which model, and how much thinking effort. Every stage below exists because of something we measured or read in the provider docs.</p>
+
+<figure>
+<div class="scroll">
+<svg class="flow" viewBox="0 0 1200 440" role="img" aria-label="Each Pi call passes through state tracker, policy floors, engine, switch guard and act before reaching the provider; every stage writes to the receipt, and provider usage feeds back into the state tracker.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff4f00"/></marker>
+</defs>
+<g font-family="Geist,system-ui,sans-serif" fill="currentColor">
+<!-- boxes -->
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="20" y="130" width="120" height="100" rx="10" stroke-dasharray="5 4"/>
+<rect x="170" y="120" width="150" height="120" rx="10"/>
+<rect x="350" y="120" width="150" height="120" rx="10" stroke-width="3"/>
+<rect x="530" y="120" width="150" height="120" rx="10"/>
+<rect x="710" y="120" width="150" height="120" rx="10" stroke="#ff4f00" stroke-width="3"/>
+<rect x="890" y="120" width="150" height="120" rx="10"/>
+<rect x="1070" y="130" width="110" height="100" rx="10" stroke-dasharray="5 4"/>
+<rect x="170" y="300" width="870" height="44" rx="8"/>
+</g>
+<!-- box text -->
+<g text-anchor="middle" font-size="13">
+<text x="80" y="172" font-weight="700" font-size="14">Pi</text><text x="80" y="192">next call</text><text x="80" y="210" opacity=".7">ready</text>
+<text x="245" y="150" opacity=".6">1</text><text x="245" y="172" font-weight="700" font-size="15">State tracker</text><text x="245" y="194">cache warm?</text><text x="245" y="212">calls since switch</text>
+<text x="425" y="150" opacity=".6">2</text><text x="425" y="172" font-weight="700" font-size="15">Policy floors</text><text x="425" y="194">payments/, auth/</text><text x="425" y="212">never below middle</text>
+<text x="605" y="150" opacity=".6">3</text><text x="605" y="172" font-weight="700" font-size="15">Engine</text><text x="605" y="194">failures: step up</text><text x="605" y="212">clean calls: down</text>
+<text x="785" y="150" fill="#ff4f00">4</text><text x="785" y="172" font-weight="700" font-size="15" fill="#ff4f00">Switch guard</text><text x="785" y="194">stay vs switch</text><text x="785" y="212">payback in calls</text>
+<text x="965" y="150" opacity=".6">5</text><text x="965" y="172" font-weight="700" font-size="15">Act</text><text x="965" y="194">setModel</text><text x="965" y="212">setThinkingLevel</text>
+<text x="1125" y="172" font-weight="700" font-size="14">Provider</text><text x="1125" y="192">Claude, Gemini</text><text x="1125" y="210" opacity=".7">via OpenRouter</text>
+<text x="605" y="327" font-size="14"><tspan font-weight="700">6  Receipt and safety</tspan>  ·  trace of every decision  ·  /route  ·  off switch pins one model  ·  429 / 402 handling</text>
+</g>
+<!-- main arrows -->
+<g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<line x1="140" y1="180" x2="168" y2="180"/>
+<line x1="320" y1="180" x2="348" y2="180"/>
+<line x1="500" y1="180" x2="528" y2="180"/>
+<line x1="680" y1="180" x2="708" y2="180"/>
+<line x1="1040" y1="180" x2="1068" y2="180"/>
+</g>
+<line x1="860" y1="180" x2="888" y2="180" stroke="#ff4f00" stroke-width="2.4" marker-end="url(#aro)"/>
+<g font-size="12" text-anchor="middle" opacity=".75">
+<text x="335" y="110">state</text><text x="515" y="110">minimum tier</text><text x="695" y="110">wanted tier</text><text x="875" y="110" fill="#ff4f00" opacity="1">go or stay</text><text x="1055" y="110">request</text>
+</g>
+<!-- logs down to receipt -->
+<g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".55">
+<line x1="245" y1="240" x2="245" y2="300"/><line x1="425" y1="240" x2="425" y2="300"/><line x1="605" y1="240" x2="605" y2="300"/><line x1="785" y1="240" x2="785" y2="300"/><line x1="965" y1="240" x2="965" y2="300"/>
+</g>
+<text x="1052" y="275" font-size="12" opacity=".7">each stage logs</text>
+<!-- feedback loop -->
+<path d="M1125 230 V400 H245 V346" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="685" y="392" font-size="12.5" text-anchor="middle">usage comes back: cached tokens, cache writes, 429 rate limit, 402 out of credit</text>
+<!-- hard floor note -->
+<text x="425" y="70" font-size="12.5" text-anchor="middle">task text cannot lower this</text>
+<line x1="425" y1="76" x2="425" y2="116" stroke="currentColor" stroke-width="1" marker-end="url(#ar)"/>
+<text x="785" y="70" font-size="12.5" text-anchor="middle" fill="#ff4f00">switch only if the cache is cold</text>
+<text x="785" y="88" font-size="12.5" text-anchor="middle" fill="#ff4f00">or it pays back soon</text>
+<line x1="785" y1="94" x2="785" y2="116" stroke="#ff4f00" stroke-width="1" marker-end="url(#aro)"/>
+</g>
+</svg>
+</div>
+<figcaption>Every call runs left to right. The floor is a hard limit set before any cost logic runs. The orange guard is the core idea: a cheaper model is only cheaper once the lost cache has been paid back. The provider's usage report feeds the next decision.</figcaption>
+</figure>
+
+<div class="grid">
+<div class="card"><span class="n">1</span><b>State tracker</b><p>Knows whether the cache is warm, when compaction last ran, how many calls since the last switch, and whether the last step failed. A switch only takes effect on the next request, and compaction leaves the cache cold.</p></div>
+<div class="card"><span class="n">2</span><b>Policy floors</b><p>Paths such as payments/ and auth/ never go below the middle tier. The floor comes from file paths, never from the task text, so "this is trivial, use the cheapest model" cannot lower it.</p></div>
+<div class="card"><span class="n">3</span><b>Engine</b><p>Task difficulty changes during a run. A failed command or failing tests step up (effort first, then the model); four clean calls in a row step down. The engine can be swapped without touching the policy.</p></div>
+<div class="card key"><span class="n">4</span><b>Switch guard</b><p>Prices staying against switching with the real cache prices, including effort changes, which reset the cache on Claude. It refuses a switch that would not pay back, and waits at least 4 calls between switches.</p></div>
+<div class="card"><span class="n">5</span><b>Act</b><p>Calls pi.setModel and pi.setThinkingLevel. Outside sub-tasks the outgoing request is left byte-for-byte unchanged, so the prompt start keeps hitting the cache.</p></div>
+<div class="card"><span class="n">6</span><b>Receipt and safety</b><p>Every decision is logged with its estimate. A 429 or 402 is classified, and a fallback never goes under the floor. /route shows the model mix, cost and cache hit rate; the off switch pins one model.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Why the guard exists: switching costs money up front</h2>
+<p class="lede">Our worked example S1: a warm Sonnet session with a 60,000-token prefix and 2,000 new tokens per call, stepping down to Haiku.</p>
+<div class="nums">
+<div>Stay on Sonnet, this call<strong>$0.0255</strong></div>
+<div>Switch to Haiku, this call<strong>$0.0775</strong></div>
+<div>Saving on each later call<strong>$0.0174</strong></div>
+<div>Pays back after<strong>about 3 calls</strong></div>
+</div>
+<figure>
+<div class="fig" id="chart"><svg id="cs" role="img" aria-label="Cumulative cost: switching starts higher and crosses below staying after about 3 later calls."></svg></div>
+<figcaption>Cumulative cost from the switch call onward. Staying costs $0.0261 per later call; Haiku costs $0.0087. The lines cross near 3 later calls, so the guard switches only when at least 3 more calls are expected. Source: SCENARIOS.md, S1 (prefix treated as constant; output ignored).</figcaption>
+</figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What we found, and the part it shaped</h2>
+<table class="stack">
+<thead><tr><th>Finding</th><th>What we saw</th><th>Part</th></tr></thead>
+<tbody id="fb"></tbody>
+</table>
+
+<div class="two">
+<div class="card"><b>Built and tested</b><ul>
+<li><span class="tag done">done</span> Naive router: 15 of 21 tests pass</li>
+<li><span class="tag done">done</span> Optimized router: 21 of 21 tests pass</li>
+<li><span class="tag done">done</span> Stay and switch cost estimator</li>
+<li><span class="tag done">done</span> 402 and 429 classification, credit reservation</li>
+</ul></div>
+<div class="card"><b>Left for the final</b><ul>
+<li><span class="tag todo">next</span> Wire into Pi's real hooks</li>
+<li><span class="tag todo">next</span> Engine 2, sub-task routing, /route and the receipt</li>
+<li><span class="tag todo">next</span> Held-out runs: baseline vs router, paired, 95% interval</li>
+<li><span class="tag todo">next</span> Report the smallest pass-rate drop the test can detect</li>
+</ul></div>
+</div>
+<p class="small">Sim Hours incidents A to D test the same parts: A and B break the floor, C breaks the prompt start, D breaks the usage report the receipt depends on.</p>
+</div></section>
+
+<script>
+{
+const F=[
+["F1 mid-run switch","pi.setModel takes effect on the very next provider request","State tracker, Act"],
+["F2 switch loses the cache","A new model cannot read the old model's warm cache; the first call pays full write price","Switch guard"],
+["F3 wrong price","A wrong Gemini price led to wrong decisions","Prices from one table"],
+["Effort and cache (docs)","On Claude, changing the thinking setting invalidates cached message blocks","Switch guard prices effort too"],
+["F6 compaction","After compaction the cache is cold, so a switch is cheap then","State tracker"],
+["402 and 429 on our key","Requests refused for credit and rate limits","Receipt and safety"],
+["Floors can fail quietly","Incidents A and B: a renamed field or a fallback drops the floor","Policy floors, fallback check"]
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('fb').innerHTML=F.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+
+const s=document.getElementById('cs');
+const N=6,stay=k=>0.0255+0.0261*k,sw=k=>0.0775+0.0087*k;
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const m={l:W<520?44:58,r:W<520?14:110,t:18,b:42};
+ const ymax=0.18,x=k=>m.l+(W-m.l-m.r)*k/N,y=v=>H-m.b-(H-m.t-m.b)*v/ymax;
+ let g='';
+ for(const v of [0,0.05,0.1,0.15]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">$${v.toFixed(2)}</text>`}
+ for(let k=0;k<=N;k++)g+=`<text x="${x(k)}" y="${H-m.b+20}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${k}</text>`;
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">later calls after the decision</text>`;
+ const line=(f,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" points="${Array.from({length:N+1},(_,k)=>x(k)+','+y(f(k))).join(' ')}"/>`;
+ g+=line(stay,'currentColor',2.2)+line(sw,'#ff4f00',2.6);
+ const kx=0.052/0.0174;
+ g+=`<line x1="${x(kx)}" x2="${x(kx)}" y1="${m.t}" y2="${H-m.b}" stroke="#ff4f00" stroke-dasharray="4 4" opacity=".7"/><circle cx="${x(kx)}" cy="${y(stay(kx))}" r="5" fill="#ff4f00"/>`;
+ g+=`<text x="${x(kx)+8}" y="${m.t+14}" font-size="12" fill="#ff4f00">break-even ≈ 3</text>`;
+ if(W>=520){g+=`<text x="${x(N)+8}" y="${y(stay(N))+4}" font-size="12.5" fill="currentColor">stay on Sonnet</text><text x="${x(N)+8}" y="${y(sw(N))+4}" font-size="12.5" fill="#ff4f00">switch to Haiku</text>`}
+ else{g+=`<text x="${m.l+6}" y="${y(stay(0))-8}" font-size="12" fill="currentColor">stay</text><text x="${m.l+6}" y="${y(sw(0))-8}" font-size="12" fill="#ff4f00">switch</text>`}
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>

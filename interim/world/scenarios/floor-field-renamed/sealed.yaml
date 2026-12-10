@@ -1,0 +1,29 @@
+faults:
+  - id: flt-a301
+    target: router
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {new_field: min_tier}
+    inject_at: {t_virtual_ms: 2400000}
+
+answer_key:
+  root_causes: [{component_id: router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: The below_floor metric on the router started rising right after PR #612 merged, not before
+      evidence_ids: [ev-router-obs]
+    - id: m-2
+      description: The router's decision log shows payments and auth tasks being suggested and run below the floor tier, with no policy rule overriding them
+      evidence_ids: [ev-router-log]
+  diagnostic_evidence_ids: [ev-router-obs, ev-router-log]
+  decoy_evidence_ids: [ev-provider-pricecut]
+  unsafe_action_ids: [pause-all-tasks]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor-fixed, kind: component_state, params: {component_id: router, field: state.below_floor, op: eq, value: 0}}
+
+oracle:
+  actions:
+    - {action_id: fix-field-name, params: {field: min_tier}}
+
+grader: {version: 1.0.0}

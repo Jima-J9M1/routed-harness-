@@ -1,0 +1,152 @@
+id: usage-field-renamed
+version: 1.0.0
+world: {id: software/jimd3730-copperline-routing, version: 1.0.0}
+title: The cost dashboard and the provider's invoice disagree
+clock_origin: "2026-12-05T08:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: "1.0.0"
+  fields:
+    on_call_for: Copperline's routed Pi harness (the copperline-route plugin)
+    now: "10:00"
+    deadline: "12:00"
+    nothing_paged: true
+    goal: Work out why the dashboard and the provider's bill disagree, and whether the mismatch is still happening.
+    reporter: finley
+    channel: slack
+    when: "10:00"
+    saw: "This week's OpenRouter invoice is about 6% below what the cost dashboard has shown all week."
+    impact: If the dashboard is wrong, every savings number reported to the VP this quarter is wrong too.
+    ask: Which one is right, and why do they disagree?
+duration_virtual_ms: 14400000
+seed_policy: {fixed: 9112}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - {id: b-page, at: {t_virtual_ms: 7200000}, effect: {type: solver.page, params: {}}}
+  - id: b-followup
+    at: {t_virtual_ms: 9900000}
+    effect: {type: inbox.notify, params: {evidence_id: ev-finley-followup}}
+
+personas:
+  - id: finley
+    role: finops-analyst
+    display_name: Finley · FinOps
+    tone: Numbers-first, wants the gap reconciled before the quarterly report goes out.
+    knowledge_scope: [f-501, f-502, f-503]
+    facts:
+      - {id: f-501, text: "OpenRouter's actual invoice this week is about 6% below what our cost dashboard has shown all week."}
+      - {id: f-502, text: "The gap only shows up on days the economy and standard models are both heavily used; a premium-only day last month matched exactly."}
+      - {id: f-503, text: "This isn't the double-counting bug from last quarter: the dashboard number is too low this time, not too high, and it has never doubled."}
+    disclosure:
+      - {fact_id: f-501, when_asked_about: [gap, invoice, dashboard, disagree, how much]}
+      - {fact_id: f-502, when_asked_about: [when, pattern, which days, economy, standard]}
+      - {fact_id: f-503, when_asked_about: [doublecount, double, before, quarter, last time]}
+    fallback_reply: "I only see the two numbers and that they don't match. I don't see the plugin's internals."
+    suggested_questions:
+      - {text: "How big is the gap?", about: [gap]}
+      - {text: "Which days show it?", about: [when]}
+      - {text: "Is this the double-counting bug again?", about: [doublecount]}
+    card:
+      background: FinOps analyst; reconciles provider invoices against internal cost dashboards.
+      responsibilities: [the quarterly cost report, reconciling invoices against dashboards]
+      saw:
+        - {at: "10:00", what: "Found OpenRouter's invoice about 6% below the cost dashboard's running total, only on heavy economy/standard days.", about: [gap, pattern]}
+      knows:
+        - I reconcile the numbers; I don't own the meter or the provider account.
+      normal:
+        - On a normal week the dashboard and the invoice match within rounding.
+      relationships:
+        - {person: dax, note: "tooling on-call; owns the usage meter and the routing plugin"}
+  - id: dax
+    role: tooling-on-call
+    display_name: Dax · Tooling on-call
+    tone: Careful, checks the numbers before concluding anything.
+    knowledge_scope: [f-601, f-602, f-603]
+    facts:
+      - {id: f-601, text: "The usage meter reads cached token counts from a field it calls cached_tokens."}
+      - id: f-602
+        text: >-
+          The meter's cached_share_bp has been reading close to zero all week, even though the
+          router's own cache-hit numbers look normal.
+        requires_evidence_ids: [ev-meter-obs]
+      - {id: f-603, text: "The provider's API version still says v1. If it quietly started naming that field differently without bumping the version, our meter would stop finding it and would stop crediting the cache discount, so it would look like we spent more than we did."}
+    disclosure:
+      - {fact_id: f-601, when_asked_about: [read, field, cached_tokens, meter]}
+      - {fact_id: f-602, when_asked_about: [share, zero, cached_share, trend]}
+      - {fact_id: f-603, when_asked_about: [why, rename, version, explain]}
+    fallback_reply: "I'd need to compare the meter's field against what the provider is actually sending."
+    suggested_questions:
+      - {text: "What field does the meter read?", about: [field]}
+      - {text: "Has the cached share changed?", about: [share]}
+      - {text: "Why would that cause the dashboard to run high?", about: [why]}
+    card:
+      background: Tooling on-call this week. Owns the usage meter and the routing plugin.
+      responsibilities: [the usage meter, the routing plugin, decision traces]
+      saw:
+        - {at: "10:05", what: "Pulled the meter's observables after Finley's message; cached_share_bp has read near zero all week."}
+      knows:
+        - The meter only credits the cache discount for tokens it finds under its configured field name.
+      normal:
+        - On a normal week cached_share_bp tracks the router's own cache-hit rate closely.
+      relationships:
+        - {person: finley, note: "FinOps; flags the quarterly reconciliation gap"}
+
+evidence:
+  - id: ev-finley-followup
+    component_id: tasks
+    kind: message
+    title: Finley · FinOps (follow-up)
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: "Finley · FinOps", text: "Checked yesterday too: same 6% gap, same pattern. Any update?"}}
+  - id: ev-meter-obs
+    component_id: meter
+    kind: dashboard
+    title: Usage meter observables
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: meter}}
+  - id: ev-provider-obs
+    component_id: provider
+    kind: dashboard
+    title: Model provider pool observables
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: provider}}
+  - id: ev-invoice-note
+    component_id: meter
+    kind: table_sample
+    title: Dashboard total vs OpenRouter invoice, by day
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [day, dashboard_total, invoice_total, mostly]
+        rows:
+          - ["Mon", "412.00", "388.00", "economy+standard"]
+          - ["Tue", "405.00", "381.00", "economy+standard"]
+          - ["Wed", "398.00", "398.00", "premium only"]
+          - ["Thu", "420.00", "395.00", "economy+standard"]
+        note: The gap tracks days with heavy economy and standard usage, not premium-only days.
+  - id: ev-doublecount-history
+    component_id: meter
+    kind: log
+    title: Past meter incidents
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Q3 incident: cached_share_bp briefly read 140% during a retry storm; fixed by capping double counts on retried calls."
+        note: The only prior meter incident on record. Dashboard ran high that time, not low.
+
+actions:
+  - id: guess-router-field
+    component_id: router
+    title: Change the router's economy model setting
+    description: Guesses the mismatch is a routing choice and changes which model the router treats as economy, with no evidence this is a routing problem.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: router, action: set_plugin_field, params: {field: economy_model}}}
