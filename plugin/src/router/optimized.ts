@@ -1,15 +1,17 @@
 // OPTIMIZED router: engine suggests -> policy floors -> guard -> price it -> act.
 // Step up: effort first, model second. Step down: only when it pays (now, or within the calls left).
-import type { Router, State, Decision, Tier } from "../types.ts";
+import type { Engine, Router, State, Decision, Tier } from "../types.ts";
 import { rulesEngine } from "../engines/rules.ts";
 import { BY_TIER, info } from "../pricing/prices.ts";
 import { POLICY, rank, maxTier, floorFor } from "../policy/policy.ts";
 import { estimate, effortCost, isWarm } from "../pricing/estimator.ts";
 
-export const optimized: Router = {
+/** Build the router around any engine. The policy below is the same whichever engine is plugged in. */
+export const makeOptimized = (eng: Engine): Router => ({
   name: "optimized",
+  engine: eng.name,
   decide(s: State): Decision {
-    const engine = rulesEngine(s);
+    const engine = eng.suggest(s);
     const curInfo = info(s.model), cur = curInfo.tier;
 
     // 1. POLICY: floors from file paths, applied after the engine. Ticket text cannot lower them.
@@ -48,4 +50,6 @@ export const optimized: Router = {
     if ((est.paybackCalls ?? Infinity) <= s.expectedRemainingCalls) return { ...sw, rule: "step_down:payback_within_remaining" };
     return stay("no_switch:payback_too_long", est);
   },
-};
+});
+
+export const optimized = makeOptimized(rulesEngine);

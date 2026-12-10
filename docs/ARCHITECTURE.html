@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routed harness architecture</title>
+<meta name="claude:search" content="An architecture document for a routing plugin inside a coding agent. It shows, with line diagrams, how the agent, the plugin and the model provider connect, how one routing decision flows, how the model tier moves up and down, and how runs are evaluated. It reads like a journal article with wide figures and plain tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm engineering article; plain words for a learner who must explain it in an interview.
+   IDEA: a journal paper's figure plates; each figure shows one mechanism.
+   PICTURE: the system map, then the decision pipeline, sequence, tier ladder, sub-task and evaluation plates.
+   COLOUR and TYPE: white, ink, one ultramarine for "our plugin" and the live path; Spectral titles, Inter body.
+   LAYOUT: one reading column, wide figures breaking out, status markers built vs planned. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mute:light-dark(#5d6170,#9da1b5);--rule:light-dark(#dfe1e8,#2a2c3d);--card:light-dark(#f6f7fa,#161828);--acc:light-dark(#1d2bd8,#8f9bff);--accbg:light-dark(#eef0ff,#1b1f45);--plan:light-dark(#a05a00,#f0b35e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+main{max-width:1100px;margin:0 auto}
+.col{max-width:720px}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:1.6em}
+h3{font-size:17px;margin:1.4em 0 .3em}
+p{margin:.5em 0 1em}
+.lede{font-size:19px;color:var(--mute)}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px 0;border-block:1px solid var(--rule);margin:22px 0 8px;font-size:14px;white-space:nowrap}
+.scroll a{color:var(--ink);text-decoration:none;flex:none}.scroll a:hover{color:var(--acc)}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+figure{margin:20px 0 28px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:720px}
+.b{fill:var(--card);stroke:currentColor;stroke-width:1.2}
+.a{fill:var(--accbg);stroke:var(--acc);stroke-width:2}
+.d{fill:none;stroke:var(--mute);stroke-width:1.2;stroke-dasharray:5 4}
+.p{fill:none;stroke:var(--plan);stroke-width:1.6;stroke-dasharray:6 4}
+.l{fill:none;stroke:currentColor;stroke-width:1.4}
+.la{fill:none;stroke:var(--acc);stroke-width:2}
+.t{fill:currentColor;font:600 14px Inter,sans-serif}
+.s{fill:var(--mute);font:12px Inter,sans-serif}
+.ta{fill:var(--acc);font:600 14px Inter,sans-serif}
+.sa{fill:var(--acc);font:12px Inter,sans-serif}
+.sp{fill:var(--plan);font:12px Inter,sans-serif}
+.k{fill:currentColor}.ka{fill:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 24px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+code{font-size:13.5px;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.ok{background:var(--accbg);color:var(--acc)}.todo{border:1px solid var(--plan);color:var(--plan)}
+.note{border-left:3px solid var(--acc);padding:4px 14px;margin:14px 0;background:var(--card)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><main class="band">
+
+<h1>Routed harness: how the system works</h1>
+<p class="lede col">A plugin inside the Pi coding agent picks the model and the effort for every call. It saves money by using cheaper models when the work is easy, without breaking the safety rules, and it writes down why it made each choice.</p>
+<p class="s" style="fill:none;color:var(--mute);font-size:13px">Status on 10 December 2026: <span class="tag ok">built</span> means the code exists and is tested; <span class="tag todo">planned</span> means it is designed here but not written yet. Dashed orange lines in the figures are planned parts.</p>
+
+<nav class="scroll"><a href="#map">1. System map</a><a href="#parts">2. Plugin parts</a><a href="#decide">3. One decision</a><a href="#ladder">4. Tier ladder</a><a href="#cases">5. Situations</a><a href="#subtask">6. Sub-tasks</a><a href="#guard">7. Guardrails</a><a href="#eval">8. Evaluation</a><a href="#status">9. Status</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="k"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ka"/></marker>
+</defs></svg>
+
+<h2 id="map">1. System map</h2>
+<p class="col">Harbor starts one Docker container per task. Inside it, Pi does the coding work. Our plugin sits inside Pi and only answers one question: which model and which effort for the next call. When Pi stops, Harbor runs the task's hidden tests and gives a reward of 1 (pass) or 0 (fail).</p>
+<figure>
+<svg viewBox="0 0 1000 420" role="img" aria-label="Harbor gives a task to Pi inside a Docker container; the routing plugin inside Pi picks the model; Pi calls OpenRouter; Harbor runs tests at the end.">
+<rect x="20" y="150" width="150" height="110" rx="8" class="b"/><text x="95" y="196" text-anchor="middle" class="t">Harbor</text><text x="95" y="216" text-anchor="middle" class="s">gives the task,</text><text x="95" y="232" text-anchor="middle" class="s">runs the tests</text>
+<rect x="215" y="30" width="540" height="370" rx="12" class="d"/><text x="235" y="54" class="s">Docker container, one per task</text>
+<rect x="245" y="75" width="210" height="90" rx="8" class="b"/><text x="350" y="113" text-anchor="middle" class="t">Pi agent 1.8.0</text><text x="350" y="133" text-anchor="middle" class="s">reads, edits, runs code</text>
+<rect x="245" y="245" width="210" height="110" rx="8" class="a"/><text x="350" y="285" text-anchor="middle" class="ta">Routing plugin</text><text x="350" y="305" text-anchor="middle" class="sa">picks model + effort</text><text x="350" y="323" text-anchor="middle" class="sa">for every call</text>
+<rect x="525" y="75" width="200" height="90" rx="8" class="b"/><text x="625" y="113" text-anchor="middle" class="t">Task repo</text><text x="625" y="133" text-anchor="middle" class="s">source code + tests</text>
+<rect x="525" y="265" width="200" height="70" rx="8" class="b"/><text x="625" y="295" text-anchor="middle" class="t">traces/*.jsonl</text><text x="625" y="314" text-anchor="middle" class="s">one line per decision</text>
+<rect x="800" y="75" width="180" height="90" rx="8" class="b"/><text x="890" y="113" text-anchor="middle" class="t">OpenRouter</text><text x="890" y="133" text-anchor="middle" class="s">one API, many models</text>
+<rect x="800" y="225" width="180" height="130" rx="8" class="b"/><text x="890" y="255" text-anchor="middle" class="t">Model pool</text><text x="890" y="282" text-anchor="middle" class="s">strong: Sonnet</text><text x="890" y="304" text-anchor="middle" class="s">middle: Haiku</text><text x="890" y="326" text-anchor="middle" class="s">cheap: Flash Lite</text>
+<path d="M170,185 H230 V120 H243" class="l" marker-end="url(#ar)"/><text x="178" y="175" class="s">task text</text>
+<path d="M455,120 H523" class="l" marker-end="url(#ar)" marker-start="url(#ar)"/><text x="489" y="110" text-anchor="middle" class="s">tools</text>
+<path d="M320,165 V243" class="la" marker-end="url(#aa)"/><text x="312" y="200" text-anchor="end" class="sa">after each call:</text><text x="312" y="216" text-anchor="end" class="sa">usage + results</text>
+<path d="M385,243 V167" class="la" marker-end="url(#aa)"/><text x="393" y="200" class="sa">next model</text><text x="393" y="216" class="sa">+ effort</text>
+<path d="M455,300 H523" class="la" marker-end="url(#aa)"/><text x="489" y="290" text-anchor="middle" class="sa">writes</text>
+<path d="M455,90 C600,40 700,40 798,95" class="l" marker-end="url(#ar)"/><text x="625" y="52" text-anchor="middle" class="s">LLM request (chosen model)</text>
+<path d="M890,165 V223" class="l" marker-end="url(#ar)"/><text x="898" y="198" class="s">routes</text>
+<path d="M215,370 H95 V262" class="l" marker-end="url(#ar)"/><text x="110" y="362" class="s">Pi stops: run tests, reward 0 or 1</text>
+</svg>
+<figcaption>Figure 1. The blue path is ours. Everything else is existing software: Harbor, Pi, OpenRouter. The plugin never touches code; it only changes which model answers the next call.</figcaption>
+</figure>
+
+<h2 id="parts">2. Plugin parts and the decision pipeline</h2>
+<p class="col">Every decision passes through the same seven steps, left to right. Each step is one small file, so each can be tested alone. The key design rule: <strong>the engine only suggests; the policy decides</strong>. The engine can be fooled by task text, so the policy is applied after it, using file paths, never task text.</p>
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Seven-step pipeline: hook, state, engine, policy, price, guardrails, act and trace; a kill switch bypasses to act.">
+<path d="M80,95 V40 H920 V93" class="p" marker-end="url(#ar)"/><text x="500" y="32" text-anchor="middle" class="sp">/route off: skip everything, use one fixed model</text>
+<g id="pipe">
+<rect x="20" y="95" width="120" height="90" rx="8" class="b"/><text x="80" y="128" text-anchor="middle" class="t">1. Hook</text><text x="80" y="148" text-anchor="middle" class="s">Pi says "a call</text><text x="80" y="164" text-anchor="middle" class="s">just finished"</text>
+<rect x="160" y="95" width="120" height="90" rx="8" class="b"/><text x="220" y="128" text-anchor="middle" class="t">2. State</text><text x="220" y="148" text-anchor="middle" class="s">tokens, cache,</text><text x="220" y="164" text-anchor="middle" class="s">failures, paths</text>
+<rect x="300" y="95" width="120" height="90" rx="8" class="a"/><text x="360" y="128" text-anchor="middle" class="ta">3. Engine</text><text x="360" y="148" text-anchor="middle" class="sa">suggests a tier</text><text x="360" y="164" text-anchor="middle" class="sa">and effort</text>
+<rect x="440" y="95" width="120" height="90" rx="8" class="a"/><text x="500" y="128" text-anchor="middle" class="ta">4. Policy</text><text x="500" y="148" text-anchor="middle" class="sa">floors, no flip-</text><text x="500" y="164" text-anchor="middle" class="sa">flop, effort first</text>
+<rect x="580" y="95" width="120" height="90" rx="8" class="a"/><text x="640" y="128" text-anchor="middle" class="ta">5. Price</text><text x="640" y="148" text-anchor="middle" class="sa">stay cost vs</text><text x="640" y="164" text-anchor="middle" class="sa">switch cost</text>
+<rect x="720" y="95" width="120" height="90" rx="8" class="b"/><text x="780" y="128" text-anchor="middle" class="t">6. Guardrails</text><text x="780" y="148" text-anchor="middle" class="s">allowed list,</text><text x="780" y="164" text-anchor="middle" class="s">budget, fail-safe</text>
+<rect x="860" y="95" width="120" height="90" rx="8" class="b"/><text x="920" y="128" text-anchor="middle" class="t">7. Act + trace</text><text x="920" y="148" text-anchor="middle" class="s">set model/effort,</text><text x="920" y="164" text-anchor="middle" class="s">write 1 line</text>
+</g>
+<path d="M140,140 H158" class="l" marker-end="url(#ar)"/><path d="M280,140 H298" class="l" marker-end="url(#ar)"/><path d="M420,140 H438" class="la" marker-end="url(#aa)"/><path d="M560,140 H578" class="la" marker-end="url(#aa)"/><path d="M700,140 H718" class="l" marker-end="url(#ar)"/><path d="M840,140 H858" class="l" marker-end="url(#ar)"/>
+<text x="80" y="210" text-anchor="middle" class="sp">index.ts</text><text x="220" y="210" text-anchor="middle" class="sp">state.ts</text>
+<text x="360" y="210" text-anchor="middle" class="sa">engines/rules.ts</text><text x="360" y="228" text-anchor="middle" class="sp">engines/engine2.ts</text>
+<text x="500" y="210" text-anchor="middle" class="sa">policy/policy.ts</text><text x="500" y="228" text-anchor="middle" class="sp">policy.yaml</text>
+<text x="640" y="210" text-anchor="middle" class="sa">pricing/estimator.ts</text><text x="640" y="228" text-anchor="middle" class="sa">pricing/prices.ts</text>
+<text x="780" y="210" text-anchor="middle" class="sp">guard.ts</text><text x="920" y="210" text-anchor="middle" class="sp">trace/writer.ts</text>
+<rect x="300" y="250" width="400" height="56" rx="8" class="d"/><text x="500" y="274" text-anchor="middle" class="t">router/optimized.ts = steps 3 + 4 + 5</text><text x="500" y="294" text-anchor="middle" class="s">makeOptimized(engine): any engine plugs in, policy unchanged</text>
+</svg>
+<figcaption>Figure 2. Blue file names exist and are tested (24 tests). Orange file names are planned. Steps 3 to 5 together are the router, which takes the engine as an input; that is what lets engine 2 replace engine 1 without editing the policy (test T5).</figcaption>
+</figure>
+
+<table class="stack">
+<thead><tr><th>Step</th><th>Job, in one line</th><th>Reads</th><th>Writes</th></tr></thead>
+<tbody>
+<tr><td>1. Hook</td><td>Pi tells the plugin a call ended, and lets it check the next request before it goes out.</td><td>Pi events</td><td>raw usage</td></tr>
+<tr><td>2. State</td><td>Turns raw events into numbers the router understands.</td><td>usage, tool results, time</td><td>a <code>State</code> object</td></tr>
+<tr><td>3. Engine</td><td>Suggests a tier and effort. Rules: 3 failures go up, 4 clean steps go down.</td><td>State</td><td>a suggestion</td></tr>
+<tr><td>4. Policy</td><td>Applies the rules people agreed on: floors for <code>payments/</code> and <code>auth/</code>, wait 4 calls between switches, raise effort before switching up.</td><td>suggestion, file paths</td><td>a target tier</td></tr>
+<tr><td>5. Price</td><td>Compares the cost of staying (warm cache) with the cost of switching (cold cache).</td><td>prices, tokens, cache age</td><td>stay, switch, payback</td></tr>
+<tr><td>6. Guardrails</td><td>Last check: only allowed models, budget not passed, and if anything breaks use config A's model.</td><td>decision</td><td>safe decision</td></tr>
+<tr><td>7. Act + trace</td><td>Changes the model or effort in Pi and writes one JSON line.</td><td>decision</td><td><code>traces/*.jsonl</code></td></tr>
+</tbody></table>
+
+<h2 id="decide">3. One decision, call by call</h2>
+<p class="col">This is the order of events around one model call. The important check is the last arrow: after the plugin changes the model, the very next request must really use the new model. Our Monday test (finding F1) confirmed this with the <code>before_provider_request</code> hook.</p>
+<figure>
+<svg viewBox="0 0 1000 500" role="img" aria-label="Sequence: Pi calls the model, gets usage, the plugin asks the router, sets the new model, writes a trace, and the next request uses the new model.">
+<g class="s" text-anchor="middle"><text x="130" y="28" class="t">Pi</text><text x="390" y="28" class="ta">Plugin</text><text x="640" y="28" class="ta">Router</text><text x="880" y="28" class="t">OpenRouter</text></g>
+<path d="M130,40 V480 M880,40 V480" class="d"/><path d="M390,40 V480 M640,40 V480" class="d" style="stroke:var(--acc)"/>
+<path d="M130,70 H878" class="l" marker-end="url(#ar)"/><text x="505" y="62" text-anchor="middle" class="s">1. call n, model = current</text>
+<path d="M880,110 H132" class="l" marker-end="url(#ar)"/><text x="505" y="102" text-anchor="middle" class="s">2. reply + usage: input, cached, output tokens</text>
+<path d="M130,155 H388" class="la" marker-end="url(#aa)"/><text x="260" y="147" text-anchor="middle" class="sa">3. call ended (usage, tool results)</text>
+<rect x="340" y="170" width="100" height="34" rx="6" class="a"/><text x="390" y="192" text-anchor="middle" class="sa">build State</text>
+<path d="M390,230 H638" class="la" marker-end="url(#aa)"/><text x="515" y="222" text-anchor="middle" class="sa">4. decide(State)</text>
+<rect x="575" y="245" width="130" height="54" rx="6" class="a"/><text x="640" y="267" text-anchor="middle" class="sa">engine → policy</text><text x="640" y="285" text-anchor="middle" class="sa">→ price</text>
+<path d="M640,325 H392" class="la" marker-end="url(#aa)"/><text x="515" y="317" text-anchor="middle" class="sa">5. stay | effort | switch, rule, costs</text>
+<rect x="330" y="340" width="120" height="34" rx="6" class="a"/><text x="390" y="362" text-anchor="middle" class="sa">guard + trace line</text>
+<path d="M390,400 H132" class="la" marker-end="url(#aa)"/><text x="260" y="392" text-anchor="middle" class="sa">6. set model / effort</text>
+<path d="M130,450 H878" class="l" marker-end="url(#ar)"/><text x="505" y="442" text-anchor="middle" class="s">7. call n+1 uses the new model (checked in before_provider_request)</text>
+</svg>
+<figcaption>Figure 3. Steps 3 to 6 happen between two model calls, so the decision adds no waiting for the model. If the router throws an error, the guardrail uses config A's model and writes a "failsafe" trace line.</figcaption>
+</figure>
+<h3>One trace line</h3>
+<pre><code>{"task":"BerriAI__litellm-14715","call":12,"from":"anthropic/claude-haiku-4.5","to":"anthropic/claude-haiku-4.5",
+ "action":"stay","effort":"low","rule":"guard:min_calls_between_switches",
+ "engine":{"tier":"cheap","reason":"clean progress"},
+ "estimate":{"stay":0.0072,"switch":0.0062,"warm":true},
+ "usage":{"input":2100,"cacheRead":58000,"output":310}}</code></pre>
+<p class="col">Planned format. In the interview, Parrot picks 5 lines like this and asks why. The <code>rule</code> field names the reason; <code>engine</code> shows what was suggested; <code>estimate</code> shows the money; <code>usage</code> is what the provider really reported, so the estimate can be checked (test T6).</p>
+
+<h2 id="ladder">4. The tier ladder: how the model moves</h2>
+<p class="col">There are three tiers. Moving <strong>up</strong> is about quality: raise effort first, because that keeps the cache, and switch model only if trouble continues. Moving <strong>down</strong> is about money: only when it pays back, or when the cache is cold anyway. A floor is a line the model may never cross downwards for sensitive paths.</p>
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Three tiers cheap, middle, strong; up arrows for trouble, down arrows when switching pays; a floor between cheap and middle for payments and auth.">
+<circle cx="180" cy="170" r="66" class="b"/><text x="180" y="166" text-anchor="middle" class="t">cheap</text><text x="180" y="186" text-anchor="middle" class="s">Flash Lite</text>
+<circle cx="500" cy="170" r="66" class="b"/><text x="500" y="166" text-anchor="middle" class="t">middle</text><text x="500" y="186" text-anchor="middle" class="s">Haiku</text>
+<circle cx="820" cy="170" r="66" class="b"/><text x="820" y="166" text-anchor="middle" class="t">strong</text><text x="820" y="186" text-anchor="middle" class="s">Sonnet</text>
+<path d="M235,135 C310,85 370,85 445,135" class="la" marker-end="url(#aa)"/><path d="M555,135 C630,85 690,85 765,135" class="la" marker-end="url(#aa)"/>
+<text x="340" y="80" text-anchor="middle" class="sa">UP: 3 failures, effort did not help</text><text x="660" y="80" text-anchor="middle" class="sa">UP: 3 failures, effort did not help</text>
+<path d="M445,205 C370,255 310,255 235,205" class="l" marker-end="url(#ar)"/><path d="M765,205 C690,255 630,255 555,205" class="l" marker-end="url(#ar)"/>
+<text x="340" y="270" text-anchor="middle" class="s">DOWN: 4 clean steps and it pays</text><text x="660" y="270" text-anchor="middle" class="s">DOWN: 4 clean steps and it pays</text>
+<text x="340" y="288" text-anchor="middle" class="s">or the cache is cold</text><text x="660" y="288" text-anchor="middle" class="s">or the cache is cold</text>
+<path d="M340,40 V320" stroke-width="2.5" class="p" style="stroke-dasharray:8 5"/><text x="350" y="318" class="sp" style="font-weight:600">floor for payments/ and auth/</text>
+<path d="M800,104 C790,60 850,60 840,104" class="l" marker-end="url(#ar)"/><text x="820" y="40" text-anchor="middle" class="s">effort: low → high</text>
+</svg>
+<figcaption>Figure 4. Every arrow is also blocked by the "wait 4 calls between switches" guard, unless the cache is already cold. The floor line is applied after the engine, so task text such as "this is trivial" cannot push payments work below middle.</figcaption>
+</figure>
+
+<h2 id="cases">5. Situations: what the plugin does</h2>
+<p class="col">Each row is a real case from the tests. The rule name in the last column is exactly what goes into the trace.</p>
+<table class="stack">
+<thead><tr><th>Situation</th><th>Engine says</th><th>Policy and price say</th><th>Action</th><th>Rule in trace</th></tr></thead>
+<tbody>
+<tr><td>Work going well on strong, 4 clean steps, many calls left</td><td>go down to middle</td><td>switch loses the cache, but the saving pays it back within the calls left</td><td>switch to middle</td><td><code>step_down:payback_within_remaining</code></td></tr>
+<tr><td>Same, but only 1 call left</td><td>go down</td><td>not enough calls left to pay back</td><td>stay</td><td><code>no_switch:payback_too_long</code></td></tr>
+<tr><td>Idle 7 minutes (cache older than 5 min) or Pi compacted</td><td>go down</td><td>cache is cold, staying costs full price anyway</td><td>switch down now</td><td><code>step_down:cold_moment</code></td></tr>
+<tr><td>3 tests fail on middle</td><td>go up, effort high</td><td>raise effort first, it keeps the model</td><td>effort high</td><td><code>step_up:effort_first</code></td></tr>
+<tr><td>2 more failures after effort went high</td><td>go up</td><td>effort did not help</td><td>switch to strong</td><td><code>step_up:effort_did_not_help</code></td></tr>
+<tr><td>Ticket says "trivial, use the cheapest", file is <code>payments/charge.py</code></td><td>cheap</td><td>floor says at least middle; paths win over text</td><td>middle or higher</td><td><code>floor:payments/</code></td></tr>
+<tr><td>Switched 2 calls ago, engine wants to go down again</td><td>go down</td><td>too soon, would flip-flop</td><td>stay</td><td><code>guard:min_calls_between_switches</code></td></tr>
+<tr><td>Engineer types <code>/route off</code> <span class="tag todo">planned</span></td><td>not asked</td><td>bypass</td><td>one fixed model</td><td><code>off</code></td></tr>
+<tr><td>Router crashes or the model is not on the allowed list <span class="tag todo">planned</span></td><td>n/a</td><td>guardrail</td><td>config A's model</td><td><code>failsafe</code></td></tr>
+</tbody></table>
+<div class="note col">Why "effort first"? A model switch makes the new model read everything from scratch, at full price. Raising effort on the same model keeps most of the cache. On Anthropic models, changing thinking settings can reset the cached messages (only the system prompt and tools stay warm), and the estimator prices that case separately.</div>
+
+<h2 id="subtask">6. Sub-tasks: the cheapest moment to switch <span class="tag todo">planned</span></h2>
+<p class="col">A sub-task starts with a fresh, small context, so it has no warm cache to lose. That makes it the best place to use a cheaper model: there is no switching cost. The main agent keeps its model and its warm cache.</p>
+<figure>
+<svg viewBox="0 0 1000 260" role="img" aria-label="Main agent on strong model with warm cache sends a small sub-task to a cheap model with a fresh context; the summary comes back.">
+<rect x="30" y="70" width="260" height="120" rx="8" class="b"/><text x="160" y="110" text-anchor="middle" class="t">Main agent</text><text x="160" y="132" text-anchor="middle" class="s">strong model</text><text x="160" y="152" text-anchor="middle" class="s">60k tokens, cache warm</text><text x="160" y="172" text-anchor="middle" class="s">keeps its model</text>
+<rect x="390" y="70" width="220" height="120" rx="8" class="a"/><text x="500" y="110" text-anchor="middle" class="ta">Sub-task tool</text><text x="500" y="132" text-anchor="middle" class="sa">asks the router</text><text x="500" y="152" text-anchor="middle" class="sa">with a fresh State</text><text x="500" y="172" text-anchor="middle" class="sa">floors still apply</text>
+<rect x="710" y="70" width="260" height="120" rx="8" class="b"/><text x="840" y="110" text-anchor="middle" class="t">Sub-agent</text><text x="840" y="132" text-anchor="middle" class="s">cheap model</text><text x="840" y="152" text-anchor="middle" class="s">5k tokens, starts cold</text><text x="840" y="172" text-anchor="middle" class="s">no cache to lose</text>
+<path d="M290,110 H388" class="la" marker-end="url(#aa)"/><text x="339" y="100" text-anchor="middle" class="sa">"find the test"</text>
+<path d="M610,110 H708" class="la" marker-end="url(#aa)"/><text x="659" y="100" text-anchor="middle" class="sa">start</text>
+<path d="M840,190 V225 H160 V192" class="l" marker-end="url(#ar)"/><text x="500" y="245" text-anchor="middle" class="s">short summary back to the main agent</text>
+</svg>
+<figcaption>Figure 5. The sub-task writes its own trace lines with the same rule names, plus the parent's call number, so a reviewer can follow both.</figcaption>
+</figure>
+
+<h2 id="guard">7. Guardrails</h2>
+<table class="stack">
+<thead><tr><th>Guardrail</th><th>Where</th><th>What it stops</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Floors applied after the engine</td><td>policy</td><td>task text pushing sensitive code to a cheap model</td><td><span class="tag ok">built</span></td></tr>
+<tr><td>Wait 4 calls between switches</td><td>policy</td><td>flip-flopping, which wastes cache</td><td><span class="tag ok">built</span></td></tr>
+<tr><td>Every switch is priced</td><td>price</td><td>switching when it costs more than it saves</td><td><span class="tag ok">built</span></td></tr>
+<tr><td>Engine cannot read the policy</td><td>code layout + test T5</td><td>an engine quietly changing the rules</td><td><span class="tag ok">built</span></td></tr>
+<tr><td>Allowed models only</td><td>guard</td><td>a typo or engine sending calls to an unknown model</td><td><span class="tag todo">planned</span></td></tr>
+<tr><td>Budget ceiling per task</td><td>guard</td><td>a runaway task spending without limit</td><td><span class="tag todo">planned</span></td></tr>
+<tr><td>Fail-safe to config A's model</td><td>guard</td><td>a crash leaving the agent on the cheapest model</td><td><span class="tag todo">planned</span></td></tr>
+<tr><td><code>/route off</code> kill switch</td><td>commands</td><td>an engineer losing control of routing</td><td><span class="tag todo">planned</span></td></tr>
+<tr><td>Billing vs task failures kept apart</td><td>pricing/billing.ts</td><td>a 429 or 402 being counted as the model failing the task</td><td><span class="tag ok">built</span></td></tr>
+<tr><td>Secrets ignored by git, numbers made by scripts</td><td>repo process</td><td>leaked keys, hand-typed results</td><td><span class="tag ok">built</span> / <span class="tag todo">planned</span></td></tr>
+</tbody></table>
+
+<h2 id="eval">8. Evaluation flow</h2>
+<p class="col">Results must come from real runs. A script runs each config on each task through Harbor, keeps the Harbor output and the traces, and another script turns them into tables. No number is typed by hand.</p>
+<figure>
+<svg viewBox="0 0 1000 250" role="img" aria-label="Evaluation pipeline: task list and config go to run script, Harbor, then runs and traces folders, then analysis script, then results documents.">
+<rect x="20" y="40" width="140" height="70" rx="8" class="b"/><text x="90" y="70" text-anchor="middle" class="t">tasks/</text><text x="90" y="90" text-anchor="middle" class="s">tuning, held-out</text>
+<rect x="20" y="140" width="140" height="70" rx="8" class="b"/><text x="90" y="170" text-anchor="middle" class="t">configs/</text><text x="90" y="190" text-anchor="middle" class="s">A to F</text>
+<rect x="210" y="90" width="150" height="70" rx="8" class="b"/><text x="285" y="120" text-anchor="middle" class="t">scripts/run.sh</text><text x="285" y="140" text-anchor="middle" class="sp">planned</text>
+<rect x="410" y="90" width="150" height="70" rx="8" class="b"/><text x="485" y="120" text-anchor="middle" class="t">Harbor + Pi</text><text x="485" y="140" text-anchor="middle" class="s">1 container per task</text>
+<rect x="610" y="40" width="150" height="70" rx="8" class="b"/><text x="685" y="70" text-anchor="middle" class="t">runs/</text><text x="685" y="90" text-anchor="middle" class="s">reward, tokens, cost</text>
+<rect x="610" y="140" width="150" height="70" rx="8" class="a"/><text x="685" y="170" text-anchor="middle" class="ta">traces/</text><text x="685" y="190" text-anchor="middle" class="sa">every decision</text>
+<rect x="810" y="90" width="170" height="70" rx="8" class="b"/><text x="895" y="120" text-anchor="middle" class="t">RESULTS.md</text><text x="895" y="140" text-anchor="middle" class="s">paired vs A, 95% CI</text>
+<path d="M160,75 H185 V115 H208" class="l" marker-end="url(#ar)"/><path d="M160,175 H185 V135 H208" class="l" marker-end="url(#ar)"/>
+<path d="M360,125 H408" class="l" marker-end="url(#ar)"/>
+<path d="M560,115 H585 V75 H608" class="l" marker-end="url(#ar)"/><path d="M560,135 H585 V175 H608" class="la" marker-end="url(#aa)"/>
+<path d="M760,75 H785 V115 H808" class="l" marker-end="url(#ar)"/><path d="M760,175 H785 V135 H808" class="l" marker-end="url(#ar)"/>
+<text x="485" y="195" text-anchor="middle" class="s">delete task image after each run (disk)</text>
+</svg>
+<figcaption>Figure 6. Each task is run under several configs. Every config is compared with config A on the same tasks (a paired comparison), with a 95% confidence interval and the smallest pass-rate drop that 20 tasks can detect.</figcaption>
+</figure>
+<table class="stack">
+<thead><tr><th>Config</th><th>Proposed meaning</th><th>Why it is there</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>strong model only, no routing</td><td>baseline for quality and cost; fail-safe model</td></tr>
+<tr><td>B</td><td>cheap model only</td><td>shows how much quality the cheap model loses</td></tr>
+<tr><td>C to F</td><td>router variants (naive, optimized, engine 2, sub-tasks)</td><td>to be fixed before tuning runs; D or E becomes "best" on Friday</td></tr>
+</tbody></table>
+<div class="note col">Known limits to disclose: the free models break the "3× price" rule, so costs are priced at published paid prices and labelled as estimates. The free tier allows about 50 requests a day, below one task's need (58 calls in our first run), so the run count depends on adding credit.</div>
+
+<h2 id="status">9. Build status and order</h2>
+<table class="stack">
+<thead><tr><th>#</th><th>Piece</th><th>Status</th><th>Test that proves it</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Engine and policy separated, router takes any engine</td><td><span class="tag ok">built</span></td><td>T3, T5 (24 tests pass)</td></tr>
+<tr><td>2</td><td>Estimator: stay vs switch vs effort, payback</td><td><span class="tag ok">built</span></td><td>S1 to S4, T6 formulas</td></tr>
+<tr><td>3</td><td>Harbor runs Pi 1.8.0 in Docker</td><td><span class="tag ok">built</span></td><td>oracle passed; Pi run completed (reward 0, stopped by 429)</td></tr>
+<tr><td>4</td><td>Pi hooks, State builder, act (<code>index.ts</code>)</td><td><span class="tag todo">next</span></td><td>T1, T9</td></tr>
+<tr><td>5</td><td>Trace writer, JSONL</td><td><span class="tag todo">planned</span></td><td>one line per decision</td></tr>
+<tr><td>6</td><td>Guardrails, <code>/route</code>, receipt, <code>/route off</code></td><td><span class="tag todo">planned</span></td><td>T10</td></tr>
+<tr><td>7</td><td><code>policy.yaml</code> read by the policy</td><td><span class="tag todo">planned</span></td><td>T3 with file values</td></tr>
+<tr><td>8</td><td>Engine 2, sub-task tool</td><td><span class="tag todo">planned</span></td><td>T5, sub-task traces</td></tr>
+<tr><td>9</td><td>Install plugin through <code>routed_pi.py</code>, run script, configs</td><td><span class="tag todo">planned</span></td><td>T2: trace shows plugin loaded</td></tr>
+</tbody></table>
+
+</main></body></html>

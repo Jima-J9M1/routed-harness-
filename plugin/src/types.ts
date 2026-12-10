@@ -2,6 +2,7 @@
 export type Tier = "cheap" | "middle" | "strong";
 export type Effort = "low" | "medium" | "high";
 export const TIER_ORDER: Tier[] = ["cheap", "middle", "strong"];
+export const rank = (t: Tier) => TIER_ORDER.indexOf(t);
 
 export interface ModelInfo {
   id: string; tier: Tier;
@@ -41,4 +42,7 @@ export interface Decision {
   estimate?: Estimate;
 }
 
-export interface Router { name: string; decide(s: State): Decision }
+/** An engine only SUGGESTS a tier and effort. It never sees the policy; the router applies the policy after it. */
+export interface Engine { name: string; suggest(s: State): Suggestion }
+
+export interface Router { name: string; engine: string; decide(s: State): Decision }
