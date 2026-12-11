@@ -1,0 +1,44 @@
+# Run pool: free models on NVIDIA's API (build.nvidia.com), tested 2026-12-11:
+# all three call tools and report cached tokens. Two model makers: NVIDIA and MiniMax, one host (NVIDIA).
+# The calls are free. Prices are the published paid prices on OpenRouter's /api/v1/models, read 2026-12-11,
+# used to price runs as an ESTIMATE. No cache write price is published, so write = input.
+# Cache lifetime on NVIDIA is not published: 300 s is an assumption (KNOWN_GAPS).
+tiers:
+  strong: nvidia/nemotron-3-ultra-550b-a55b
+  middle: minimaxai/minimax-m3.1-flash
+  cheap: nvidia/nemotron-3.5-lightning-30b-a3b
+
+providers:
+  - name: nvidia
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    api: openai-completions
+
+models:
+  - id: nvidia/nemotron-3-ultra-550b-a55b
+    provider: nvidia
+    tier: strong
+    input: 0.30
+    read: 0.06
+    write: 0.30
+    output: 1.20
+    cache_ttl_sec: 300
+    effort_change_resets_messages: false
+  - id: minimaxai/minimax-m3.1-flash
+    provider: nvidia
+    tier: middle
+    input: 0.075
+    read: 0.0075
+    write: 0.075
+    output: 0.30
+    cache_ttl_sec: 300
+    effort_change_resets_messages: false
+  - id: nvidia/nemotron-3.5-lightning-30b-a3b
+    provider: nvidia
+    tier: cheap
+    input: 0.025
+    read: 0.005
+    write: 0.025
+    output: 0.10
+    cache_ttl_sec: 300
+    effort_change_resets_messages: false

@@ -1,0 +1,24 @@
+# Tuning set: 20 SWE-rebench leaderboard tasks (Harbor swe-rebench/swe-rebench-leaderboard 1.0.1).
+# Chosen 2026-12-11 by scripts/select_tuning.py (seed 20261211) before any tuning run:
+# windows 2025_09..2026_01 (older than the held-out window), no held-out repo,
+# patch 10-60 lines in 1-2 files, 1-20 FAIL_TO_PASS tests, one task per repo.
+CQCL__guppylang-1259
+Jc2k__aiohomekit-500
+PlasmaControl__DESC-1901
+hynek__svcs-140
+prometheus__client_python-1134
+PyPSA__PyPSA-1414
+piskvorky__smart_open-892
+pydata__xarray-10838
+schemathesis__schemathesis-3195
+sympy__sympy-28467
+vndee__llm-sandbox-101
+BerriAI__litellm-16550
+BrianPugh__cyclopts-701
+astropy__astropy-18958
+VRSEN__agency-swarm-468
+deepset-ai__haystack-10189
+getmoto__moto-9549
+tobymao__sqlglot-6563
+modelcontextprotocol__python-sdk-1864
+omni-us__jsonargparse-827

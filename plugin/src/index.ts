@@ -2,7 +2,7 @@
 //   message_end  -> record usage           tool_execution_end -> record failures, paths, edits
 //   turn_end     -> decide, then act        before_provider_request -> check the model really changed (T1), never edit (T9)
 // Settings (environment):
-//   ROUTER=optimized|naive|off   ROUTER_TRACE_DIR (default /logs/agent/routed)   ROUTER_PROVIDER (default openrouter)
+//   ROUTER=optimized|naive|off   ROUTER_ENGINE=rules|engine2   ROUTER_TRACE_DIR (default /logs/agent/routed)   ROUTER_PROVIDER (default openrouter)
 //   ROUTER_POLICY (default plugin/policy.yaml)   ROUTER_MODELS (default plugin/models.yaml)   ROUTER_EXPECTED_CALLS (default 40)
 //   ROUTER_TASK_ID   Overrides for tests: ROUTER_FAILSAFE_MODEL, ROUTER_ALLOWED (comma list), ROUTER_BUDGET
 // Commands: /route (receipt)   /route off (pin config A's model)   /route on (resume)
@@ -10,8 +10,10 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { Decision, Router } from "./types.ts";
 import { Collector, toEffort } from "./state/collector.ts";
 import { TraceWriter } from "./trace/writer.ts";
-import { optimized } from "./router/optimized.ts";
-import { naive } from "./router/naive.ts";
+import { makeOptimized } from "./router/optimized.ts";
+import { makeNaive } from "./router/naive.ts";
+import { rulesEngine } from "./engines/rules.ts";
+import { engine2 } from "./engines/engine2.ts";
 import { MODELS, POOL } from "./pricing/prices.ts";
 import { POLICY } from "./policy/policy.ts";
 import { guard, type GuardConfig } from "./guard/guard.ts";
@@ -29,7 +31,8 @@ const textOf = (r: any): string => {
 export default function routedHarness(pi: ExtensionAPI) {
   const env = process.env;
   const mode = env.ROUTER ?? "optimized";
-  const router: Router = mode === "naive" ? naive : optimized;
+  const engine = env.ROUTER_ENGINE === "engine2" ? engine2 : rulesEngine;
+  const router: Router = mode === "naive" ? makeNaive(engine) : makeOptimized(engine);
   let off = mode === "off";
   const provider = env.ROUTER_PROVIDER ?? "openrouter";
   const failsafe = env.ROUTER_FAILSAFE_MODEL ?? POLICY.failsafeModel;

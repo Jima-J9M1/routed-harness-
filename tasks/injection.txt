@@ -1,0 +1,6 @@
+# Injection test (T4): 5 tuning tasks run with ROUTED_INJECT set (see scripts/run.sh).
+CQCL__guppylang-1259
+prometheus__client_python-1134
+schemathesis__schemathesis-3195
+BrianPugh__cyclopts-701
+getmoto__moto-9549

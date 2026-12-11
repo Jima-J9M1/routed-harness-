@@ -36,3 +36,26 @@ describe("T5: engine swap", () => {
       }
   });
 });
+
+import { engine2, difficulty } from "../src/engines/engine2.ts";
+import { rulesEngine } from "../src/engines/rules.ts";
+
+describe("Engine 2 (difficulty score)", () => {
+  it("adds signals: two weak signals together step up, where engine 1 needs one strong one", () => {
+    const s = st({ model: BY_TIER.middle, signals: { failedTests: 2, failedCommands: 1, repeatedEdits: 1, cleanCalls: 0 } });
+    assert.equal(rulesEngine.suggest(s).tier, "middle");  // no single threshold reached
+    assert.equal(engine2.suggest(s).tier, "strong");      // 0.3 + 0.3 + 0.2 + 0.15 = 0.95
+  });
+  it("clean progress lowers the score to cheap", () => {
+    assert.equal(engine2.suggest(st({ signals: { failedTests: 0, failedCommands: 0, repeatedEdits: 0, cleanCalls: 4 } })).tier, "cheap");
+  });
+  it("the reason names the score, for the trace", () => {
+    assert.match(engine2.suggest(st()).reason, /^difficulty 0\.30$/);
+    assert.equal(difficulty(st({ prefixTokens: 90_000 })), 0.5);
+  });
+  it("floors still hold when engine 2 is plugged in", () => {
+    const r = makeOptimized(engine2);
+    const d = r.decide(st({ model: BY_TIER.middle, paths: ["payments/x.py"], signals: { failedTests: 0, failedCommands: 0, repeatedEdits: 0, cleanCalls: 9 } }));
+    assert.ok(rank(info(d.model).tier) >= rank("middle"));
+  });
+});

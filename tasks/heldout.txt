@@ -1,0 +1,7 @@
+# Held-out set: the five tasks the course staff sent on 2026-12-11 (everyone runs the same five).
+# Do not run before the frozen tag. See HELDOUT.md.
+nesquena__hermes-webui-330_interface
+pyinfra-dev__pyinfra-1679_interface
+copier-org__copier-2646
+olofk__fusesoc-776_interface
+sigma67__ytmusicapi-909_interface
