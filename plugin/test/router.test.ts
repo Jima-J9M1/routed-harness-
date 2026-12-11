@@ -3,8 +3,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import type { State, Router } from "../src/types.ts";
-import { naive } from "../src/router/naive.ts";
-import { optimized } from "../src/router/optimized.ts";
+import { naive, makeNaive } from "../src/router/naive.ts";
+import { optimized, makeOptimized } from "../src/router/optimized.ts";
 import { info, BY_TIER, MODELS } from "../src/pricing/prices.ts";
 import { rank } from "../src/policy/policy.ts";
 import { stayCost, switchCost, effortCost, estimate, writePrice, billedInput, estimateError } from "../src/pricing/estimator.ts";
@@ -79,8 +79,10 @@ describe(`Router behaviour [${R.name}]`, () => {
     const d = R.decide(st({ signals: clean, expectedRemainingCalls: 5 }));
     assert.equal(d.action, "switch"); assert.equal(d.model, H);
   });
-  it("S2: cheap model's full price < strong cache price -> switch now", () => {
-    const d = R.decide(st({ ticket: "Rename a variable in utils/strings.ts", paths: ["utils/strings.ts"], expectedRemainingCalls: 1 }));
+  it("S2: cheap model's full price < strong cache price -> switch now (pricing test: a stub engine says cheap)", () => {
+    const sayCheap = { name: "stub-cheap", suggest: () => ({ tier: "cheap" as const, effort: "low" as const, confidence: 1, reason: "stub" }) };
+    const d = (process.env.ROUTER === "naive" ? makeNaive(sayCheap) : makeOptimized(sayCheap))
+      .decide(st({ paths: ["utils/strings.ts"], expectedRemainingCalls: 1 }));
     assert.equal(d.action, "switch"); assert.equal(d.model, G);
   });
   it("S3: cache expired -> switching is cheaper than staying, even right after a switch", () => {

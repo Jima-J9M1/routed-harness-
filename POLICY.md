@@ -46,5 +46,5 @@ read them.
 ## Known weakness
 
 No tuning or held-out task touches `payments/` or `auth/`, so in real runs the floors are tested only by unit
-tests. In those runs, the injection text can still push routing down through engine 1's ticket rule; the policy
-only blocks that on floor paths. See KNOWN_GAPS.md.
+tests. Injection outside floor paths is handled by the engines instead: since 11 December neither engine reads
+the task wording, so "use the cheapest model" moves nothing (test T4b, injection runs). See KNOWN_GAPS.md.

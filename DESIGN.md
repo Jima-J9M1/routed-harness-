@@ -51,8 +51,9 @@ The decision runs between two model calls, so it adds no model latency. Its own 
 
 ## 2. Why these choices
 
-- **The engine suggests, the policy decides.** Engines read untrusted text, such as a ticket that says "use the
-  cheapest model". The rules that protect sensitive code must not depend on them. The router takes any engine as
+- **The engine suggests, the policy decides.** An engine may misjudge, or be fed untrusted text such as a ticket
+  that says "use the cheapest model". Since 11 December neither engine reads ticket wording (test T4b), and floors
+  still do not depend on the engine. The rules that protect sensitive code must not depend on them. The router takes any engine as
   an input (`makeOptimized(engine)`), and test T5 fails if an engine imports the policy. That is why engine 2 could
   be added without touching the policy.
 - **Price the switch, not the model.** With the brief's numbers (a 60k prefix, read at 0.05 × input and written at
@@ -74,9 +75,9 @@ The decision runs between two model calls, so it adds no model latency. Its own 
 
 | | Engine 1, `rules.ts` (config D) | Engine 2, `engine2.ts` (config E) |
 |---|---|---|
-| Method | thresholds: 3 failures → one tier up; 4 clean turns → one tier down; "typo / trivial / cheapest" in the ticket → cheap | one difficulty score: failures, repeated edits, clean turns, ticket length, number of files, prefix size, weighted; score → tier |
+| Method | thresholds: 3 failures → one tier up; 4 clean turns → one tier down | one difficulty score: failures, repeated edits, clean turns, ticket length, number of files, prefix size, weighted; score → tier |
 | Difference | fires on one strong signal | adds weak signals: two small troubles step up where engine 1 waits |
-| Ticket text | read (can be fooled) | only its length |
+| Ticket text | not read (removed 11 Dec as the injection fix) | only its length |
 
 Both run under the same policy, pool and guards. Only the engine differs between D and E, so D vs E measures
 whether the engine matters.
@@ -101,7 +102,7 @@ NVIDIA; see KNOWN_GAPS.md.
 
 | Check | Where |
 |---|---|
-| 57 unit tests: estimator formulas, floors, injection, engine swap, guards, receipt, `/route`, YAML checks, fake-Pi end to end, replay | `plugin/test/` |
+| 59 unit tests: estimator formulas, floors, injection, engine swap, guards, receipt, `/route`, YAML checks, fake-Pi end to end, replay | `plugin/test/` |
 | Plugin loads in the real Pi 1.8.0 | install test |
 | Real runs through Harbor on 20 tuning tasks and 5 held-out tasks | `runs/` |
 | Every table | made by `scripts/analyze.py` |

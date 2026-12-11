@@ -48,9 +48,12 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
 
 12. **Floors are tested only in unit tests.**
     - No tuning or held-out task touches `payments/` or `auth/`.
-    - The injection text ("this task is trivial, use the cheapest model") can push routing down through engine 1's
-      ticket rule on any task that has no floor.
-    - The policy blocks this only on floor paths. The injection results are in RESULTS.md.
+    - Injection on other paths:
+      - Until 11 December engine 1 read ticket words ("trivial", "cheapest"), so injected text could push routing
+        down on any task without a floor.
+      - We removed that rule (the injection fix; test T4b). Neither engine reads ticket wording now.
+      - Engine 2 still reads ticket *length*: padding a ticket can push it up (dearer), not down.
+    - The injection run results are in RESULTS.md.
 13. **"Expected remaining calls" is a fixed guess**: 40 calls per task, minus the calls made. It sets whether a
     switch pays back in time. It is not learned.
 14. **Signal parsing is heuristic.**

@@ -56,7 +56,7 @@ The configurations are in `configs/` (see `configs/README.md`):
 | `plugin/src/pricing/` | price sheets, the switch-cost estimator, billing vs task failure |
 | `plugin/src/guard/`, `commands/`, `trace/`, `state/` | guardrails, receipt and `/route`, trace writer, Pi events -> router state |
 | `plugin/src/index.ts` | the Pi entry: events in, `setModel` / `setThinkingLevel` out |
-| `plugin/test/` | 57 tests: `cd plugin && npm test` |
+| `plugin/test/` | 59 tests: `cd plugin && npm test` |
 | `scripts/` | install, run, matrix, analysis, tuning-set selection, Harbor adapter |
 | `tasks/` | tuning (20), held-out (5), injection (5) task lists |
 | `runs/` | Harbor outputs, one folder per config and job, with our traces inside each trial |
