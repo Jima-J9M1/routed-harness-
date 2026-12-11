@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 CONFIG="${1:?config letter, e.g. A}"; LIST="${2:?task list file}"; ATTEMPTS="${3:-1}"
 HARBOR="${HARBOR:-/Users/jima/Documents/revelo/harbor_venv/bin/harbor}"
 DATASET="${DATASET:-swe-rebench/swe-rebench-leaderboard}"
-MIN_FREE_GB="${MIN_FREE_GB:-8}"
+MIN_FREE_GB="${MIN_FREE_GB:-4}"   # Docker reuses freed space inside its disk file, so the Mac figure overstates the risk
 
 [ -f .env ] || { echo "missing .env with the provider keys" >&2; exit 1; }
 set -a; . ./.env; . "configs/$CONFIG.env"; set +a
