@@ -31,7 +31,8 @@ grep -vE '^\s*(#|$)' "$LIST" | while read -r TASK; do
   "$HARBOR" run -d "$DATASET" -i "swe-rebench/$TASK" "${AGENT_ARGS[@]}" -m "$MODEL" \
     --n-attempts "$ATTEMPTS" --n-concurrent 1 --jobs-dir "runs/$CONFIG" --job-name "$JOB" \
     --agent-setup-timeout-multiplier 3 --delete --yes </dev/null || echo "harbor exited with $? for $TASK" >&2
-  # One task image is ~4-5 GB: remove it before the next task.
+  # One task image is ~4-5 GB: remove it before the next task (KEEP_IMAGE=1 keeps it for the next config).
+  [ -n "${KEEP_IMAGE:-}" ] && continue
   docker images --format '{{.Repository}}:{{.Tag}} {{.ID}}' | grep -i "$(echo "$TASK" | tr 'A-Z' 'a-z' | cut -c1-30)" \
     | awk '{print $2}' | xargs -r docker rmi -f >/dev/null 2>&1 || true
   docker image prune -f >/dev/null 2>&1 || true

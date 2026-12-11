@@ -104,11 +104,13 @@ export default function routedHarness(pi: ExtensionAPI) {
     const cur = ctx.model?.id ?? "";
     const effort = toEffort(ctx.thinkingLevel ?? pi.getThinkingLevel());
     const toolChars = JSON.stringify(e.toolResults).length;
-    let d: Decision | null = null, failed: string | null = null, seen: State | null = null;
+    let d: Decision | null = null, failed: string | null = null, seen: State | null = null, decideMs = 0;
+    const t0 = performance.now();
     try {
       if (!MODELS[cur]) throw new Error(`model ${cur} is not in the pool`);
       seen = c.toState(cur, effort, Date.now(), toolChars, expectedCalls);
       d = router.decide(seen);
+      decideMs = performance.now() - t0;
     } catch (err) {
       failed = String((err as Error).message ?? err);
     }
@@ -128,7 +130,7 @@ export default function routedHarness(pi: ExtensionAPI) {
       pi.setThinkingLevel(d.effort);
       applied = true; c.onEffortRaise();
     }
-    trace.write("decision", { call: c.calls, turn: e.turnIndex, from: cur, to: d.model, action: d.action, effort: d.effort,
+    trace.write("decision", { decideMs: +decideMs.toFixed(3), call: c.calls, turn: e.turnIndex, from: cur, to: d.model, action: d.action, effort: d.effort,
       rule: d.rule, engine: d.engine, estimate: d.estimate, cacheWarm: d.estimate?.warm,
       // what the router saw BEFORE deciding (a switch resets the counters afterwards)
       seen: seen && { signals: seen.signals, prefixTokens: seen.prefixTokens, newTokens: seen.newTokens,
