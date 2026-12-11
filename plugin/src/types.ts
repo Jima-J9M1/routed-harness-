@@ -5,7 +5,7 @@ export const TIER_ORDER: Tier[] = ["cheap", "middle", "strong"];
 export const rank = (t: Tier) => TIER_ORDER.indexOf(t);
 
 export interface ModelInfo {
-  id: string; tier: Tier;
+  id: string; tier: Tier; provider: string;
   input: number; read: number; write: number; output: number;
   ttlSec: number;        // provider cache lifetime
   effortChangeResetsMessages: boolean; // Anthropic: changing thinking params invalidates cached messages (docs)

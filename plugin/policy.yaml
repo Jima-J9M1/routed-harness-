@@ -1,0 +1,24 @@
+# Routing policy: the rules people agreed on. Read POLICY.md for the reason behind each rule.
+# The engine never reads this file. The router applies these rules AFTER the engine's suggestion.
+# Change a value here, bump the version, and the next run uses it. No code change needed.
+version: 0.2.0
+
+# Floors: work on these paths never runs below this tier. Paths come from the files the agent
+# touches or that the task names. Task wording ("this is trivial") cannot lower a floor.
+floors:
+  - path: payments/
+    min: middle
+  - path: auth/
+    min: middle
+
+# Switching rules
+switching:
+  min_calls_between_switches: 4   # stops flip-flopping between models, unless the cache is already cold
+  effort_grace_calls: 2           # after raising effort, this many more failing calls before switching up
+  extra_thinking_tokens: 3000     # assumed extra output when effort goes to high (used to price it)
+
+# Guardrails: the last check before any change
+guard:
+  budget_per_task_usd: 2.0        # at list prices; above it, no step UP in model or effort
+  allowed_models: all             # "all" = every model in models.yaml, or a list of model ids
+  failsafe_model: tier:strong     # used if the router fails; config A's model, never the cheapest

@@ -3,8 +3,8 @@
 //   turn_end     -> decide, then act        before_provider_request -> check the model really changed (T1), never edit (T9)
 // Settings (environment):
 //   ROUTER=optimized|naive|off   ROUTER_TRACE_DIR (default /logs/agent/routed)   ROUTER_PROVIDER (default openrouter)
-//   ROUTER_FAILSAFE_MODEL (default: the strong model = config A)   ROUTER_EXPECTED_CALLS (default 40)   ROUTER_TASK_ID
-//   ROUTER_ALLOWED (comma list, default: the whole pool)   ROUTER_BUDGET (dollars per task at list prices, default 2)
+//   ROUTER_POLICY (default plugin/policy.yaml)   ROUTER_MODELS (default plugin/models.yaml)   ROUTER_EXPECTED_CALLS (default 40)
+//   ROUTER_TASK_ID   Overrides for tests: ROUTER_FAILSAFE_MODEL, ROUTER_ALLOWED (comma list), ROUTER_BUDGET
 // Commands: /route (receipt)   /route off (pin config A's model)   /route on (resume)
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { Decision, Router } from "./types.ts";
@@ -12,7 +12,8 @@ import { Collector, toEffort } from "./state/collector.ts";
 import { TraceWriter } from "./trace/writer.ts";
 import { optimized } from "./router/optimized.ts";
 import { naive } from "./router/naive.ts";
-import { BY_TIER, MODELS } from "./pricing/prices.ts";
+import { MODELS, POOL } from "./pricing/prices.ts";
+import { POLICY } from "./policy/policy.ts";
 import { guard, type GuardConfig } from "./guard/guard.ts";
 import { buildReceipt, formatReceipt, listCost, type CallRecord } from "./commands/receipt.ts";
 import { writeFileSync } from "node:fs";
@@ -31,13 +32,13 @@ export default function routedHarness(pi: ExtensionAPI) {
   const router: Router = mode === "naive" ? naive : optimized;
   let off = mode === "off";
   const provider = env.ROUTER_PROVIDER ?? "openrouter";
-  const failsafe = env.ROUTER_FAILSAFE_MODEL ?? BY_TIER.strong;
+  const failsafe = env.ROUTER_FAILSAFE_MODEL ?? POLICY.failsafeModel;
   const expectedCalls = Number(env.ROUTER_EXPECTED_CALLS ?? 40);
   const traceDir = env.ROUTER_TRACE_DIR ?? "/logs/agent/routed";
   const trace = new TraceWriter(traceDir, { task: env.ROUTER_TASK_ID, router: off ? "off" : router.name, engine: router.engine });
   const guardCfg: GuardConfig = {
-    allowed: new Set((env.ROUTER_ALLOWED ?? Object.keys(MODELS).join(",")).split(",").map((x) => x.trim()).filter(Boolean)),
-    budget: Number(env.ROUTER_BUDGET ?? 2),
+    allowed: new Set(env.ROUTER_ALLOWED ? env.ROUTER_ALLOWED.split(",").map((x) => x.trim()).filter(Boolean) : POLICY.allowedModels),
+    budget: env.ROUTER_BUDGET !== undefined ? Number(env.ROUTER_BUDGET) : POLICY.budgetPerTask,
     failsafe,
   };
   guardCfg.allowed.add(failsafe);
@@ -45,12 +46,23 @@ export default function routedHarness(pi: ExtensionAPI) {
   const acted: string[] = [];   // "action:rule" for every applied decision, for the receipt
   let spent = 0;
   const receipt = () => buildReceipt(calls, acted, off, failsafe);
+  // Extra OpenAI-compatible providers from models.yaml (for example NVIDIA). Keys come from the environment only.
+  for (const p of POOL.providers) {
+    pi.registerProvider(p.name, {
+      baseUrl: p.base_url, apiKey: "$" + p.api_key_env, api: p.api as any,
+      models: Object.values(MODELS).filter((m) => m.provider === p.name).map((m) => ({
+        id: m.id, name: m.id, input: ["text"], reasoning: false, contextWindow: 128_000, maxTokens: 16_384,
+        cost: { input: m.input, output: m.output, cacheRead: m.read, cacheWrite: m.write },
+      })),
+    } as any);
+  }
   const c = new Collector();
   let expectModel: string | null = null; // set after a switch; checked at the next request
   let requests = 0;
 
   pi.on("session_start", async (_e, ctx) => {
     trace.write("session_start", { model: ctx.model?.id, thinking: ctx.thinkingLevel, pool: Object.keys(MODELS),
+      policy: { file: POLICY.file, version: POLICY.version }, models_file: POOL.file,
       allowed: [...guardCfg.allowed], budget: guardCfg.budget, failsafe, off });
   });
 
@@ -104,7 +116,7 @@ export default function routedHarness(pi: ExtensionAPI) {
 
     let applied = d.action === "stay";
     if (d.action === "switch") {
-      const m = ctx.modelRegistry.find(provider, d.model);
+      const m = ctx.modelRegistry.find(MODELS[d.model]?.provider ?? provider, d.model);
       applied = m ? await pi.setModel(m) : false;
       if (applied) { c.onSwitch(); expectModel = d.model; }
     } else if (d.action === "effort") {
@@ -126,7 +138,7 @@ export default function routedHarness(pi: ExtensionAPI) {
       const a = args.trim();
       if (a === "off") {
         off = true;
-        const m = ctx.modelRegistry.find(provider, failsafe);
+        const m = ctx.modelRegistry.find(MODELS[failsafe]?.provider ?? provider, failsafe);
         const ok = m ? await pi.setModel(m) : false;
         if (ok) c.onSwitch();
         trace.write("route_off", { pinned: failsafe, ok });
