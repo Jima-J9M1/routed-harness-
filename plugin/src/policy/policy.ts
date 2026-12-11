@@ -28,7 +28,22 @@ const int = (v: any, where: string) => {
 
 export function loadPolicy(file: string): Policy {
   const y: any = parseYaml(readFileSync(file, "utf8"));
-  const floors = (y.floors ?? []).map((f: any, i: number) => {
+  // A renamed or missing key must stop the plugin, never load as "no rule" (interim incident A, floor-gone-quiet).
+  const KNOWN: Record<string, string[]> = {
+    "": ["version", "floors", "switching", "guard"],
+    switching: ["min_calls_between_switches", "effort_grace_calls", "extra_thinking_tokens"],
+    guard: ["budget_per_task_usd", "allowed_models", "failsafe_model"],
+  };
+  for (const [section, keys] of Object.entries(KNOWN)) {
+    const obj = section ? y[section] : y;
+    if (!obj || typeof obj !== "object") throw new Error(`${file}: missing section "${section}"`);
+    for (const k of keys) if (!(k in obj)) throw new Error(`${file}: missing key "${section ? section + "." : ""}${k}"`);
+    for (const k of Object.keys(obj)) if (!keys.includes(k)) throw new Error(`${file}: unknown key "${section ? section + "." : ""}${k}" (renamed?)`);
+  }
+  if (!Array.isArray(y.floors)) throw new Error(`${file}: "floors" must be a list (write "floors: []" to have none)`);
+  for (const [i, f] of y.floors.entries())
+    for (const k of Object.keys(f ?? {})) if (!["path", "min"].includes(k)) throw new Error(`${file}: floors[${i}] has unknown key "${k}" (renamed?)`);
+  const floors = y.floors.map((f: any, i: number) => {
     if (typeof f?.path !== "string" || !f.path) throw new Error(`${file}: floors[${i}].path missing`);
     if (!TIER_ORDER.includes(f.min)) throw new Error(`${file}: floors[${i}].min must be one of ${TIER_ORDER.join(", ")}`);
     return { path: f.path, min: f.min as Tier };

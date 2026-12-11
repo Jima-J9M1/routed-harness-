@@ -54,6 +54,11 @@ describe("policy.yaml", () => {
     assert.throws(() => loadPolicy(tmp("p.yaml", BASE.replace("failsafe_model: tier:strong", "failsafe_model: gpt-9"))), /not a model in models.yaml/);
     assert.throws(() => loadPolicy(tmp("p.yaml", BASE.replace("budget_per_task_usd: 2.0", "budget_per_task_usd: lots"))), /budget_per_task_usd/);
   });
+  it("interim incident A: a renamed floors key stops the plugin instead of loading no floors", () => {
+    assert.throws(() => loadPolicy(tmp("p.yaml", BASE.replace("floors:\n", "minimum_tiers:\n"))), /missing key "floors"|unknown key "minimum_tiers"/);
+    assert.throws(() => loadPolicy(tmp("p.yaml", BASE.replace("    min: middle", "    min_tier: middle"))), /unknown key "min_tier"/);
+    assert.throws(() => loadPolicy(tmp("p.yaml", BASE.replace("budget_per_task_usd", "budget_usd"))), /budget_per_task_usd|unknown key "guard.budget_usd"/);
+  });
   it("allowed_models can be a list", () => {
     const p = loadPolicy(tmp("p.yaml", BASE.replace("allowed_models: all", `allowed_models: [${BY_TIER.strong}, ${BY_TIER.middle}]`)));
     assert.deepEqual(p.allowedModels, [BY_TIER.strong, BY_TIER.middle]);
