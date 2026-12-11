@@ -210,3 +210,19 @@ describe("/route explains decisions in plain words", () => {
       /reached its budget/);
   });
 });
+
+import { execFileSync } from "node:child_process";
+describe("REPLAY: a trace reproduces its decisions", () => {
+  it("rebuilds each State from the trace and the router decides the same", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "routed-"));
+    process.env.ROUTER_TRACE_DIR = dir; process.env.ROUTER = "optimized"; delete process.env.ROUTER_BUDGET; delete process.env.ROUTER_ALLOWED;
+    const { default: plugin } = await import("../src/index.ts");
+    const f = fakePi(BY_TIER.middle); plugin(f.pi);
+    await f.emit("before_agent_start", { messageType: "user", prompt: "Fix the bug in utils/x.py", systemPrompt: "x".repeat(8000) });
+    const steps = [true, true, true, false, false, false, false, false, false];
+    for (const [i, bad] of steps.entries())
+      await oneCall(f, i, { name: "bash", args: { command: "pytest" }, isError: bad, out: bad ? "4 failed" : "9 passed" });
+    const out = execFileSync("node", ["../scripts/replay.ts", join(dir, "decisions.jsonl")], { encoding: "utf8" });
+    assert.match(out, /replayed 9 decisions with optimized\/rules: 9 same, 0 different, 0 skipped/);
+  });
+});

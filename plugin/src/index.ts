@@ -73,7 +73,10 @@ export default function routedHarness(pi: ExtensionAPI) {
   });
 
   pi.on("before_agent_start", async (e: any) => {
-    if (e.messageType === "user" && !c.ticket) c.setTicket(e.prompt ?? "");
+    if (e.messageType === "user" && !c.ticket) {
+      c.setTicket(e.prompt ?? "");
+      trace.write("ticket", { ticket: c.ticket }); // replay needs it: engine 1 reads the ticket text
+    }
     c.systemTokens = Math.ceil(String(e.systemPrompt ?? "").length / 4);
   });
 
@@ -137,7 +140,8 @@ export default function routedHarness(pi: ExtensionAPI) {
       // what the router saw BEFORE deciding (a switch resets the counters afterwards)
       seen: seen && { signals: seen.signals, prefixTokens: seen.prefixTokens, newTokens: seen.newTokens,
         secondsSinceLastCall: +seen.secondsSinceLastCall.toFixed(1), compacted: seen.compacted, callsSinceSwitch: seen.callsSinceSwitch,
-        failuresSinceEffortRaise: seen.failuresSinceEffortRaise, expectedRemainingCalls: seen.expectedRemainingCalls },
+        failuresSinceEffortRaise: seen.failuresSinceEffortRaise, expectedRemainingCalls: seen.expectedRemainingCalls,
+        systemTokens: seen.systemTokens, effort: seen.effort, paths: seen.paths },
       paths: [...c.paths].slice(0, 20), applied, error: failed, spent: +spent.toFixed(6),
       guarded: raw !== d ? { action: raw.action, model: raw.model, rule: raw.rule } : undefined });
     if (applied && d.action !== "stay") acted.push(`${d.action}:${d.rule}`);
