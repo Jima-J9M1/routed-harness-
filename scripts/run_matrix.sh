@@ -16,6 +16,7 @@ one_task() {
   docker images --format '{{.Repository}} {{.ID}}' | grep -i "$(echo "$task" | tr 'A-Z' 'a-z' | cut -c1-30)" \
     | awk '{print $2}' | xargs -r docker rmi -f >/dev/null 2>&1 || true
   docker image prune -f >/dev/null 2>&1 || true
+  docker builder prune -f >/dev/null 2>&1 || true   # unused build cache grows ~5 GB per task
   rm -f "$f"
   echo "$(date -u +%H:%M:%S) done $task"
 }
