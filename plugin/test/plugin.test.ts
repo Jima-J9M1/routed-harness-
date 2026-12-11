@@ -64,19 +64,23 @@ describe("Collector: Pi events -> State", () => {
 // ---------- fake Pi ----------
 function fakePi(startModel: string) {
   const handlers: Record<string, Function[]> = {};
-  const state = { model: { id: startModel, provider: "openrouter" }, thinking: "low", setModelCalls: [] as string[] };
+  const state = { model: { id: startModel, provider: "openrouter" }, thinking: "low", setModelCalls: [] as string[], notes: [] as string[] };
+  const commands: Record<string, any> = {};
   const pi: any = {
     on: (ev: string, h: Function) => { (handlers[ev] ??= []).push(h); return () => {}; },
     setModel: async (m: any) => { state.model = m; state.setModelCalls.push(m.id); return true; },
     getThinkingLevel: () => state.thinking,
     setThinkingLevel: (l: string) => { state.thinking = l; },
+    registerCommand: (name: string, o: any) => { commands[name] = o; },
   };
   const ctx = () => ({
     model: state.model, thinkingLevel: state.thinking,
     modelRegistry: { find: (p: string, id: string) => (p === "openrouter" ? { id, provider: p } : undefined) },
+    ui: { notify: (msg: string) => { state.notes.push(msg); } },
   });
+  const command = (name: string, args: string) => commands[name].handler(args, ctx());
   const emit = async (ev: string, e: any) => { let r; for (const h of handlers[ev] ?? []) r = await h(e, ctx()); return r; };
-  return { pi, state, emit };
+  return { pi, state, emit, command };
 }
 const lines = (f: string) => existsSync(f) ? readFileSync(f, "utf8").trim().split("\n").map((l) => JSON.parse(l)) : [];
 
@@ -133,5 +137,57 @@ describe("Plugin with a fake Pi", () => {
     for (let i = 0; i < 6; i++) await oneCall(f, i, { name: "bash", args: { command: "ls" }, isError: false, out: "" });
     assert.equal(f.state.setModelCalls.length, 0);
     assert.equal(lines(join(dir, "decisions.jsonl")).filter((x) => x.ev === "decision").length, 0);
+  });
+});
+
+describe("Step 6: guardrails, receipt, /route", () => {
+  let dir: string;
+  beforeEach(() => { dir = mkdtempSync(join(tmpdir(), "routed-")); process.env.ROUTER_TRACE_DIR = dir; process.env.ROUTER = "optimized";
+    delete process.env.ROUTER_ALLOWED; delete process.env.ROUTER_BUDGET; });
+
+  it("guard: a switch to a model outside the allowed list does not happen", async () => {
+    process.env.ROUTER_ALLOWED = `${BY_TIER.middle}`;   // strong is not allowed, except as fail-safe...
+    process.env.ROUTER_FAILSAFE_MODEL = BY_TIER.middle;  // ...so make the fail-safe middle too
+    const { default: plugin } = await import("../src/index.ts");
+    const f = fakePi(BY_TIER.middle); plugin(f.pi);
+    for (let i = 0; i < 4; i++) await oneCall(f, i, { name: "bash", args: { command: "pytest" }, isError: true, out: "5 failed" });
+    assert.ok(!f.state.setModelCalls.includes(BY_TIER.strong), `${f.state.setModelCalls}`);
+    const d = lines(join(dir, "decisions.jsonl")).filter((x) => x.ev === "decision");
+    assert.ok(d.some((x) => x.rule.startsWith("guard:not_allowed")), d.map((x) => x.rule).join(","));
+    delete process.env.ROUTER_FAILSAFE_MODEL;
+  });
+
+  it("guard: over budget, no step up in effort or model", async () => {
+    process.env.ROUTER_BUDGET = "0";
+    const { default: plugin } = await import("../src/index.ts");
+    const f = fakePi(BY_TIER.middle); plugin(f.pi);
+    for (let i = 0; i < 4; i++) await oneCall(f, i, { name: "bash", args: { command: "pytest" }, isError: true, out: "5 failed" });
+    assert.equal(f.state.thinking, "low"); assert.equal(f.state.setModelCalls.length, 0);
+    assert.ok(lines(join(dir, "decisions.jsonl")).some((x) => x.ev === "decision" && x.rule.startsWith("guard:budget")));
+  });
+
+  it("/route off pins config A's model and stops routing; /route on resumes", async () => {
+    const { default: plugin } = await import("../src/index.ts");
+    const f = fakePi(BY_TIER.middle); plugin(f.pi);
+    await f.command("route", "off");
+    assert.deepEqual(f.state.setModelCalls, [BY_TIER.strong]);
+    for (let i = 0; i < 3; i++) await oneCall(f, i, { name: "bash", args: { command: "pytest" }, isError: true, out: "5 failed" });
+    assert.equal(lines(join(dir, "decisions.jsonl")).filter((x) => x.ev === "decision").length, 0);
+    await f.command("route", "on");
+    await oneCall(f, 9, { name: "bash", args: { command: "ls" }, isError: false, out: "" });
+    assert.equal(lines(join(dir, "decisions.jsonl")).filter((x) => x.ev === "decision").length, 1);
+  });
+
+  it("/route shows the receipt; agent_end saves receipt.json with cost vs config A", async () => {
+    const { default: plugin } = await import("../src/index.ts");
+    const f = fakePi(BY_TIER.middle); plugin(f.pi);
+    for (let i = 0; i < 2; i++) await oneCall(f, i, { name: "bash", args: { command: "ls" }, isError: false, out: "" });
+    await f.command("route", "");
+    assert.match(f.state.notes.at(-1)!, /cache hit 96\.7%/);
+    await f.emit("agent_end", { messages: [] });
+    const r = JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8"));
+    assert.equal(r.calls, 2);
+    assert.ok(r.configACost > r.listCost, "Haiku should be cheaper than Sonnet for the same tokens");
+    assert.ok(r.savingVsA > 0.6 && r.savingVsA < 0.7, String(r.savingVsA)); // Haiku is 1/3 of Sonnet's price
   });
 });

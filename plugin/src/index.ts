@@ -4,6 +4,8 @@
 // Settings (environment):
 //   ROUTER=optimized|naive|off   ROUTER_TRACE_DIR (default /logs/agent/routed)   ROUTER_PROVIDER (default openrouter)
 //   ROUTER_FAILSAFE_MODEL (default: the strong model = config A)   ROUTER_EXPECTED_CALLS (default 40)   ROUTER_TASK_ID
+//   ROUTER_ALLOWED (comma list, default: the whole pool)   ROUTER_BUDGET (dollars per task at list prices, default 2)
+// Commands: /route (receipt)   /route off (pin config A's model)   /route on (resume)
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { Decision, Router } from "./types.ts";
 import { Collector, toEffort } from "./state/collector.ts";
@@ -11,6 +13,10 @@ import { TraceWriter } from "./trace/writer.ts";
 import { optimized } from "./router/optimized.ts";
 import { naive } from "./router/naive.ts";
 import { BY_TIER, MODELS } from "./pricing/prices.ts";
+import { guard, type GuardConfig } from "./guard/guard.ts";
+import { buildReceipt, formatReceipt, listCost, type CallRecord } from "./commands/receipt.ts";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const textOf = (r: any): string => {
   if (typeof r === "string") return r;
@@ -22,18 +28,30 @@ const textOf = (r: any): string => {
 export default function routedHarness(pi: ExtensionAPI) {
   const env = process.env;
   const mode = env.ROUTER ?? "optimized";
-  const router: Router | null = mode === "naive" ? naive : mode === "off" ? null : optimized;
+  const router: Router = mode === "naive" ? naive : optimized;
+  let off = mode === "off";
   const provider = env.ROUTER_PROVIDER ?? "openrouter";
   const failsafe = env.ROUTER_FAILSAFE_MODEL ?? BY_TIER.strong;
   const expectedCalls = Number(env.ROUTER_EXPECTED_CALLS ?? 40);
-  const trace = new TraceWriter(env.ROUTER_TRACE_DIR ?? "/logs/agent/routed",
-    { task: env.ROUTER_TASK_ID, router: router?.name ?? "off", engine: router?.engine });
+  const traceDir = env.ROUTER_TRACE_DIR ?? "/logs/agent/routed";
+  const trace = new TraceWriter(traceDir, { task: env.ROUTER_TASK_ID, router: off ? "off" : router.name, engine: router.engine });
+  const guardCfg: GuardConfig = {
+    allowed: new Set((env.ROUTER_ALLOWED ?? Object.keys(MODELS).join(",")).split(",").map((x) => x.trim()).filter(Boolean)),
+    budget: Number(env.ROUTER_BUDGET ?? 2),
+    failsafe,
+  };
+  guardCfg.allowed.add(failsafe);
+  const calls: CallRecord[] = [];
+  const acted: string[] = [];   // "action:rule" for every applied decision, for the receipt
+  let spent = 0;
+  const receipt = () => buildReceipt(calls, acted, off, failsafe);
   const c = new Collector();
   let expectModel: string | null = null; // set after a switch; checked at the next request
   let requests = 0;
 
   pi.on("session_start", async (_e, ctx) => {
-    trace.write("session_start", { model: ctx.model?.id, thinking: ctx.thinkingLevel, pool: Object.keys(MODELS) });
+    trace.write("session_start", { model: ctx.model?.id, thinking: ctx.thinkingLevel, pool: Object.keys(MODELS),
+      allowed: [...guardCfg.allowed], budget: guardCfg.budget, failsafe, off });
   });
 
   pi.on("before_agent_start", async (e: any) => {
@@ -45,7 +63,11 @@ export default function routedHarness(pi: ExtensionAPI) {
     const m = e.message;
     if (m?.role !== "assistant" || !m.usage) return;
     const u = m.usage;
-    c.onAssistant({ input: u.input ?? 0, output: u.output ?? 0, cacheRead: u.cacheRead ?? 0, cacheWrite: u.cacheWrite ?? 0 }, Date.now());
+    const rec: CallRecord = { model: m.model, input: u.input ?? 0, output: u.output ?? 0, cacheRead: u.cacheRead ?? 0,
+      cacheWrite: u.cacheWrite ?? 0, billed: u.cost?.total ?? 0 };
+    calls.push(rec);
+    spent += MODELS[rec.model] ? listCost(rec, MODELS[rec.model]) : rec.billed;
+    c.onAssistant(rec, Date.now());
     trace.write("usage", { call: c.calls, model: m.model, input: u.input, cacheRead: u.cacheRead, cacheWrite: u.cacheWrite,
       output: u.output, cost: u.cost?.total, error: m.errorMessage?.slice(0, 160) });
   });
@@ -62,7 +84,7 @@ export default function routedHarness(pi: ExtensionAPI) {
 
   pi.on("turn_end", async (e, ctx) => {
     c.onTurnEnd();
-    if (!router || !e.toolResults?.length) return; // no tool results = the agent is finishing; nothing to route
+    if (off || !e.toolResults?.length) return; // routing off, or the agent is finishing: nothing to route
     const cur = ctx.model?.id ?? "";
     const effort = toEffort(ctx.thinkingLevel ?? pi.getThinkingLevel());
     const toolChars = JSON.stringify(e.toolResults).length;
@@ -77,6 +99,9 @@ export default function routedHarness(pi: ExtensionAPI) {
     if (!d) d = { action: cur === failsafe ? "stay" : "switch", model: failsafe, effort, rule: "failsafe",
       engine: { tier: "strong", effort, confidence: 0, reason: failed ?? "" } };
 
+    const raw = d;
+    d = guard(d, { current: cur, spent }, guardCfg);
+
     let applied = d.action === "stay";
     if (d.action === "switch") {
       const m = ctx.modelRegistry.find(provider, d.model);
@@ -88,9 +113,41 @@ export default function routedHarness(pi: ExtensionAPI) {
     }
     trace.write("decision", { call: c.calls, turn: e.turnIndex, from: cur, to: d.model, action: d.action, effort: d.effort,
       rule: d.rule, engine: d.engine, estimate: d.estimate, signals: c.signals, cacheWarm: d.estimate?.warm,
-      paths: [...c.paths].slice(0, 20), applied, error: failed });
+      paths: [...c.paths].slice(0, 20), applied, error: failed, spent: +spent.toFixed(6),
+      guarded: raw !== d ? { action: raw.action, model: raw.model, rule: raw.rule } : undefined });
+    if (applied && d.action !== "stay") acted.push(`${d.action}:${d.rule}`);
     c.afterDecision();
   });
+
+  // Kill switch and receipt. In --print runs, ROUTER=off does the same as /route off.
+  pi.registerCommand("route", {
+    description: "Routing: /route shows the receipt, /route off pins config A's model, /route on resumes",
+    handler: async (args, ctx) => {
+      const a = args.trim();
+      if (a === "off") {
+        off = true;
+        const m = ctx.modelRegistry.find(provider, failsafe);
+        const ok = m ? await pi.setModel(m) : false;
+        if (ok) c.onSwitch();
+        trace.write("route_off", { pinned: failsafe, ok });
+        ctx.ui.notify(`Routing OFF. Pinned to ${failsafe}${ok ? "" : " (could not set model)"}.`, ok ? "info" : "warning");
+      } else if (a === "on") {
+        off = false;
+        trace.write("route_on", {});
+        ctx.ui.notify(`Routing ON (${router.name}, engine ${router.engine}).`, "info");
+      } else {
+        ctx.ui.notify(formatReceipt(receipt()), "info");
+      }
+    },
+  });
+
+  // Receipt at the end of the run, next to the trace, for runs/ and RESULTS.md.
+  const saveReceipt = () => {
+    const r = receipt();
+    trace.write("receipt", r as unknown as Record<string, unknown>);
+    try { writeFileSync(join(traceDir, "receipt.json"), JSON.stringify(r, null, 2)); } catch { /* never break the agent */ }
+  };
+  pi.on("agent_end", async () => saveReceipt());
 
   // T1: the request after a switch must name the new model. T9: we return nothing, so the payload is never changed.
   pi.on("before_provider_request", (e: any) => {
