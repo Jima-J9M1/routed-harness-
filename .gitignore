@@ -17,3 +17,4 @@ dist/
 # Harbor scratch space (graded output goes in runs/ and traces/)
 jobs/
 tmp/
+__pycache__/
