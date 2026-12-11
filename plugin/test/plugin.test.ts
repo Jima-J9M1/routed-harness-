@@ -186,10 +186,27 @@ describe("Step 6: guardrails, receipt, /route", () => {
     for (let i = 0; i < 2; i++) await oneCall(f, i, { name: "bash", args: { command: "ls" }, isError: false, out: "" });
     await f.command("route", "");
     assert.match(f.state.notes.at(-1)!, /cache hit 96\.7%/);
+    assert.match(f.state.notes.at(-1)!, /Call 1: stayed on .*because the engine saw no reason to change/);
     await f.emit("agent_end", { messages: [] });
     const r = JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8"));
     assert.equal(r.calls, 2);
     assert.ok(r.configACost > r.listCost, "Haiku should be cheaper than Sonnet for the same tokens");
     assert.ok(r.savingVsA > 0.6 && r.savingVsA < 0.7, String(r.savingVsA)); // Haiku is 1/3 of Sonnet's price
+  });
+});
+
+import { explain } from "../src/commands/explain.ts";
+describe("/route explains decisions in plain words", () => {
+  it("a priced step-down names the reason and both costs", () => {
+    const s = explain({ call: 4, action: "switch", from: "nvidia/a-ultra", to: "minimaxai/b-flash", rule: "step_down:pays_now", effort: "low",
+      engine: { tier: "middle", reason: "clean progress" }, estimate: { stay: 0.00058, switch: 0.00049, warm: true } });
+    assert.equal(s, "Call 4: switched a-ultra -> b-flash, because the work was going well and switching was already cheaper than staying. " +
+      "Engine suggested middle (clean progress). Next call: staying $0.00058, switching $0.00049.");
+  });
+  it("a floor names the path; guards keep their reason", () => {
+    assert.match(explain({ call: 2, action: "stay", from: "x/s", to: "x/s", rule: "floor:payments/", effort: "low", engine: { tier: "cheap", reason: "ticket looks trivial" } }),
+      /files touched include payments\/, which has a minimum tier/);
+    assert.match(explain({ call: 3, action: "stay", from: "x/s", to: "x/s", rule: "guard:budget (wanted effort:x/s, step_up:effort_first)", effort: "low", engine: { tier: "strong", reason: "trouble" } }),
+      /reached its budget/);
   });
 });

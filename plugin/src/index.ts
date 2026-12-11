@@ -18,6 +18,7 @@ import { MODELS, POOL } from "./pricing/prices.ts";
 import { POLICY } from "./policy/policy.ts";
 import { guard, type GuardConfig } from "./guard/guard.ts";
 import { buildReceipt, formatReceipt, listCost, type CallRecord } from "./commands/receipt.ts";
+import { explain, type DecisionRecord } from "./commands/explain.ts";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -46,6 +47,7 @@ export default function routedHarness(pi: ExtensionAPI) {
   };
   guardCfg.allowed.add(failsafe);
   const calls: CallRecord[] = [];
+  const recent: DecisionRecord[] = []; // the last decisions, for /route
   const acted: string[] = [];   // "action:rule" for every applied decision, for the receipt
   let spent = 0;
   const paidFree = env.ROUTER_PAID === "free"; // free-tier runs: nothing was paid, costs are estimates at list prices
@@ -139,12 +141,15 @@ export default function routedHarness(pi: ExtensionAPI) {
       paths: [...c.paths].slice(0, 20), applied, error: failed, spent: +spent.toFixed(6),
       guarded: raw !== d ? { action: raw.action, model: raw.model, rule: raw.rule } : undefined });
     if (applied && d.action !== "stay") acted.push(`${d.action}:${d.rule}`);
+    recent.push({ call: c.calls, action: applied ? d.action : "stay", from: cur, to: d.model, rule: d.rule, effort: d.effort,
+      engine: d.engine, estimate: d.estimate });
+    if (recent.length > 5) recent.shift();
     c.afterDecision();
   });
 
   // Kill switch and receipt. In --print runs, ROUTER=off does the same as /route off.
   pi.registerCommand("route", {
-    description: "Routing: /route shows the receipt, /route off pins config A's model, /route on resumes",
+    description: "Routing: /route explains the latest decisions and shows the receipt, /route off pins config A's model, /route on resumes",
     handler: async (args, ctx) => {
       const a = args.trim();
       if (a === "off") {
@@ -159,7 +164,8 @@ export default function routedHarness(pi: ExtensionAPI) {
         trace.write("route_on", {});
         ctx.ui.notify(`Routing ON (${router.name}, engine ${router.engine}).`, "info");
       } else {
-        ctx.ui.notify(formatReceipt(receipt()), "info");
+        const last = recent.length ? recent.map(explain).join("\n") : "No routing decisions yet.";
+        ctx.ui.notify(`Latest decisions:\n${last}\n\n${formatReceipt(receipt())}`, "info");
       }
     },
   });
