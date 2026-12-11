@@ -7,7 +7,7 @@
 //   ROUTER_TASK_ID   Overrides for tests: ROUTER_FAILSAFE_MODEL, ROUTER_ALLOWED (comma list), ROUTER_BUDGET
 // Commands: /route (receipt)   /route off (pin config A's model)   /route on (resume)
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import type { Decision, Router } from "./types.ts";
+import type { Decision, Router, State } from "./types.ts";
 import { Collector, toEffort } from "./state/collector.ts";
 import { TraceWriter } from "./trace/writer.ts";
 import { makeOptimized } from "./router/optimized.ts";
@@ -48,7 +48,8 @@ export default function routedHarness(pi: ExtensionAPI) {
   const calls: CallRecord[] = [];
   const acted: string[] = [];   // "action:rule" for every applied decision, for the receipt
   let spent = 0;
-  const receipt = () => buildReceipt(calls, acted, off, failsafe);
+  const paidFree = env.ROUTER_PAID === "free"; // free-tier runs: nothing was paid, costs are estimates at list prices
+  const receipt = () => buildReceipt(calls, acted, off, failsafe, paidFree);
   // Extra OpenAI-compatible providers from models.yaml (for example NVIDIA). Keys come from the environment only.
   for (const p of POOL.providers) {
     pi.registerProvider(p.name, {
@@ -79,9 +80,9 @@ export default function routedHarness(pi: ExtensionAPI) {
     if (m?.role !== "assistant" || !m.usage) return;
     const u = m.usage;
     const rec: CallRecord = { model: m.model, input: u.input ?? 0, output: u.output ?? 0, cacheRead: u.cacheRead ?? 0,
-      cacheWrite: u.cacheWrite ?? 0, billed: u.cost?.total ?? 0 };
+      cacheWrite: u.cacheWrite ?? 0, piCost: u.cost?.total ?? 0 };
     calls.push(rec);
-    spent += MODELS[rec.model] ? listCost(rec, MODELS[rec.model]) : rec.billed;
+    spent += MODELS[rec.model] ? listCost(rec, MODELS[rec.model]) : rec.piCost;
     c.onAssistant(rec, Date.now());
     trace.write("usage", { call: c.calls, model: m.model, input: u.input, cacheRead: u.cacheRead, cacheWrite: u.cacheWrite,
       output: u.output, cost: u.cost?.total, error: m.errorMessage?.slice(0, 160) });
@@ -103,10 +104,11 @@ export default function routedHarness(pi: ExtensionAPI) {
     const cur = ctx.model?.id ?? "";
     const effort = toEffort(ctx.thinkingLevel ?? pi.getThinkingLevel());
     const toolChars = JSON.stringify(e.toolResults).length;
-    let d: Decision | null = null, failed: string | null = null;
+    let d: Decision | null = null, failed: string | null = null, seen: State | null = null;
     try {
       if (!MODELS[cur]) throw new Error(`model ${cur} is not in the pool`);
-      d = router.decide(c.toState(cur, effort, Date.now(), toolChars, expectedCalls));
+      seen = c.toState(cur, effort, Date.now(), toolChars, expectedCalls);
+      d = router.decide(seen);
     } catch (err) {
       failed = String((err as Error).message ?? err);
     }
@@ -127,7 +129,11 @@ export default function routedHarness(pi: ExtensionAPI) {
       applied = true; c.onEffortRaise();
     }
     trace.write("decision", { call: c.calls, turn: e.turnIndex, from: cur, to: d.model, action: d.action, effort: d.effort,
-      rule: d.rule, engine: d.engine, estimate: d.estimate, signals: c.signals, cacheWarm: d.estimate?.warm,
+      rule: d.rule, engine: d.engine, estimate: d.estimate, cacheWarm: d.estimate?.warm,
+      // what the router saw BEFORE deciding (a switch resets the counters afterwards)
+      seen: seen && { signals: seen.signals, prefixTokens: seen.prefixTokens, newTokens: seen.newTokens,
+        secondsSinceLastCall: +seen.secondsSinceLastCall.toFixed(1), compacted: seen.compacted, callsSinceSwitch: seen.callsSinceSwitch,
+        failuresSinceEffortRaise: seen.failuresSinceEffortRaise, expectedRemainingCalls: seen.expectedRemainingCalls },
       paths: [...c.paths].slice(0, 20), applied, error: failed, spent: +spent.toFixed(6),
       guarded: raw !== d ? { action: raw.action, model: raw.model, rule: raw.rule } : undefined });
     if (applied && d.action !== "stay") acted.push(`${d.action}:${d.rule}`);

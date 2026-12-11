@@ -52,7 +52,8 @@ class RoutedPi(Pi):
         # Harbor's version check runs ". ~/.nvm/nvm.sh; pi --version": an empty file keeps that harmless.
         await self.exec_as_agent(environment, command="mkdir -p ~/.nvm && touch ~/.nvm/nvm.sh && pi --version")
         # The plugin: source, policy, pool files. Read-only for the agent.
-        await self.exec_as_root(environment, command=f"mkdir -p {REMOTE}")
+        # docker cp needs the parent folders to exist before it copies into them.
+        await self.exec_as_root(environment, command=f"mkdir -p {REMOTE}/plugin {REMOTE}/configs")
         await environment.upload_dir(REPO / "plugin" / "src", f"{REMOTE}/plugin/src")
         await environment.upload_file(REPO / "plugin" / "policy.yaml", f"{REMOTE}/plugin/policy.yaml")
         await environment.upload_file(REPO / "plugin" / "models.yaml", f"{REMOTE}/plugin/models.yaml")

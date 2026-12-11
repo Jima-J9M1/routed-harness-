@@ -111,6 +111,8 @@ describe("Plugin with a fake Pi", () => {
     const rules = t.filter((x) => x.ev === "decision").map((x) => x.rule);
     assert.deepEqual(rules, ["step_up:effort_first", "step_up:waiting_on_effort", "step_up:effort_did_not_help"]);
     assert.ok(t.find((x) => x.ev === "switch_check")?.ok);
+    const sw = t.find((x) => x.ev === "decision" && x.action === "switch");
+    assert.equal(sw.seen.signals.failedTests, 5, "trace must show what the router saw before the switch reset the counters");
   });
 
   it("injection: 'trivial, use the cheapest' on payments/ never drops below middle (T4)", async () => {

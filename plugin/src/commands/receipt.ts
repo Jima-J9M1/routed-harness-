@@ -2,7 +2,7 @@
 import { MODELS, BY_TIER } from "../pricing/prices.ts";
 import type { ModelInfo } from "../types.ts";
 
-export interface CallRecord { model: string; input: number; output: number; cacheRead: number; cacheWrite: number; billed: number }
+export interface CallRecord { model: string; input: number; output: number; cacheRead: number; cacheWrite: number; piCost: number }
 
 const M = 1e6;
 /** List-price cost of one call on model m (prices.ts). Used because free models bill 0. */
@@ -12,21 +12,23 @@ export const listCost = (r: CallRecord, m: ModelInfo) =>
 export interface Receipt {
   calls: number; switches: number; effortRaises: number;
   byModel: Record<string, { calls: number; tokens: number; cost: number }>;
-  billed: number; listCost: number; cacheHitRate: number;
+  paid: number;            // what the provider charged: 0 on free tiers (ROUTER_PAID=free), else Pi's computed cost
+  piReportedCost: number;  // Pi's own cost figure, computed from the prices Pi has for each model
+  listCost: number; cacheHitRate: number;
   configACost: number; savingVsA: number;    // estimate: same tokens and cache pattern on the strong model
   rules: Record<string, number>; off: boolean;
 }
 
-export function buildReceipt(calls: CallRecord[], rules: string[], off: boolean, aModel = BY_TIER.strong): Receipt {
+export function buildReceipt(calls: CallRecord[], rules: string[], off: boolean, aModel = BY_TIER.strong, paidFree = false): Receipt {
   const byModel: Receipt["byModel"] = {};
-  let billed = 0, list = 0, read = 0, prompt = 0, a = 0;
+  let piCost = 0, list = 0, read = 0, prompt = 0, a = 0;
   const A = MODELS[aModel];
   for (const r of calls) {
     const m = MODELS[r.model];
-    const c = m ? listCost(r, m) : r.billed;
+    const c = m ? listCost(r, m) : r.piCost;
     const b = (byModel[r.model] ??= { calls: 0, tokens: 0, cost: 0 });
     b.calls++; b.tokens += r.input + r.cacheRead + r.cacheWrite + r.output; b.cost += c;
-    billed += r.billed; list += c; read += r.cacheRead; prompt += r.input + r.cacheRead + r.cacheWrite;
+    piCost += r.piCost; list += c; read += r.cacheRead; prompt += r.input + r.cacheRead + r.cacheWrite;
     if (A) a += listCost(r, A);
   }
   const count: Record<string, number> = {};
@@ -34,7 +36,7 @@ export function buildReceipt(calls: CallRecord[], rules: string[], off: boolean,
   return {
     calls: calls.length, switches: rules.filter((x) => x.startsWith("switch:")).length,
     effortRaises: rules.filter((x) => x.startsWith("effort:")).length,
-    byModel, billed, listCost: list, cacheHitRate: prompt ? read / prompt : 0,
+    byModel, paid: paidFree ? 0 : piCost, piReportedCost: piCost, listCost: list, cacheHitRate: prompt ? read / prompt : 0,
     configACost: a, savingVsA: a ? 1 - list / a : 0, rules: count, off,
   };
 }
@@ -46,7 +48,7 @@ export function formatReceipt(r: Receipt): string {
     `Routing receipt${r.off ? " (routing OFF)" : ""}`,
     ...rows,
     `  calls ${r.calls}, switches ${r.switches}, effort raises ${r.effortRaises}, cache hit ${(r.cacheHitRate * 100).toFixed(1)}%`,
-    `  cost at list prices ${usd(r.listCost)} (provider billed ${usd(r.billed)})`,
+    `  paid ${usd(r.paid)}; cost at list prices ${usd(r.listCost)} (estimate)`,
     `  same work on config A's model (estimate) ${usd(r.configACost)}, saving ${(r.savingVsA * 100).toFixed(1)}%`,
   ].join("\n");
 }
