@@ -16,7 +16,8 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
    - Single runs make per-task results noisy: an agent can pass on one try and fail on the next.
 3. **Configuration C (pi-jev-router) was not run.** It is optional, and we could not reach Jev.
 4. **Configuration F** uses terminus-2 through LiteLLM's NVIDIA route (`nvidia_nim/...`). It is on fewer tasks
-   than D, or not run, as RESULTS.md states.
+   than D, or not run, as RESULTS.md states. **It was not run:** one attempt was stopped by rate limits
+   (`runs/F-aborted/`), and the free keys' capacity went to the held-out set.
 5. **The tuning set has small tasks.** They were chosen by fixed rules (`scripts/select_tuning.py`): 10–60 changed
    lines in 1–2 files, so free models finish in time. Results may not hold for larger changes.
 6. **Infra failures** (container setup errors, provider timeouts) are counted apart from task failures, and are
@@ -86,7 +87,10 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
     router never trades a pass for speed. RESULTS.md checks each configuration against it.
 21. **No "stop when stuck" rule.** Engine 2 keeps a high score while the agent loops, so it pays for strong-tier
     calls that do not help (prometheus: 169 calls, failed). Nothing caps calls per task except Harbor's timeout
-    and the budget guard.
+    and the budget guard. **Held-out showed the other direction:** on fusesoc, E stepped down to the cheap model
+    and then made no change for 560 calls until the 50-minute timeout (692 calls, failed; A and B passed). A loop
+    with no failing command gives the router no signal to step up. That one run is two thirds of E's
+    Sonnet-priced held-out cost (RESULTS.md).
 
 22. **First held-out attempt was rate-limited and rerun.** On 12 Dec 09:38–10:15 UTC we ran 2 held-out tasks at
     once plus config F on one free NVIDIA key. 59 calls got "429 Too Many Requests" and agents stopped after 8–32

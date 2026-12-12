@@ -30,8 +30,8 @@ Numbers come from `scripts/analyze.py` and the files named. None is typed by han
 
 | # | Claim | Evidence | Strength | Limits |
 |---|---|---|---|---|
-| 11 | On the tuning set, E costs about a fifth of A per passed task at list prices ($0.031 vs $0.170), and about the same at Sonnet prices ($1.14 vs $1.31). | RESULTS.md tuning table; `results/trials-tuning.csv`. | Measured, high confidence on the token counts; medium on the dollars | Estimates: we paid $0 (KNOWN_GAPS 7). One E loop (prometheus) is a large share of E's Sonnet-priced cost. Held-out: RESULTS.md. |
-| 12 | On tuning, E's pass rate is not detectably below A's: +7 points, 95% CI [−20, +35]; the design detects a drop of about 38 points. | RESULTS.md paired table. | Measured | We do **not** claim "no loss" or "better": drops under ~38 points (tuning) can hide; held-out has 5 tasks and detects less. |
+| 11 | On the tuning set, E costs about a fifth of A per passed task at list prices ($0.031 vs $0.170), and about the same at Sonnet prices ($1.14 vs $1.31). | RESULTS.md tuning table; `results/trials-tuning.csv`. | Measured, high confidence on the token counts; medium on the dollars | Estimates: we paid $0 (KNOWN_GAPS 7). One E loop (prometheus) is a large share of E's Sonnet-priced cost. **Held-out does not repeat the Sonnet-price result:** E's list cost was 38% of A's on the 4 shared tasks, but at Sonnet prices it was 2.5× A's, because of one 692-call loop on fusesoc (RESULTS.md held-out). |
+| 12 | On tuning, E's pass rate is not detectably below A's: +7 points, 95% CI [−20, +35]; the design detects a drop of about 38 points. | RESULTS.md paired table. | Measured | We do **not** claim "no loss" or "better": drops under ~38 points (tuning) can hide; held-out: E +0.00, 95% CI [−1.30, +1.30] on 4 tasks (won hermes-webui, lost fusesoc), which detects nothing. |
 | 13 | The plugin's decision time is negligible: about 4–6 ms of decision time per task, against a median agent time of 137–195 s. | RESULTS.md, column "Plugin decide ms/task" (from `decideMs` in every decision record). | Measured, high | |
 | 14 | The switch estimate is right to about ±12% on a typical call: median error +11.5% for switches (n=66) and −10% for warm stays (n=651); 73% and 75% within ±25%. | `scripts/estimate_check.py` → `results/estimate-check-tuning.txt`. | Measured, medium | Tails are wide (p90 error 52% stay, 185% switch). Summed, stays are 33% low. Switching **back** to a model used earlier in the run is overestimated: 13 of 16 read cache (median 71% of the prefix) but the estimate assumes cold (FAILURES 4). |
 | 15 | D and E pass different tasks; E passed 2 more on tuning at the same cost per pass. | RESULTS.md per-task table. | Measured, low | 14 tasks, one run each: inside the noise. E was chosen on cost and pass count, not on proven accuracy. |
@@ -44,7 +44,8 @@ Numbers come from `scripts/analyze.py` and the files named. None is typed by han
 - That routing never loses quality. Only that no loss above the stated detectable size showed up.
 - That raising effort helps on these models. It was a no-op in every run (KNOWN_GAPS 10).
 - Anything about tasks larger than 60 changed lines (KNOWN_GAPS 5).
-- That E is more accurate than A. Its +1 task on tuning is noise.
+- That E is more accurate than A. Its +1 task on tuning is noise, and on held-out it is level (1 each).
+- That routing lowers cost whatever the price gap. On held-out, at Sonnet prices, E cost 2.5× A.
 
 ## Weakest claim
 

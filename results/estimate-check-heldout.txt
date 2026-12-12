@@ -1,0 +1,4 @@
+stay (warm cache): n=918  median error -4.1%  median |error| 4.6%  p90 |error| 14.4%  within 25%: 886/918  total est $0.3828 vs billed $0.4053
+stay (cold cache): n=3  median error +0.3%  median |error| 0.3%  p90 |error| 0.3%  within 25%: 2/3  total est $0.0073 vs billed $0.0069
+switch: n=21  median error +11.9%  median |error| 11.9%  p90 |error| 297.1%  within 25%: 13/21  total est $0.1186 vs billed $0.0791
+switches whose next call read from cache anyway (estimate assumed cold): 12/21
