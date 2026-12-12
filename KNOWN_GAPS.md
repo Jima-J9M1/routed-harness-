@@ -64,7 +64,7 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
         down on any task without a floor.
       - We removed that rule (the injection fix; test T4b). Neither engine reads ticket wording now.
       - Engine 2 still reads ticket *length*: padding a ticket can push it up (dearer), not down.
-    - The injection run results are in RESULTS.md.
+    - The injection run results are in TUNING.md.
 13. **"Expected remaining calls" is a fixed guess**: 40 calls per task, minus the calls made. It sets whether a
     switch pays back in time. It is not learned.
 14. **Signal parsing is heuristic.**

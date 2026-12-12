@@ -50,7 +50,7 @@ week's tuning and held-out runs. "Happened" = 1, "did not happen" = 0. Brier sco
 ## 2. Task failures
 
 Per-trial rows (calls, tokens, cost, time, outcome) are in `results/trials-tuning.csv` and
-`results/trials-heldout.csv`; the per-task pass table is in RESULTS.md. Tuning: A failed 9 of 14 tasks, B 10,
+`results/trials-heldout.csv`; the per-task pass tables are in RESULTS.md (held-out) and TUNING.md (tuning). Tuning: A failed 9 of 14 tasks, B 10,
 D 10, E 8. Seven tasks failed on all four configurations (guppylang, smart_open, sympy, llm-sandbox, litellm,
 cyclopts, agency-swarm); those say nothing about routing. The failures that do:
 

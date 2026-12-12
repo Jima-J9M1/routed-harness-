@@ -75,7 +75,7 @@ The configurations are in `configs/` (see `configs/README.md`):
 
 ## Reports
 
-DESIGN.md, POLICY.md, REPLAY.md, RESULTS.md, FAILURES.md, CLAIMS.md, KNOWN_GAPS.md, MEMO.md, HELDOUT.md, PREDICTIONS.md.
+DESIGN.md, POLICY.md, REPLAY.md, RESULTS.md, TUNING.md, FAILURES.md, CLAIMS.md, KNOWN_GAPS.md, MEMO.md, HELDOUT.md, PREDICTIONS.md.
 
 ## Credits
 

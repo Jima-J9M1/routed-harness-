@@ -38,7 +38,7 @@ original in `guarded`.
 ## Results
 
 `plugin/test/plugin.test.ts` ("REPLAY") replays a fake-Pi trace: 9 of 9 decisions are the same. The replay counts
-for all real D and E traces are in RESULTS.md.
+for all real D and E traces are in TUNING.md (tuning) and RESULTS.md (held-out).
 
 ## Counterfactual replay: the injection line
 
