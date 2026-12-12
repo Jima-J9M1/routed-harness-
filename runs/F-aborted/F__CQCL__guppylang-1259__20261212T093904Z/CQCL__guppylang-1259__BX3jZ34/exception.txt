@@ -1,0 +1,168 @@
+Traceback (most recent call last):
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/llms/openai/openai.py", line 929, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/litellm_core_utils/logging_utils.py", line 297, in async_wrapper
+    result = await func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/llms/openai/openai.py", line 460, in make_openai_chat_completion_request
+    raise e
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/llms/openai/openai.py", line 437, in make_openai_chat_completion_request
+    await openai_aclient.chat.completions.with_raw_response.create(
+        **data, timeout=timeout
+    )
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/openai/_legacy_response.py", line 384, in wrapped
+    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/openai/resources/chat/completions/completions.py", line 2814, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+    ...<54 lines>...
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/openai/_base_client.py", line 1931, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/openai/_base_client.py", line 1716, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/main.py", line 620, in acompletion
+    response = await init_response
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/llms/openai/openai.py", line 989, in acompletion
+    raise OpenAIError(
+    ...<4 lines>...
+    )
+litellm.llms.openai.common_utils.OpenAIError: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/trial/trial.py", line 961, in run
+    await self._execute_agent()
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/trial/trial.py", line 370, in _execute_agent
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1605, in run
+    await self._run_agent_loop(
+    ...<4 lines>...
+    )
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1306, in _run_agent_loop
+    ) = await self._handle_llm_interaction(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        chat, prompt, logging_paths, original_instruction, self._session
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1181, in _handle_llm_interaction
+    llm_response = await self._query_llm(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+        chat, prompt, logging_paths, original_instruction, session
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 193, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1171, in _query_llm
+    raise e
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/agents/terminus_2/terminus_2.py", line 1004, in _query_llm
+    llm_response = await chat.chat(
+                   ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/llms/chat.py", line 89, in chat
+    llm_response: LLMResponse = await self._model.call(
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 193, in async_wrapped
+    return await copy(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/llms/lite_llm.py", line 396, in call
+    self._handle_litellm_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/llms/lite_llm.py", line 631, in _handle_litellm_error
+    raise e
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/llms/lite_llm.py", line 360, in call
+    response = await litellm.acompletion(**completion_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/utils.py", line 2090, in wrapper_async
+    raise e
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/utils.py", line 1889, in wrapper_async
+    result = await original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/main.py", line 639, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2456, in exception_type
+    raise e
+  File "/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 392, in exception_type
+    raise RateLimitError(
+    ...<4 lines>...
+    )
+litellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: Nvidia_nimException - Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}

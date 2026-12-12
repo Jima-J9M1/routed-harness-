@@ -1,0 +1,7 @@
+New Terminal Output:
+
+(testbed) root@60e1fe1e4a56:/testbed# grep -r "def int_op" guppylang_internals/
+grep: guppylang_internals/: No such file or directory
+(testbed) root@60e1fe1e4a56:/testbed# grep -r "int_op" guppylang_internals/ --include="*.py" | head -20
+grep: guppylang_internals/: No such file or directory
+(testbed) root@60e1fe1e4a56:/testbed#

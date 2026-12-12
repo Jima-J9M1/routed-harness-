@@ -1,0 +1,82 @@
+New Terminal Output:
+(testbed) root@60e1fe1e4a56:/testbed# ls -la
+total 736
+drwxrwxrwx 13 root root   4096 May 31  2026 .
+drwxr-xr-x  1 root root   4096 Dec 12 09:59 ..
+drwxrwxrwx  8 root root   4096 May 31  2026 .git
+-rw-r--r--  1 root root     61 May 31  2026 .git-blame-ignore-revs
+drwxrwxrwx  3 root root   4096 May 31  2026 .github
+-rw-r--r--  1 root root   2741 May 31  2026 .gitignore
+-rw-r--r--  1 root root   1878 May 31  2026 .pre-commit-config.yaml
+-rw-r--r--  1 root root     63 May 31  2026 .release-please-manifest.json
+-rw-r--r--  1 root root    432 May 31  2026 .typos.toml
+drwxr-xr-x  6 root root   4096 May 31  2026 .venv
+-rw-r--r--  1 root root   1024 May 31  2026 CITATIONS.bib
+-rw-r--r--  1 root root  12393 May 31  2026 Cargo.lock
+-rw-r--r--  1 root root    536 May 31  2026 Cargo.toml
+-rw-r--r--  1 root root   6840 May 31  2026 DEVELOPMENT.md
+-rw-r--r--  1 root root  11357 May 31  2026 LICENCE
+-rw-r--r--  1 root root    330 May 31  2026 MANIFEST.in
+-rw-r--r--  1 root root   1796 May 31  2026 README.md
+drwxrwxrwx  2 root root   4096 May 31  2026 assets
+-rw-r--r--  1 root root     79 May 31  2026 codecov.yml
+-rw-r--r--  1 root root   2804 May 31  2026 devenv.lock
+-rw-r--r--  1 root root    576 May 31  2026 devenv.nix
+-rw-r--r--  1 root root    171 May 31  2026 devenv.yaml
+drwxrwxrwx  3 root root   4096 May 31  2026 docs
+drwxrwxrwx  3 root root   4096 May 31  2026 examples
+drwxrwxrwx  3 root root   4096 May 31  2026 guppylang
+drwxrwxrwx  3 root root   4096 May 31  2026 guppylang-internals
+-rw-r--r--  1 root root   3704 May 31  2026 justfile
+drwxrwxrwx  3 root root   4096 May 31  2026 miette-py
+-rw-r--r--  1 root root   1937 May 31  2026 pyproject.toml
+-rw-r--r--  1 root root   1181 May 31  2026 release-please-config.json
+-rw-r--r--  1 root root   2263 May 31  2026 ruff.toml
+drwxr-xr-x  5 root root   4096 May 31  2026 target
+drwxrwxrwx  7 root root   4096 May 31  2026 tests
+-rw-r--r--  1 root root 593221 May 31  2026 uv.lock
+(testbed) root@60e1fe1e4a56:/testbed# find . -type f -name '*.py' | head -20
+./docs/api-docs/conf.py
+./docs/api-docs/__init__.py
+./examples/__init__.py
+./tests/util.py
+./tests/test_type_printing.py
+./tests/bencher.py
+./tests/test_pytest_hang.py
+./tests/diagnostics/test_diagnostics_rendering.py
+./tests/diagnostics/__init__.py
+./tests/diagnostics/test_miette_rendering.py
+./tests/error/util.py
+./tests/error/overload_errors/no_match_generic.py
+./tests/error/overload_errors/no_match_zero.py
+./tests/error/overload_errors/no_match_many.py
+./tests/error/overload_errors/no_match_return.py
+./tests/error/overload_errors/no_match_one.py
+./tests/error/overload_errors/__init__.py
+./tests/error/overload_errors/subscript.py
+./tests/error/overload_errors/higher_order.py
+./tests/error/comptime_expr_errors/list_different_tys.py
+find: ‘standard output’: Broken pipe
+find: write error
+(testbed) root@60e1fe1e4a56:/testbed# grep -r "__mod__" . --include="*.py" 2>/dev/null | head -20
+./.venv/lib/python3.13/site-packages/mypy/operators.py:    "%": "__mod__",
+./.venv/lib/python3.13/site-packages/mypy/operators.py:    "__mod__": "__rmod__",
+./.venv/lib/python3.13/site-packages/mypy/operators.py:    "__mod__",
+./.venv/lib/python3.13/site-packages/mypy/sharedparse.py:    "__mod__",
+./.venv/lib/python3.13/site-packages/annotated_types/__init__.py:    def __mod__(self: T, __other: T) -> T:
+./.venv/lib/python3.13/site-packages/pygments/lexers/mojo.py:                        "__mod__",
+./.venv/lib/python3.13/site-packages/pygments/lexers/python.py:                '__missing__', '__mod__', '__mul__', '__ne__', '__neg__',
+./.venv/lib/python3.13/site-packages/pygments/lexers/python.py:                '__missing__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__',
+./.venv/lib/python3.13/site-packages/setuptools/_vendor/typeguard/_checkers.py:    "__mod__",
+./.venv/lib/python3.13/site-packages/markupsafe/__init__.py:    def __mod__(self, value: t.Any, /) -> te.Self:
+./.venv/lib/python3.13/site-packages/markupsafe/__init__.py:        return self.__class__(super().__mod__(value))
+./.venv/lib/python3.13/site-packages/markupsafe/__init__.py:    """Helper for :meth:`Markup.__mod__`."""
+./.venv/lib/python3.13/site-packages/mypyc/test-data/fixtures/ir.py:    def __mod__(self, x: int) -> int: pass
+./.venv/lib/python3.13/site-packages/mypyc/test-data/fixtures/ir.py:    def __mod__(self, n: float) -> float: pass
+./.venv/lib/python3.13/site-packages/mypyc/codegen/emitclass.py:    "__mod__": ("nb_remainder", generate_bin_op_wrapper),
+./.venv/lib/python3.13/site-packages/PIL/TiffImagePlugin.py:    __mod__ = _delegate("__mod__")
+./.venv/lib/python3.13/site-packages/PIL/ImageMath.py:    def __mod__(self, other: _Operand | float) -> _Operand:
+./.venv/lib/python3.13/site-packages/sympy/external/pythonmpq.py:case we do not bother implementing e.g. __mod__ so that we can be sure we
+./.venv/lib/python3.13/site-packages/sympy/logic/boolalg.py:    __mod__ = _noop
+./.venv/lib/python3.13/site-packages/sympy/matrices/common.py:    def __mod__(self, other):
+(testbed) root@60e1fe1e4a56:/testbed#

@@ -1,0 +1,8 @@
+New Terminal Output:
+
+(testbed) root@60e1fe1e4a56:/testbed# find guppylang-internals -name "util.py" -type f
+guppylang-internals/src/guppylang_internals/std/_internal/util.py
+guppylang-internals/src/guppylang_internals/tracing/util.py
+(testbed) root@60e1fe1e4a56:/testbed# grep -r "def int_op" guppylang-internals/
+guppylang-internals/src/guppylang_internals/std/_internal/util.py:def int_op(
+(testbed) root@60e1fe1e4a56:/testbed#

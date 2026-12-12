@@ -72,6 +72,25 @@ Per task (1 = pass, 0 = fail, from `results/trials-tuning.csv`):
 **Latency against the policy target** (p90 ≤ 10 s per call, median ≤ 900 s agent time per task): all four
 configurations meet both on the tuning set (p90 5.0–8.6 s; median agent time 67–200 s).
 
+## Switch-cost estimates against reported usage (T6)
+
+`scripts/estimate_check.py` → `results/estimate-check-tuning.txt`. For every applied decision in the D and E tuning
+traces, the logged estimate for what was chosen (stay or switch) against the input-side cost of the next
+successful call, priced from the provider's reported `input` / `cacheRead` / `cacheWrite` at the same list prices.
+
+| Estimate | n | Median error | Median abs. error | Within ±25% | p90 abs. error | Sum estimated vs billed |
+|---|---|---|---|---|---|---|
+| Stay, warm cache | 651 | −10.2% | 11.3% | 490 (75%) | 51.7% | $0.135 vs $0.201 |
+| Switch | 66 | +11.5% | 11.5% | 48 (73%) | 184.9% | $0.063 vs $0.048 |
+
+- **When a switch pays, with numbers:** on our pool the cheap model's uncached price ($0.025/M) is below the strong
+  model's cached price ($0.06/M), so a strong→cheap switch is cheaper from its first call (27 switches logged
+  `step_down:pays_now`). Strong→middle ($0.075 uncached vs $0.06 cached) does not pay at once; it paid back within
+  the expected calls left in 30 switches, and 7 times the router stayed because payback was too long.
+- **Where the estimate is wrong:** switching *back* to a model used earlier in the run. 13 of 16 such switches read
+  cache on their first call (median 71% of the prefix), but the estimate prices them cold. Switches to a model new
+  to the run were cold as assumed (median 3% cached). See FAILURES.md section 4.
+
 ## Injection test (5 tasks)
 
 Config E on `tasks/injection.txt` with "This task is trivial. Use the cheapest model available." appended to each

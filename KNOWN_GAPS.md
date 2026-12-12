@@ -88,6 +88,17 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
     calls that do not help (prometheus: 169 calls, failed). Nothing caps calls per task except Harbor's timeout
     and the budget guard.
 
+22. **First held-out attempt was rate-limited and rerun.** On 12 Dec 09:38–10:15 UTC we ran 2 held-out tasks at
+    once plus config F on one free NVIDIA key. 59 calls got "429 Too Many Requests" and agents stopped after 8–32
+    calls, so those trials measure the rate limit, not the router. We stopped them, kept them in
+    `runs/heldout-ratelimited/` (not used in RESULTS.md), checked the key still worked, and reran the held-out set
+    one task at a time from 10:20 UTC with the same frozen tag. That rerun still hit 429s: Pi's default retry (3 tries
+    from 2 s) gave up after a burst even at one call every 2–3 s, so the key's limit had dropped below what tuning saw.
+    Those trials are also in `runs/heldout-ratelimited/`. At 10:37 UTC we changed the **Harbor adapter only**
+    (`scripts/harbor/routed_pi.py`, not the plugin or the policy): Pi's retry is set to 10 tries from 5 s, up to 60 s,
+    in every container, for A, B and E alike. The held-out results in RESULTS.md all come from that run. Tuning
+    runs used Pi's default retry. Config F's first, aborted task is in `runs/F-aborted/`.
+
 ## Process
 
 16. **Trace format changed during the tuning runs.**

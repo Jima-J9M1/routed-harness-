@@ -93,6 +93,21 @@ Sub-task model choice uses the same order as per-call routing: engine suggestion
 in the spec or its file list) → guard. The child runs with routing off, its usage is added to the parent's receipt
 and budget, and its records go to the trace with `"subtask": n`. Added at the freeze and not tuned (KNOWN_GAPS 18).
 
+## 3c. Context integrity: what a switch loses, and compaction
+
+- **Mid-run model change (finding T1, `experiments/midrun-switch/FINDING.md`).** We called `pi.setModel()` after the
+  first request of a real Pi 1.8.0 run and logged every outgoing `before_provider_request` payload. The very next
+  request named the new model, from both `turn_end` and a tool-call hook; Pi translated the reasoning settings for the
+  new provider. In every tuning run the plugin repeats this check after each switch (`switch_check` records: 66 of 66 ok in the tuning traces).
+- **What a switch loses.** The new model has no cache for the prefix (priced as uncached input), and Pi drops the old
+  model's thinking blocks from the history it sends. Tool and reasoning formats are Pi's job; the plugin never
+  rewrites the request (T9).
+- **Compaction is a cache reset.** On `session_compact` the collector sets `compacted`; the estimator then treats the
+  cache as cold except the system prompt and tools (`warmAfterCompaction`, `pricing/estimator.ts`), and the router
+  treats it as a cheap moment to switch (`coldMoment` in `router/optimized.ts`, test T7). Local test
+  `experiments/free-local/FINDING.md` showed Pi keeps the exact prefix across calls until a compaction rewrites it.
+- **Sub-tasks** are the one place the plugin assembles context: the written spec (3b).
+
 ## 4. Model pool
 
 All three models are free on NVIDIA's API (build.nvidia.com). On 11 December 2026 we tested 10 candidates for tool

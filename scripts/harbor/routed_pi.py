@@ -51,6 +51,13 @@ class RoutedPi(Pi):
         )
         # Harbor's version check runs ". ~/.nvm/nvm.sh; pi --version": an empty file keeps that harmless.
         await self.exec_as_agent(environment, command="mkdir -p ~/.nvm && touch ~/.nvm/nvm.sh && pi --version")
+        # Free-tier rate limits: Pi's default (3 retries from 2 s) gave up on bursts of 429s (KNOWN_GAPS 22).
+        # Wait longer and retry more; merged into any settings file Pi already has. Same for every config.
+        await self.exec_as_agent(environment, command=(
+            "mkdir -p ~/.pi/agent && node -e \"const f=require('os').homedir()+'/.pi/agent/settings.json',fs=require('fs');"
+            "let s={};try{s=JSON.parse(fs.readFileSync(f,'utf8'))}catch{};"
+            "s.retry={...(s.retry||{}),enabled:true,maxRetries:10,baseDelayMs:5000,maxAgentDelayMs:60000};"
+            "fs.writeFileSync(f,JSON.stringify(s,null,2))\" && cat ~/.pi/agent/settings.json"))
         # The plugin: source, policy, pool files. Read-only for the agent.
         # docker cp needs the parent folders to exist before it copies into them.
         await self.exec_as_root(environment, command=f"mkdir -p {REMOTE}/plugin {REMOTE}/configs")

@@ -1,0 +1,11 @@
+# Config F: the first 10 tuning tasks that ran (PlasmaControl excluded: its environment never starts)
+CQCL__guppylang-1259
+Jc2k__aiohomekit-500
+hynek__svcs-140
+prometheus__client_python-1134
+PyPSA__PyPSA-1414
+piskvorky__smart_open-892
+pydata__xarray-10838
+schemathesis__schemathesis-3195
+sympy__sympy-28467
+vndee__llm-sandbox-101

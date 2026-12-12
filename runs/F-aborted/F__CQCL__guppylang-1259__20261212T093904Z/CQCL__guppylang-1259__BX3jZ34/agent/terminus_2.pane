@@ -1,0 +1,895 @@
+asciinema rec --stdin /logs/agent/recording.cast
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# clear
+[?2004l[H[J[3J[?2004h(testbed) root@60e1fe1e4a56:/testbed# ls -la
+[?2004ltotal 736
+drwxrwxrwx 13 root root   4096 May 31  2026 .
+drwxr-xr-x  1 root root   4096 Dec 12 09:59 ..
+drwxrwxrwx  8 root root   4096 May 31  2026 .git
+-rw-r--r--  1 root root     61 May 31  2026 .git-blame-ignore-revs
+drwxrwxrwx  3 root root   4096 May 31  2026 .github
+-rw-r--r--  1 root root   2741 May 31  2026 .gitignore
+-rw-r--r--  1 root root   1878 May 31  2026 .pre-commit-config.yaml
+-rw-r--r--  1 root root     63 May 31  2026 .release-please-manifest.json
+-rw-r--r--  1 root root    432 May 31  2026 .typos.toml
+drwxr-xr-x  6 root root   4096 May 31  2026 .venv
+-rw-r--r--  1 root root   1024 May 31  2026 CITATIONS.bib
+-rw-r--r--  1 root root  12393 May 31  2026 Cargo.lock
+-rw-r--r--  1 root root    536 May 31  2026 Cargo.toml
+-rw-r--r--  1 root root   6840 May 31  2026 DEVELOPMENT.md
+-rw-r--r--  1 root root  11357 May 31  2026 LICENCE
+-rw-r--r--  1 root root    330 May 31  2026 MANIFEST.in
+-rw-r--r--  1 root root   1796 May 31  2026 README.md
+drwxrwxrwx  2 root root   4096 May 31  2026 assets
+-rw-r--r--  1 root root     79 May 31  2026 codecov.yml
+-rw-r--r--  1 root root   2804 May 31  2026 devenv.lock
+-rw-r--r--  1 root root    576 May 31  2026 devenv.nix
+-rw-r--r--  1 root root    171 May 31  2026 devenv.yaml
+drwxrwxrwx  3 root root   4096 May 31  2026 docs
+drwxrwxrwx  3 root root   4096 May 31  2026 examples
+drwxrwxrwx  3 root root   4096 May 31  2026 guppylang
+drwxrwxrwx  3 root root   4096 May 31  2026 guppylang-internals
+-rw-r--r--  1 root root   3704 May 31  2026 justfile
+drwxrwxrwx  3 root root   4096 May 31  2026 miette-py
+-rw-r--r--  1 root root   1937 May 31  2026 pyproject.toml
+-rw-r--r--  1 root root   1181 May 31  2026 release-please-config.json
+-rw-r--r--  1 root root   2263 May 31  2026 ruff.toml
+drwxr-xr-x  5 root root   4096 May 31  2026 target
+drwxrwxrwx  7 root root   4096 May 31  2026 tests
+-rw-r--r--  1 root root 593221 May 31  2026 uv.lock
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# find . -type f -name '*.py' | head -20
+[?2004l./docs/api-docs/conf.py
+./docs/api-docs/__init__.py
+./examples/__init__.py
+./tests/util.py
+./tests/test_type_printing.py
+./tests/bencher.py
+./tests/test_pytest_hang.py
+./tests/diagnostics/test_diagnostics_rendering.py
+./tests/diagnostics/__init__.py
+./tests/diagnostics/test_miette_rendering.py
+./tests/error/util.py
+./tests/error/overload_errors/no_match_generic.py
+./tests/error/overload_errors/no_match_zero.py
+./tests/error/overload_errors/no_match_many.py
+./tests/error/overload_errors/no_match_return.py
+./tests/error/overload_errors/no_match_one.py
+./tests/error/overload_errors/__init__.py
+./tests/error/overload_errors/subscript.py
+./tests/error/overload_errors/higher_order.py
+./tests/error/comptime_expr_errors/list_different_tys.py
+find: ‘standard output’: Broken pipe
+find: write error
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "__mod__" . --include="*.py" 2>/dev/null | head -20
+[?2004l./.venv/lib/python3.13/site-packages/mypy/operators.py:    "%": "__mod__",
+./.venv/lib/python3.13/site-packages/mypy/operators.py:    "__mod__": "__rmod__",
+./.venv/lib/python3.13/site-packages/mypy/operators.py:    "__mod__",
+./.venv/lib/python3.13/site-packages/mypy/sharedparse.py:    "__mod__",
+./.venv/lib/python3.13/site-packages/annotated_types/__init__.py:    def __mod__(self: T, __other: T) -> T:
+./.venv/lib/python3.13/site-packages/pygments/lexers/mojo.py:                        "__mod__",
+./.venv/lib/python3.13/site-packages/pygments/lexers/python.py:                '__missing__', '__mod__', '__mul__', '__ne__', '__neg__',
+./.venv/lib/python3.13/site-packages/pygments/lexers/python.py:                '__missing__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__',
+./.venv/lib/python3.13/site-packages/setuptools/_vendor/typeguard/_checkers.py:    "__mod__",
+./.venv/lib/python3.13/site-packages/markupsafe/__init__.py:    def __mod__(self, value: t.Any, /) -> te.Self:
+./.venv/lib/python3.13/site-packages/markupsafe/__init__.py:        return self.__class__(super().__mod__(value))
+./.venv/lib/python3.13/site-packages/markupsafe/__init__.py:    """Helper for :meth:`Markup.__mod__`."""
+./.venv/lib/python3.13/site-packages/mypyc/test-data/fixtures/ir.py:    def __mod__(self, x: int) -> int: pass
+./.venv/lib/python3.13/site-packages/mypyc/test-data/fixtures/ir.py:    def __mod__(self, n: float) -> float: pass
+./.venv/lib/python3.13/site-packages/mypyc/codegen/emitclass.py:    "__mod__": ("nb_remainder", generate_bin_op_wrapper),
+./.venv/lib/python3.13/site-packages/PIL/TiffImagePlugin.py:    __mod__ = _delegate("__mod__")
+./.venv/lib/python3.13/site-packages/PIL/ImageMath.py:    def __mod__(self, other: _Operand | float) -> _Operand:
+./.venv/lib/python3.13/site-packages/sympy/external/pythonmpq.py:case we do not bother implementing e.g. __mod__ so that we can be sure we
+./.venv/lib/python3.13/site-packages/sympy/logic/boolalg.py:    __mod__ = _noop
+./.venv/lib/python3.13/site-packages/sympy/matrices/common.py:    def __mod__(self, other):
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "nat" guppylang/ --include="*.py" | head -30
+[?2004lguppylang/src/guppylang/std/collections/stack.py:MAX_SIZE = guppy.nat_var("MAX_SIZE")
+guppylang/src/guppylang/std/collections/priority_queue.py:MAX_SIZE = guppy.nat_var("MAX_SIZE")
+guppylang/src/guppylang/std/platform.py:        `nat`, `float`, and `bool`.
+guppylang/src/guppylang/std/builtins.py:    bytecast_float_to_nat,
+guppylang/src/guppylang/std/builtins.py:    bytecast_nat_to_float,
+guppylang/src/guppylang/std/builtins.py:    nat,
+guppylang/src/guppylang/std/builtins.py:    "nat",
+guppylang/src/guppylang/std/builtins.py:    "bytecast_float_to_nat",  # Deprecated reexport
+guppylang/src/guppylang/std/builtins.py:    "bytecast_nat_to_float",  # Deprecated reexport
+guppylang/src/guppylang/std/num.py:from guppylang_internals.tys.builtin import float_type_def, int_type_def, nat_type_def
+guppylang/src/guppylang/std/num.py:@extend_type(nat_type_def)
+guppylang/src/guppylang/std/num.py:class nat:
+guppylang/src/guppylang/std/num.py:    def __abs__(self: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __add__(self: nat, other: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __and__(self: nat, other: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __bool__(self: nat) -> bool:
+guppylang/src/guppylang/std/num.py:    def __ceil__(self: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __divmod__(self: nat, other: nat) -> tuple[nat, nat]: ...
+guppylang/src/guppylang/std/num.py:    def __eq__(self: nat, other: nat) -> bool: ...
+guppylang/src/guppylang/std/num.py:    def __float__(self: nat) -> float: ...
+guppylang/src/guppylang/std/num.py:    def __floor__(self: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __floordiv__(self: nat, other: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __ge__(self: nat, other: nat) -> bool: ...
+guppylang/src/guppylang/std/num.py:    def __gt__(self: nat, other: nat) -> bool: ...
+guppylang/src/guppylang/std/num.py:    def __int__(self: nat) -> int: ...
+guppylang/src/guppylang/std/num.py:    def __invert__(self: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __le__(self: nat, other: nat) -> bool: ...
+guppylang/src/guppylang/std/num.py:    def __lshift__(self: nat, other: nat) -> nat: ...
+guppylang/src/guppylang/std/num.py:    def __lt__(self: nat, other: nat) -> bool: ...
+guppylang/src/guppylang/std/num.py:    def __mod__(self: nat, other: nat) -> int: ...
+grep: write error: Broken pipe
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "__mod__" guppylang/ --include="*.py"
+[?2004lguppylang/src/guppylang/std/num.py:    def __mod__(self: nat, other: nat) -> int: ...
+guppylang/src/guppylang/std/num.py:    def __mod__(self: int, other: int) -> int: ...
+guppylang/src/guppylang/std/num.py:        return self // other, self.__mod__(other)
+guppylang/src/guppylang/std/num.py:    def __mod__(self: float, other: float) -> float:
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "n_vars" guppylang/ --include="*.py" | head -20
+[?2004lguppylang/src/guppylang/std/num.py:    @hugr_op(int_op("idivmod_u", n_vars=2))
+guppylang/src/guppylang/std/num.py:    @hugr_op(int_op("imod_u", n_vars=2))
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# cat guppylang/src/guppylang/std/num.py
+[?2004l"""Numeric types and methods."""
+
+# ruff: noqa: E501
+# mypy: disable-error-code="empty-body, misc, override, valid-type, no-untyped-def, has-type"
+
+from __future__ import annotations
+
+from typing import no_type_check
+
+import hugr.std.int
+from guppylang_internals.decorator import custom_function, extend_type, hugr_op
+from guppylang_internals.definition.custom import BoolOpCompiler, NoopCompiler
+from guppylang_internals.std._internal.checker import DunderChecker, ReversingChecker
+from guppylang_internals.std._internal.compiler.prelude import UnwrapOpCompiler
+from guppylang_internals.std._internal.util import (
+    external_op,
+    float_op,
+    int_op,
+    unsupported_op,
+)
+from guppylang_internals.tys.builtin import float_type_def, int_type_def, nat_type_def
+
+from guppylang import guppy
+from guppylang.std.platform import panic
+
+
+@extend_type(nat_type_def)
+class nat:
+    """A 64-bit unsigned integer."""
+
+    @custom_function(NoopCompiler())
+    def __abs__(self: nat) -> nat: ...
+
+    @hugr_op(int_op("iadd"))
+    def __add__(self: nat, other: nat) -> nat: ...
+
+    @hugr_op(int_op("iand"))
+    def __and__(self: nat, other: nat) -> nat: ...
+
+    @guppy
+    @no_type_check
+    def __bool__(self: nat) -> bool:
+        return self != 0
+
+    @custom_function(NoopCompiler())
+    def __ceil__(self: nat) -> nat: ...
+
+    @hugr_op(int_op("idivmod_u", n_vars=2))
+    def __divmod__(self: nat, other: nat) -> tuple[nat, nat]: ...
+
+    @custom_function(BoolOpCompiler(int_op("ieq")))
+    def __eq__(self: nat, other: nat) -> bool: ...
+
+    @hugr_op(int_op("convert_u", hugr.std.int.CONVERSIONS_EXTENSION))
+    def __float__(self: nat) -> float: ...
+
+    @custom_function(NoopCompiler())
+    def __floor__(self: nat) -> nat: ...
+
+    @hugr_op(int_op("idiv_u"))
+    def __floordiv__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(BoolOpCompiler(int_op("ige_u")))
+    def __ge__(self: nat, other: nat) -> bool: ...
+
+    @custom_function(BoolOpCompiler(int_op("igt_u")))
+    def __gt__(self: nat, other: nat) -> bool: ...
+
+    # TODO: Use "iu_to_s" once we have lowering:
+    #  https://github.com/CQCL/hugr/issues/1806
+    @custom_function(NoopCompiler())
+    def __int__(self: nat) -> int: ...
+
+    @hugr_op(int_op("inot"))
+    def __invert__(self: nat) -> nat: ...
+
+    @custom_function(BoolOpCompiler(int_op("ile_u")))
+    def __le__(self: nat, other: nat) -> bool: ...
+
+    @hugr_op(int_op("ishl"))
+    def __lshift__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(BoolOpCompiler(int_op("ilt_u")))
+    def __lt__(self: nat, other: nat) -> bool: ...
+
+    @hugr_op(int_op("imod_u", n_vars=2))
+    def __mod__(self: nat, other: nat) -> int: ...
+
+    @hugr_op(int_op("imul"))
+    def __mul__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(NoopCompiler())
+    def __nat__(self: nat) -> nat: ...
+
+    @custom_function(BoolOpCompiler(int_op("ine")))
+    def __ne__(self: nat, other: nat) -> bool: ...
+
+    @custom_function(checker=DunderChecker("__nat__"), higher_order_value=False)
+    def __new__(x): ...
+
+    @hugr_op(int_op("ior"))
+    def __or__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(NoopCompiler())
+    def __pos__(self: nat) -> nat: ...
+
+    @hugr_op(int_op("ipow"))
+    def __pow__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __radd__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rand__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rdivmod__(self: nat, other: nat) -> tuple[nat, nat]: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rfloordiv__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rlshift__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rmod__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rmul__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __ror__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(NoopCompiler())
+    def __round__(self: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rpow__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rrshift__(self: nat, other: nat) -> nat: ...
+
+    @hugr_op(int_op("ishr"))
+    def __rshift__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rsub__(self: nat, other: nat) -> nat: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rtruediv__(self: nat, other: nat) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rxor__(self: nat, other: nat) -> nat: ...
+
+    @hugr_op(int_op("isub"))
+    def __sub__(self: nat, other: nat) -> nat: ...
+
+    @guppy
+    @no_type_check
+    def __truediv__(self: nat, other: nat) -> float:
+        return float(self) / float(other)
+
+    @custom_function(NoopCompiler())
+    def __trunc__(self: nat) -> nat: ...
+
+    @hugr_op(int_op("ixor"))
+    def __xor__(self: nat, other: nat) -> nat: ...
+
+
+@extend_type(int_type_def)
+class int:
+    """A 64-bit signed integer."""
+
+    @hugr_op(int_op("iabs"))  # TODO: Maybe wrong? (signed vs unsigned!)
+    def __abs__(self: int) -> int: ...
+
+    @hugr_op(int_op("iadd"))
+    def __add__(self: int, other: int) -> int: ...
+
+    @hugr_op(int_op("iand"))
+    def __and__(self: int, other: int) -> int: ...
+
+    @guppy
+    @no_type_check
+    def __bool__(self: int) -> bool:
+        return self != 0
+
+    @custom_function(NoopCompiler())
+    def __ceil__(self: int) -> int: ...
+
+    @hugr_op(int_op("idivmod_s"))
+    def __divmod__(self: int, other: int) -> tuple[int, int]: ...
+
+    @custom_function(BoolOpCompiler(int_op("ieq")))
+    def __eq__(self: int, other: int) -> bool: ...
+
+    @hugr_op(int_op("convert_s", hugr.std.int.CONVERSIONS_EXTENSION))
+    def __float__(self: int) -> float: ...
+
+    @custom_function(NoopCompiler())
+    def __floor__(self: int) -> int: ...
+
+    @hugr_op(int_op("idiv_s"))
+    def __floordiv__(self: int, other: int) -> int: ...
+
+    @custom_function(BoolOpCompiler(int_op("ige_s")))
+    def __ge__(self: int, other: int) -> bool: ...
+
+    @custom_function(BoolOpCompiler(int_op("igt_s")))
+    def __gt__(self: int, other: int) -> bool: ...
+
+    @custom_function(NoopCompiler())
+    def __int__(self: int) -> int: ...
+
+    @hugr_op(int_op("inot"))
+    def __invert__(self: int) -> int: ...
+
+    @custom_function(BoolOpCompiler(int_op("ile_s")))
+    def __le__(self: int, other: int) -> bool: ...
+
+    @hugr_op(int_op("ishl"))  # TODO: RHS is unsigned
+    def __lshift__(self: int, other: int) -> int: ...
+
+    @custom_function(BoolOpCompiler(int_op("ilt_s")))
+    def __lt__(self: int, other: int) -> bool: ...
+
+    @hugr_op(int_op("imod_s"))
+    def __mod__(self: int, other: int) -> int: ...
+
+    @hugr_op(int_op("imul"))
+    def __mul__(self: int, other: int) -> int: ...
+
+    @hugr_op(int_op("is_to_u"))  # TODO
+    def __nat__(self: int) -> nat: ...
+
+    @custom_function(BoolOpCompiler(int_op("ine")))
+    def __ne__(self: int, other: int) -> bool: ...
+
+    @hugr_op(int_op("ineg"))
+    def __neg__(self: int) -> int: ...
+
+    @custom_function(checker=DunderChecker("__int__"), higher_order_value=False)
+    def __new__(x): ...
+
+    @hugr_op(int_op("ior"))
+    def __or__(self: int, other: int) -> int: ...
+
+    @custom_function(NoopCompiler())
+    def __pos__(self: int) -> int: ...
+
+    @guppy
+    @no_type_check
+    def __pow__(self: int, exponent: int) -> int:
+        if exponent < 0:
+            panic(
+                "Negative exponent not supported in"
+                "__pow__ with int type base. Try casting the base to float."
+            )
+        return self.__pow_impl(exponent)
+
+    @hugr_op(int_op("ipow"))
+    def __pow_impl(self: int, exponent: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __radd__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rand__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rdivmod__(self: int, other: int) -> tuple[int, int]: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rfloordiv__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())  # TODO: RHS is unsigned
+    def __rlshift__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rmod__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rmul__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __ror__(self: int, other: int) -> int: ...
+
+    @custom_function(NoopCompiler())
+    def __round__(self: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rpow__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())  # TODO: RHS is unsigned
+    def __rrshift__(self: int, other: int) -> int: ...
+
+    @hugr_op(int_op("ishr"))  # TODO: RHS is unsigned
+    def __rshift__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rsub__(self: int, other: int) -> int: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rtruediv__(self: int, other: int) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rxor__(self: int, other: int) -> int: ...
+
+    @hugr_op(int_op("isub"))
+    def __sub__(self: int, other: int) -> int: ...
+
+    @guppy
+    @no_type_check
+    def __truediv__(self: int, other: int) -> float:
+        return float(self) / float(other)
+
+    @custom_function(NoopCompiler())
+    def __trunc__(self: int) -> int: ...
+
+    @hugr_op(int_op("ixor"))
+    def __xor__(self: int, other: int) -> int: ...
+
+
+@extend_type(float_type_def)
+class float:
+    """An IEEE754 double-precision floating point value."""
+
+    @hugr_op(float_op("fabs"))
+    def __abs__(self: float) -> float: ...
+
+    @hugr_op(float_op("fadd"))
+    def __add__(self: float, other: float) -> float: ...
+
+    @guppy
+    @no_type_check
+    def __bool__(self: float) -> bool:
+        return self != 0.0
+
+    @hugr_op(float_op("fceil"))
+    def __ceil__(self: float) -> float: ...
+
+    @guppy
+    @no_type_check
+    def __divmod__(self: float, other: float) -> tuple[float, float]:
+        return self // other, self.__mod__(other)
+
+    @custom_function(BoolOpCompiler(float_op("feq")))
+    def __eq__(self: float, other: float) -> bool: ...
+
+    @custom_function(NoopCompiler())
+    def __float__(self: float) -> float: ...
+
+    @hugr_op(float_op("ffloor"))
+    def __floor__(self: float) -> float: ...
+
+    @guppy
+    @no_type_check
+    def __floordiv__(self: float, other: float) -> float:
+        return (self / other).__floor__()
+
+    @custom_function(BoolOpCompiler(float_op("fge")))
+    def __ge__(self: float, other: float) -> bool: ...
+
+    @custom_function(BoolOpCompiler(float_op("fgt")))
+    def __gt__(self: float, other: float) -> bool: ...
+
+    @custom_function(
+        UnwrapOpCompiler(
+            # Use `int_op` to instantiate type arg with 64-bit integer.
+            int_op("trunc_s", hugr.std.int.CONVERSIONS_EXTENSION),
+        )
+    )
+    def __int__(self: float) -> int: ...
+
+    @custom_function(BoolOpCompiler(float_op("fle")))
+    def __le__(self: float, other: float) -> bool: ...
+
+    @custom_function(BoolOpCompiler(float_op("flt")))
+    def __lt__(self: float, other: float) -> bool: ...
+
+    @guppy
+    @no_type_check
+    def __mod__(self: float, other: float) -> float:
+        return self - (self // other) * other
+
+    @hugr_op(float_op("fmul"))
+    def __mul__(self: float, other: float) -> float: ...
+
+    @custom_function(
+        UnwrapOpCompiler(
+            # Use `int_op` to instantiate type arg with 64-bit integer.
+            int_op("trunc_u", hugr.std.int.CONVERSIONS_EXTENSION),
+        )
+    )
+    def __nat__(self: float) -> nat: ...
+
+    @custom_function(BoolOpCompiler(float_op("fne")))
+    def __ne__(self: float, other: float) -> bool: ...
+
+    @hugr_op(float_op("fneg"))
+    def __neg__(self: float) -> float: ...
+
+    @custom_function(checker=DunderChecker("__float__"), higher_order_value=False)
+    def __new__(x): ...
+
+    @custom_function(NoopCompiler())
+    def __pos__(self: float) -> float: ...
+
+    @hugr_op(float_op("fpow"))  # TODO
+    def __pow__(self: float, other: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __radd__(self: float, other: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rdivmod__(self: float, other: float) -> tuple[float, float]: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rfloordiv__(self: float, other: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rmod__(self: float, other: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rmul__(self: float, other: float) -> float: ...
+
+    @hugr_op(float_op("fround"))  # TODO
+    def __round__(self: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rpow__(self: float, other: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rsub__(self: float, other: float) -> float: ...
+
+    @custom_function(checker=ReversingChecker())
+    def __rtruediv__(self: float, other: float) -> float: ...
+
+    @hugr_op(float_op("fsub"))
+    def __sub__(self: float, other: float) -> float: ...
+
+    @hugr_op(float_op("fdiv"))
+    def __truediv__(self: float, other: float) -> float: ...
+
+    @hugr_op(unsupported_op("trunc_s"))  # TODO `trunc_s` returns an option
+    def __trunc__(self: float) -> float: ...
+
+
+@custom_function(checker=DunderChecker("__abs__"), higher_order_value=False)
+def abs(x): ...
+
+
+# These should work equally well for signed integers if the need should arise
+@hugr_op(
+    external_op(
+        "bytecast_int64_to_float64", args=[], ext=hugr.std.int.CONVERSIONS_EXTENSION
+    )
+)
+def bytecast_nat_to_float(n: nat) -> float: ...
+
+
+@hugr_op(
+    external_op(
+        "bytecast_float64_to_int64", args=[], ext=hugr.std.int.CONVERSIONS_EXTENSION
+    )
+)
+def bytecast_float_to_nat(f: float) -> nat: ...
+
+
+@custom_function(
+    checker=DunderChecker("__divmod__", num_args=2), higher_order_value=False
+)
+def divmod(x, y): ...
+
+
+@custom_function(checker=DunderChecker("__len__"), higher_order_value=False)
+def len(x): ...
+
+
+@custom_function(checker=DunderChecker("__pow__", num_args=2), higher_order_value=False)
+def pow(x, y): ...
+
+
+@custom_function(checker=DunderChecker("__round__"), higher_order_value=False)
+def round(x): ...
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# cat guppylang_internals/std/_internal/util.py
+[?2004lcat: guppylang_internals/std/_internal/util.py: No such file or directory
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "def int_op" guppylang_internals/
+[?2004lgrep: guppylang_internals/: No such file or directory
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "int_op" guppylang_internals/ --include="*.py" | head -20
+[?2004lgrep: guppylang_internals/: No such file or directory
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# find guppylang-internals -name "util.py" -type f
+[?2004lguppylang-internals/src/guppylang_internals/std/_internal/util.py
+guppylang-internals/src/guppylang_internals/tracing/util.py
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# grep -r "def int_op" guppylang-internals/
+[?2004lguppylang-internals/src/guppylang_internals/std/_internal/util.py:def int_op(
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# cat guppylang-internals/src/guppylang_internals/std/_internal/util.py
+[?2004l"""Utilities for defining builtin functions.
+
+Note: These custom definitions will be replaced with direct extension operation
+definitions from the hugr library.
+"""
+
+from collections.abc import Callable
+from typing import TYPE_CHECKING
+
+import hugr.std.collections.list
+import hugr.std.float
+import hugr.std.int
+import hugr.std.logic
+from hugr import ext as he
+from hugr import ops
+from hugr import tys as ht
+
+from guppylang_internals.compiler.hugr_extension import UnsupportedOp
+from guppylang_internals.std._internal.compiler.tket_bool import OpaqueBool
+from guppylang_internals.std._internal.compiler.tket_exts import (
+    BOOL_EXTENSION,
+    QUANTUM_EXTENSION,
+)
+from guppylang_internals.tys.common import ToHugrContext
+from guppylang_internals.tys.subst import Inst
+from guppylang_internals.tys.ty import NumericType
+
+if TYPE_CHECKING:
+    from guppylang_internals.tys.arg import Argument
+
+
+def int_arg(n: int = NumericType.INT_WIDTH) -> ht.TypeArg:
+    """A bounded int type argument."""
+    return ht.BoundedNatArg(n=n)
+
+
+def type_arg(idx: int = 0, bound: ht.TypeBound = ht.TypeBound.Linear) -> ht.TypeArg:
+    """A generic type argument."""
+    return ht.VariableArg(idx=idx, param=ht.TypeTypeParam(bound=bound))
+
+
+def make_concrete_arg(
+    arg: ht.TypeArg,
+    inst: Inst,
+    ctx: ToHugrContext,
+    variable_remap: dict[int, int] | None = None,
+) -> ht.TypeArg:
+    """Makes a concrete hugr type argument using a guppy instantiation.
+
+    Args:
+        arg: The hugr type argument to make concrete, containing variable arguments.
+        inst: The guppy instantiation of the type arguments.
+        ctx: Context for the Guppy to Hugr type conversion.
+        variable_remap: A mapping from the hugr param variable indices to
+            de Bruijn indices in the guppy type. Defaults to identity.
+    """
+    remap = variable_remap or {}
+
+    if isinstance(arg, ht.VariableArg) and remap.get(arg.idx, arg.idx) < len(inst):
+        concrete_arg: Argument = inst[remap.get(arg.idx, arg.idx)]
+        return concrete_arg.to_hugr(ctx)
+    return arg
+
+
+def external_op(
+    name: str,
+    args: list[ht.TypeArg],
+    ext: he.Extension,
+    *,
+    variable_remap: dict[int, int] | None = None,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Custom hugr operation
+
+    Args:
+        op_name: The name of the operation.
+        args: The type arguments of the operation.
+        ext: The extension of the operation.
+        variable_remap: A mapping from the hugr param variable indices to
+            de Bruijn indices in the guppy type. Defaults to identity.
+
+    Returns:
+        A function that takes an instantiation of the type arguments as well as
+        the inferred input and output types and returns a concrete HUGR op.
+    """
+    op_def = ext.get_op(name)
+
+    def op(ty: ht.FunctionType, inst: Inst, ctx: ToHugrContext) -> ops.DataflowOp:
+        concrete_args = [
+            make_concrete_arg(arg, inst, ctx, variable_remap) for arg in args
+        ]
+        return op_def.instantiate(concrete_args, ty)
+
+    return op
+
+
+def float_op(
+    op_name: str,
+    ext: he.Extension = hugr.std.float.FLOAT_OPS_EXTENSION,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to create Hugr float arithmetic ops.
+
+    Args:
+        op_name: The name of the operation.
+        ext: The extension of the operation.
+
+    Returns:
+        A function that takes an instantiation of the type arguments and returns
+        a concrete HUGR op.
+    """
+    return external_op(op_name, args=[], ext=ext, variable_remap=None)
+
+
+def int_op(
+    op_name: str,
+    ext: he.Extension = hugr.std.int.INT_OPS_EXTENSION,
+    n_vars: int = 1,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to create Hugr integer arithmetic ops.
+
+    Args:
+        op_name: The name of the operation.
+        ext: The extension of the operation.
+        n_vars: The number of type arguments. Defaults to 1.
+
+    Returns:
+        A function that takes an instantiation of the type arguments and returns
+        a concrete HUGR op.
+    """
+    # Ideally we'd be able to derive the arguments from the input/output types,
+    # but the amount of variables does not correlate with the signature for the
+    # integer ops in hugr :/
+    # https://github.com/CQCL/hugr/blob/bfa13e59468feb0fc746677ea3b3a4341b2ed42e/hugr-core/src/std_extensions/arithmetic/int_ops.rs#L116
+    #
+    # For now, we just instantiate every type argument to a 64-bit integer.
+    args: list[ht.TypeArg] = [int_arg() for _ in range(n_vars)]
+
+    return external_op(
+        op_name,
+        args=args,
+        ext=ext,
+        variable_remap=None,
+    )
+
+
+def logic_op(
+    op_name: str,
+    parametric_size: bool = False,
+    ext: he.Extension = hugr.std.logic.EXTENSION,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to create Hugr logic ops.
+
+    If `parametric_size` is True, the generated operations has a single argument
+    encoding the number of boolean inputs to the operation.
+
+    args:
+        op_name: The name of the operation.
+        parametric_size: Whether the input count is a parameter to the operation.
+        ext: The extension of the operation.
+
+    Returns:
+        A function that takes an instantiation of the type arguments and returns
+        a concrete HUGR op.
+    """
+    op_def = ext.get_op(op_name)
+
+    def op(ty: ht.FunctionType, inst: Inst, ctx: ToHugrContext) -> ops.DataflowOp:
+        args = [int_arg(len(ty.input))] if parametric_size else []
+        return ops.ExtOp(
+            op_def,
+            ty,
+            args,
+        )
+
+    return op
+
+
+def list_op(
+    op_name: str,
+    ext: he.Extension = hugr.std.collections.list.EXTENSION,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to create Hugr list ops.
+
+    Args:
+        op_name: The name of the operation.
+        ext: The extension of the operation.
+
+    Returns:
+        A function that takes an instantiation of the type arguments and returns
+        a concrete HUGR op.
+    """
+    op_def = ext.get_op(op_name)
+
+    def op(ty: ht.FunctionType, inst: Inst, ctx: ToHugrContext) -> ops.DataflowOp:
+        return ops.ExtOp(
+            op_def,
+            ty,
+            [arg.to_hugr(ctx) for arg in inst],
+        )
+
+    return op
+
+
+def quantum_op(
+    op_name: str,
+    ext: he.Extension = QUANTUM_EXTENSION,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to create Hugr quantum ops.
+
+    args:
+        op_name: The name of the operation.
+        ext: The extension of the operation.
+
+    Returns:
+        A function that takes an instantiation of the type arguments and returns
+        a concrete HUGR op.
+    """
+    op_def = ext.get_op(op_name)
+
+    def op(ty: ht.FunctionType, inst: Inst, ctx: ToHugrContext) -> ops.DataflowOp:
+        return ops.ExtOp(
+            op_def,
+            ty,
+            args=[],
+        )
+
+    return op
+
+
+def unsupported_op(
+    op_name: str,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to define not-yet-implemented operations.
+
+    Args:
+        op_name: The name of the operation to define.
+
+    Returns:
+        A function that takes an instantiation of the type arguments as well as
+        the inferred input and output types and returns a concrete HUGR op.
+    """
+
+    def op(ty: ht.FunctionType, inst: Inst, ctx: ToHugrContext) -> ops.DataflowOp:
+        return UnsupportedOp(
+            op_name=op_name,
+            inputs=ty.input,
+            outputs=ty.output,
+        )
+
+    return op
+
+
+def bool_logic_op(
+    op_name: str,
+) -> Callable[[ht.FunctionType, Inst, ToHugrContext], ops.DataflowOp]:
+    """Utility method to create binary `tket.bool` logic ops.
+
+    args:
+        op_name: The name of the operation.
+
+    Returns:
+        A function that takes an instantiation of the type arguments and returns
+        a concrete HUGR op.
+    """
+
+    def op(ty: ht.FunctionType, inst: Inst, ctx: ToHugrContext) -> ops.DataflowOp:
+        return ops.ExtOp(
+            BOOL_EXTENSION.get_op(op_name),
+            ht.FunctionType([OpaqueBool, OpaqueBool], [OpaqueBool]),
+        )
+
+    return op
+[?2004h(testbed) root@60e1fe1e4a56:/testbed# 

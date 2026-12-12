@@ -14,6 +14,8 @@ MIN_FREE_GB="${MIN_FREE_GB:-4}"   # Docker reuses freed space inside its disk fi
 
 [ -f .env ] || { echo "missing .env with the provider keys" >&2; exit 1; }
 set -a; . ./.env; . "configs/$CONFIG.env"; set +a
+# KEY_SLOT=2 uses NVIDIA_API_KEY_2 from .env (a second free key, to run two task lists side by side under rate limits).
+if [ "${KEY_SLOT:-1}" = 2 ]; then NVIDIA_API_KEY="${NVIDIA_API_KEY_2:?KEY_SLOT=2 needs NVIDIA_API_KEY_2 in .env}"; export NVIDIA_API_KEY; fi
 export NVIDIA_NIM_API_KEY="${NVIDIA_API_KEY:-}"   # LiteLLM's name for the same key (config F)
 
 AGENT_ARGS=(--agent-import-path routed_pi:RoutedPi)

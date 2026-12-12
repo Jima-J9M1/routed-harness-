@@ -1,0 +1,51 @@
+{
+    "task": {
+        "path": null,
+        "git_url": null,
+        "git_commit_id": null,
+        "name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+        "ref": "sha256:dca297528ebd09ef6ba00a5215a28dcc3d4721c93406a7d558ac5e58deefbe98",
+        "overwrite": false,
+        "download_dir": null,
+        "source": "swe-rebench/swe-rebench-leaderboard"
+    },
+    "trial_name": "pyinfra-dev__pyinfra-1679_interf__Hh2bcyz",
+    "trials_dir": "runs/B/B__pyinfra-dev__pyinfra-1679_interface__20261212T100718Z",
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": 3.0,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+        "name": null,
+        "import_path": "routed_pi:RoutedPi",
+        "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+        "override_timeout_sec": null,
+        "override_setup_timeout_sec": null,
+        "max_timeout_sec": null,
+        "kwargs": {},
+        "env": {}
+    },
+    "environment": {
+        "type": "docker",
+        "import_path": null,
+        "force_build": false,
+        "delete": true,
+        "override_cpus": null,
+        "override_memory_mb": null,
+        "override_storage_mb": null,
+        "override_gpus": null,
+        "suppress_override_warnings": false,
+        "mounts_json": null,
+        "env": {},
+        "kwargs": {}
+    },
+    "verifier": {
+        "override_timeout_sec": null,
+        "max_timeout_sec": null,
+        "env": {},
+        "disable": false
+    },
+    "artifacts": [],
+    "job_id": "feedbe1a-0550-4e0f-ae87-dd677bac2bcb"
+}

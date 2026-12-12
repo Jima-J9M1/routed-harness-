@@ -1,0 +1,20 @@
+{
+  "calls": 18,
+  "switches": 0,
+  "effortRaises": 0,
+  "byModel": {
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "calls": 18,
+      "tokens": 122716,
+      "cost": 0.018300599999999997
+    }
+  },
+  "paid": 0,
+  "piReportedCost": 0.018300599999999997,
+  "listCost": 0.018300599999999997,
+  "cacheHitRate": 0.7312394709188864,
+  "configACost": 0.018300599999999997,
+  "savingVsA": 0,
+  "rules": {},
+  "off": true
+}
