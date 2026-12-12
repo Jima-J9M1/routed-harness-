@@ -89,7 +89,7 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
     calls that do not help (prometheus: 169 calls, failed). Nothing caps calls per task except Harbor's timeout
     and the budget guard. **Held-out showed the other direction:** on fusesoc, E stepped down to the cheap model
     and then made no change for 560 calls until the 50-minute timeout (692 calls, failed; A and B passed). A loop
-    with no failing command gives the router no signal to step up. That one run is two thirds of E's
+    with no failing command gives the router no signal to step up. That one run is 60% of E's
     Sonnet-priced held-out cost (RESULTS.md).
 
 22. **First held-out attempt was rate-limited and rerun.** On 12 Dec 09:38–10:15 UTC we ran 2 held-out tasks at

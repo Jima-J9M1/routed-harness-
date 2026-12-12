@@ -8,13 +8,13 @@ Costs are estimates: we paid $0 (free tier). 'List' = published prices of our po
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A | 5 | 0 | 1 | 20% | $1.6329 (0.3859 / 1.1074 / 0.1396) | $11.141 | 93% | 4.7, 18.2 | 1440 | 1676 | 0.0 | 0.0 |
 | B | 5 | 0 | 1 | 20% | $0.1137 (0.0162 / 0.0864 / 0.0110) | $8.784 | 96% | 2.4, 8.2 | 631 | 720 | 0.0 | 0.0 |
-| E | 4 | 0 | 1 | 25% | $0.5296 (0.1623 / 0.3320 / 0.0353) | $24.209 | 92% | 2.9, 7.5 | 2131 | 2300 | 32.1 | 5.2 |
+| E | 5 | 0 | 1 | 20% | $0.6113 (0.1826 / 0.3616 / 0.0672) | $27.932 | 93% | 3.1, 9.7 | 2684 | 2943 | 29.4 | 5.0 |
 
 Paired pass-rate difference against A (per task: mean over attempts; infra errors excluded):
 
 | Config | Paired tasks | Mean difference | 95% CI | Smallest detectable drop (observed sd) | (if sd = 0.5) |
 |---|---|---|---|---|---|
 | B | 5 | +0.00 | [+0.00, +0.00] | 0.00 | 0.83 |
-| E | 4 | +0.00 | [-1.30, +1.30] | 1.70 | 1.04 |
+| E | 5 | +0.00 | [-0.88, +0.88] | 1.18 | 0.83 |
 
 A drop smaller than the 'smallest detectable drop' could be present and unseen. When observed sd is 0 (all pairs agree), the second column gives the drop detectable if half the pairs disagreed.

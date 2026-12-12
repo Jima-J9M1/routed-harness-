@@ -19,8 +19,9 @@ a per-task call cap.
 | Cost per solved task, our pool, list prices | $0.170 | **$0.031** |
 | Same tokens priced at Claude Sonnet 4.6 | $1.31 | $1.14 |
 | Tasks solved, 14 tuning tasks | 5 | 6 |
-| Held-out tasks solved (5 tasks, never tuned on) | 1 of 5 | 1 of 4 (1 still running) |
-| Held-out cost, same tokens at Sonnet prices (4 shared tasks) | $9.57 | **$24.21** |
+| Held-out tasks solved (5 tasks, never tuned on) | 1 of 5 | 1 of 5 |
+| Held-out cost, our pool, list prices (5 tasks) | $1.63 | **$0.61** |
+| Held-out cost, same tokens at Sonnet prices (5 tasks) | $11.14 | **$27.93** |
 
 - The saving is large when the cheap model is much cheaper than the strong one (ours: 12×). With a small price gap,
   as between two models from the same vendor, it shrinks: at Sonnet prices our router saved about 13%.

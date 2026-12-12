@@ -67,13 +67,12 @@ Held-out failures: see section 2b.
 
 ## 2b. Held-out task failures
 
-A, B and E on the 5 staff tasks, after the frozen tag (RESULTS.md held-out). A failed 4 of 5, B 4 of 5, E 3 of 4
-(copier E was still running at writing). Three tasks failed on every config (pyinfra, ytmusicapi, copier for A and
-B); they say nothing about routing. The ones that do:
+A, B and E on the 5 staff tasks, after the frozen tag (RESULTS.md held-out). A, B and E each failed 4 of 5. Three tasks failed on every config (pyinfra, ytmusicapi, copier; A and E timed out
+on copier); they say nothing about routing. The ones that do:
 
 | Config | Task | What happened | Plugin's part |
 |---|---|---|---|
-| E | olofk__fusesoc-776_interface | Stepped down to cheap at call 9, up once at 62, down again at 71, then **no change for 560 calls**; AgentTimeoutError at 3000 s, 692 calls, 14 of 15 tests passing. A passed in 67 calls, B (cheap pinned) in 122. $16.45 at Sonnet prices, two thirds of E's held-out total. | **Plugin failure**: no stop-when-stuck rule (KNOWN_GAPS 21). The loop raised no failure signal, so no step-up rule fired. Effort raises at calls 12 and 74 were no-ops (KNOWN_GAPS 10). |
+| E | olofk__fusesoc-776_interface | Stepped down to cheap at call 9, up once at 62, down again at 71, then **no change for 560 calls**; AgentTimeoutError at 3000 s, 692 calls, 14 of 15 tests passing. A passed in 67 calls, B (cheap pinned) in 122. $16.45 at Sonnet prices, 60% of E's held-out total. | **Plugin failure**: no stop-when-stuck rule (KNOWN_GAPS 21). The loop raised no failure signal, so no step-up rule fired. Effort raises at calls 12 and 74 were no-ops (KNOWN_GAPS 10). |
 | A | copier-org__copier-2646 | Timed out at 3000 s after 109 calls. | Baseline. |
 | E | nesquena__hermes-webui-330_interface | **Passed** (193 calls, mostly middle model) where A (82 calls) and B (68) failed. | The one held-out task the router won; one task, so noise. |
 
