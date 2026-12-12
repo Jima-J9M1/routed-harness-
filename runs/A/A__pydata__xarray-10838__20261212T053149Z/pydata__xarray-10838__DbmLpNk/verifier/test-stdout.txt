@@ -1,0 +1,401 @@
+Updated 0 paths from fba7188a
+============================= test session starts ==============================
+collecting ... collected 195 items
+
+xarray/tests/test_concat.py::test_concat_compat PASSED                   [  0%]
+xarray/tests/test_concat.py::test_concat_missing_var PASSED              [  1%]
+xarray/tests/test_concat.py::test_concat_extension_array[var4] PASSED    [  1%]
+xarray/tests/test_concat.py::test_concat_extension_array[var5] PASSED    [  2%]
+xarray/tests/test_concat.py::test_concat_missing_multiple_consecutive_var PASSED [  2%]
+xarray/tests/test_concat.py::test_concat_all_empty PASSED                [  3%]
+xarray/tests/test_concat.py::test_concat_second_empty PASSED             [  3%]
+xarray/tests/test_concat.py::test_concat_second_empty_with_scalar_data_var_only_on_first PASSED [  4%]
+xarray/tests/test_concat.py::test_concat_multiple_missing_variables PASSED [  4%]
+xarray/tests/test_concat.py::test_concat_multiple_datasets_missing_vars[True] PASSED [  5%]
+xarray/tests/test_concat.py::test_concat_multiple_datasets_missing_vars[False] PASSED [  5%]
+xarray/tests/test_concat.py::test_concat_multiple_datasets_with_multiple_missing_variables PASSED [  6%]
+xarray/tests/test_concat.py::test_concat_type_of_missing_fill PASSED     [  6%]
+xarray/tests/test_concat.py::test_concat_order_when_filling_missing PASSED [  7%]
+xarray/tests/test_concat.py::test_concat_fill_missing_variables[True-True] PASSED [  7%]
+xarray/tests/test_concat.py::test_concat_fill_missing_variables[True-False] PASSED [  8%]
+xarray/tests/test_concat.py::test_concat_fill_missing_variables[False-True] PASSED [  8%]
+xarray/tests/test_concat.py::test_concat_fill_missing_variables[False-False] PASSED [  9%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim1-True-different] PASSED [  9%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim1-True-minimal] PASSED [ 10%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim2-False-different] PASSED [ 10%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim2-False-minimal] PASSED [ 11%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_merge_variables_present_in_some_datasets PASSED [ 11%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_2[False] PASSED [ 12%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim1-different] PASSED [ 12%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim1-minimal] PASSED [ 13%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim1-all] PASSED [ 13%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim2-different] PASSED [ 14%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim2-minimal] PASSED [ 14%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim2-all] PASSED [ 15%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat PASSED       [ 15%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_dim_precedence PASSED [ 16%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars_typing PASSED [ 16%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[minimal] PASSED [ 17%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[different] PASSED [ 17%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[all] PASSED [ 18%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[data_vars3] PASSED [ 18%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[data_vars4] PASSED [ 19%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords[different] PASSED [ 20%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords[all] PASSED [ 20%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords[coords2] PASSED [ 21%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_raises_merge_error[minimal] PASSED [ 21%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_raises_merge_error[coords1] PASSED [ 22%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index[different] PASSED [ 22%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index[all] PASSED [ 23%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index[data_vars2] PASSED [ 23%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index_None PASSED [ 24%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index_minimal PASSED [ 24%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_size0 PASSED [ 25%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_autoalign PASSED [ 25%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_errors PASSED [ 26%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_join_kwarg PASSED [ 26%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs0-var2_attrs0-expected_attrs0-False] PASSED [ 27%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs1-var2_attrs1-expected_attrs1-False] PASSED [ 27%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs2-var2_attrs2-expected_attrs2-False] PASSED [ 28%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs3-var2_attrs3-expected_attrs3-True] PASSED [ 28%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[drop-var1_attrs4-var2_attrs4-expected_attrs4-False] PASSED [ 29%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[identical-var1_attrs5-var2_attrs5-expected_attrs5-False] PASSED [ 29%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[identical-var1_attrs6-var2_attrs6-expected_attrs6-True] PASSED [ 30%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[override-var1_attrs7-var2_attrs7-expected_attrs7-False] PASSED [ 30%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[drop_conflicts-var1_attrs8-var2_attrs8-expected_attrs8-False] PASSED [ 31%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[<lambda>-var1_attrs9-var2_attrs9-expected_attrs9-False] PASSED [ 31%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs10-attrs20-expected_attrs0-False] PASSED [ 32%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs11-attrs21-expected_attrs1-False] PASSED [ 32%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs12-attrs22-expected_attrs2-False] PASSED [ 33%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs13-attrs23-expected_attrs3-True] PASSED [ 33%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[drop-attrs14-attrs24-expected_attrs4-False] PASSED [ 34%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[identical-attrs15-attrs25-expected_attrs5-False] PASSED [ 34%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[identical-attrs16-attrs26-expected_attrs6-True] PASSED [ 35%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[override-attrs17-attrs27-expected_attrs7-False] PASSED [ 35%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[drop_conflicts-attrs18-attrs28-expected_attrs8-False] PASSED [ 36%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[<lambda>-attrs19-attrs29-expected_attrs9-False] PASSED [ 36%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_mixed_dims_within_variables PASSED [ 37%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_mixed_dims_between_variables PASSED [ 37%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_mixed_dims_in_coord_variable PASSED [ 38%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_for_scalars_with_mixed_lengths_along_concat_dim PASSED [ 38%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_broadcast_1d_x_1d_goes_to_2d PASSED [ 39%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_scalar_coordinates PASSED [ 40%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_coordinates_of_particular_dtypes PASSED [ 40%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_do_not_promote PASSED [ 41%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_dim_is_variable PASSED [ 41%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_dim_is_dataarray PASSED [ 42%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_multiindex PASSED [ 42%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_along_new_dim_multiindex PASSED [ 43%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[fill_value0] PASSED [ 43%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[2] PASSED [ 44%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[2.0] PASSED [ 44%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[fill_value3] PASSED [ 45%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x1-str] PASSED [ 45%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x1-bytes] PASSED [ 46%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x2-str] PASSED [ 46%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x2-bytes] PASSED [ 47%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_avoids_index_auto_creation PASSED [ 47%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_avoids_index_auto_creation_new_1d_coord PASSED [ 48%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_without_creating_new_index PASSED [ 48%]
+xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_nan_after_netcdf_roundtrip PASSED [ 49%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat PASSED     [ 49%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_encoding PASSED [ 50%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_lazy PASSED [ 50%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_avoids_index_auto_creation PASSED [ 51%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_fill_value[fill_value0] PASSED [ 51%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_fill_value[2] PASSED [ 52%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_fill_value[2.0] PASSED [ 52%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_join_kwarg PASSED [ 53%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_combine_attrs_kwarg PASSED [ 53%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x1-str] PASSED [ 54%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x1-bytes] PASSED [ 54%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x2-str] PASSED [ 55%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x2-bytes] PASSED [ 55%]
+xarray/tests/test_concat.py::TestConcatDataArray::test_concat_coord_name PASSED [ 56%]
+xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr20-attr10] PASSED [ 56%]
+xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr20-attr11] PASSED [ 57%]
+xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr20-attr12] PASSED [ 57%]
+xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr21-attr10] PASSED [ 58%]
+xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr21-attr11] PASSED [ 58%]
+xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr21-attr12] PASSED [ 59%]
+xarray/tests/test_concat.py::test_concat_merge_single_non_dim_coord PASSED [ 60%]
+xarray/tests/test_concat.py::test_concat_preserve_coordinate_order PASSED [ 60%]
+xarray/tests/test_concat.py::test_concat_typing_check PASSED             [ 61%]
+xarray/tests/test_concat.py::test_concat_not_all_indexes PASSED          [ 61%]
+xarray/tests/test_concat.py::test_concat_index_not_same_dim PASSED       [ 62%]
+xarray/tests/test_concat.py::TestNewDefaults::test_concat_second_empty_with_scalar_data_var_only_on_first PASSED [ 62%]
+xarray/tests/test_concat.py::TestNewDefaults::test_concat_multiple_datasets_missing_vars PASSED [ 63%]
+xarray/tests/test_concat.py::TestNewDefaults::test_concat_coords_kwarg[different] PASSED [ 63%]
+xarray/tests/test_concat.py::TestNewDefaults::test_concat_coords_kwarg[minimal] PASSED [ 64%]
+xarray/tests/test_concat.py::TestNewDefaults::test_concat_coords_kwarg[all] PASSED [ 64%]
+xarray/tests/test_concat.py::TestNewDefaults::test_concat_promote_shape_for_scalars_with_mixed_lengths_along_concat_dim PASSED [ 65%]
+xarray/tests/test_concat.py::test_concat_multi_dim_index PASSED          [ 65%]
+xarray/tests/test_utils.py::TestAlias::test PASSED                       [ 66%]
+xarray/tests/test_utils.py::test_maybe_coerce_to_str[a0-b0-expected0] PASSED [ 66%]
+xarray/tests/test_utils.py::test_maybe_coerce_to_str[a1-b1-expected1] PASSED [ 67%]
+xarray/tests/test_utils.py::test_maybe_coerce_to_str_minimal_str_dtype PASSED [ 67%]
+xarray/tests/test_utils.py::TestArrayEquiv::test_0d PASSED               [ 68%]
+xarray/tests/test_utils.py::TestDictionaries::test_equivalent PASSED     [ 68%]
+xarray/tests/test_utils.py::TestDictionaries::test_safe PASSED           [ 69%]
+xarray/tests/test_utils.py::TestDictionaries::test_unsafe PASSED         [ 69%]
+xarray/tests/test_utils.py::TestDictionaries::test_compat_dict_intersection PASSED [ 70%]
+xarray/tests/test_utils.py::TestDictionaries::test_compat_dict_union PASSED [ 70%]
+xarray/tests/test_utils.py::TestDictionaries::test_dict_equiv PASSED     [ 71%]
+xarray/tests/test_utils.py::TestDictionaries::test_frozen PASSED         [ 71%]
+xarray/tests/test_utils.py::TestDictionaries::test_filtered PASSED       [ 72%]
+xarray/tests/test_utils.py::test_flat_items PASSED                       [ 72%]
+xarray/tests/test_utils.py::test_repr_object PASSED                      [ 73%]
+xarray/tests/test_utils.py::test_repr_object_magic_methods PASSED        [ 73%]
+xarray/tests/test_utils.py::test_is_remote_uri PASSED                    [ 74%]
+xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_sorted_uniform PASSED [ 74%]
+xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_sorted_not_uniform PASSED [ 75%]
+xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_not_sorted_uniform PASSED [ 75%]
+xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_not_sorted_not_uniform PASSED [ 76%]
+xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_two_numbers PASSED [ 76%]
+xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_relative_tolerance PASSED [ 77%]
+xarray/tests/test_utils.py::Test_hashable::test_hashable PASSED          [ 77%]
+xarray/tests/test_utils.py::test_dask_array_is_scalar PASSED             [ 78%]
+xarray/tests/test_utils.py::test_hidden_key_dict PASSED                  [ 78%]
+xarray/tests/test_utils.py::test_either_dict_or_kwargs PASSED            [ 79%]
+xarray/tests/test_utils.py::test_infix_dims[supplied0-all_0-expected0] PASSED [ 80%]
+xarray/tests/test_utils.py::test_infix_dims[supplied1-all_1-expected1] PASSED [ 80%]
+xarray/tests/test_utils.py::test_infix_dims[supplied2-all_2-expected2] PASSED [ 81%]
+xarray/tests/test_utils.py::test_infix_dims[supplied3-all_3-expected3] PASSED [ 81%]
+xarray/tests/test_utils.py::test_infix_dims[supplied4-all_4-expected4] PASSED [ 82%]
+xarray/tests/test_utils.py::test_infix_dims[supplied5-all_5-expected5] PASSED [ 82%]
+xarray/tests/test_utils.py::test_infix_dims_errors[supplied0-all_0] PASSED [ 83%]
+xarray/tests/test_utils.py::test_infix_dims_errors[supplied1-all_1] PASSED [ 83%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[str] PASSED         [ 84%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_of_str] PASSED [ 84%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_mixed] PASSED  [ 85%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_with_ellipsis] PASSED [ 85%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[tuple_of_str] PASSED [ 86%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_with_tuple] PASSED [ 86%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[tuple_of_tuple] PASSED [ 87%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[non_sequence_collection] PASSED [ 87%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[empty_tuple] PASSED [ 88%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[empty_collection] PASSED [ 88%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[None] PASSED        [ 89%]
+xarray/tests/test_utils.py::test_parse_dims_as_tuple[ellipsis] PASSED    [ 89%]
+xarray/tests/test_utils.py::test_parse_dims_set PASSED                   [ 90%]
+xarray/tests/test_utils.py::test_parse_dims_replace_none[None] PASSED    [ 90%]
+xarray/tests/test_utils.py::test_parse_dims_replace_none[ellipsis] PASSED [ 91%]
+xarray/tests/test_utils.py::test_parse_dims_raises[str_missing] PASSED   [ 91%]
+xarray/tests/test_utils.py::test_parse_dims_raises[list_missing_one] PASSED [ 92%]
+xarray/tests/test_utils.py::test_parse_dims_raises[list_missing_all] PASSED [ 92%]
+xarray/tests/test_utils.py::test_parse_ordered_dims[str] PASSED          [ 93%]
+xarray/tests/test_utils.py::test_parse_ordered_dims[list] PASSED         [ 93%]
+xarray/tests/test_utils.py::test_parse_ordered_dims[list_only_ellipsis] PASSED [ 94%]
+xarray/tests/test_utils.py::test_parse_ordered_dims[list_with_ellipsis] PASSED [ 94%]
+xarray/tests/test_utils.py::test_parse_ordered_dims[list_with_middle_ellipsis] PASSED [ 95%]
+xarray/tests/test_utils.py::test_parse_ordered_dims_raises PASSED        [ 95%]
+xarray/tests/test_utils.py::test_iterate_nested[nested_list0-expected0] PASSED [ 96%]
+xarray/tests/test_utils.py::test_iterate_nested[nested_list1-expected1] PASSED [ 96%]
+xarray/tests/test_utils.py::test_iterate_nested[nested_list2-expected2] PASSED [ 97%]
+xarray/tests/test_utils.py::test_iterate_nested[nested_list3-expected3] PASSED [ 97%]
+xarray/tests/test_utils.py::test_iterate_nested[nested_list4-expected4] PASSED [ 98%]
+xarray/tests/test_utils.py::test_iterate_nested[nested_list5-expected5] PASSED [ 98%]
+xarray/tests/test_utils.py::test_find_stack_level PASSED                 [ 99%]
+xarray/tests/test_utils.py::test_attempt_import PASSED                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED xarray/tests/test_concat.py::test_concat_compat
+PASSED xarray/tests/test_concat.py::test_concat_missing_var
+PASSED xarray/tests/test_concat.py::test_concat_extension_array[var4]
+PASSED xarray/tests/test_concat.py::test_concat_extension_array[var5]
+PASSED xarray/tests/test_concat.py::test_concat_missing_multiple_consecutive_var
+PASSED xarray/tests/test_concat.py::test_concat_all_empty
+PASSED xarray/tests/test_concat.py::test_concat_second_empty
+PASSED xarray/tests/test_concat.py::test_concat_second_empty_with_scalar_data_var_only_on_first
+PASSED xarray/tests/test_concat.py::test_concat_multiple_missing_variables
+PASSED xarray/tests/test_concat.py::test_concat_multiple_datasets_missing_vars[True]
+PASSED xarray/tests/test_concat.py::test_concat_multiple_datasets_missing_vars[False]
+PASSED xarray/tests/test_concat.py::test_concat_multiple_datasets_with_multiple_missing_variables
+PASSED xarray/tests/test_concat.py::test_concat_type_of_missing_fill
+PASSED xarray/tests/test_concat.py::test_concat_order_when_filling_missing
+PASSED xarray/tests/test_concat.py::test_concat_fill_missing_variables[True-True]
+PASSED xarray/tests/test_concat.py::test_concat_fill_missing_variables[True-False]
+PASSED xarray/tests/test_concat.py::test_concat_fill_missing_variables[False-True]
+PASSED xarray/tests/test_concat.py::test_concat_fill_missing_variables[False-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim1-True-different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim1-True-minimal]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim2-False-different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_simple[dim2-False-minimal]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_merge_variables_present_in_some_datasets
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_2[False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim1-different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim1-minimal]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim1-all]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim2-different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim2-minimal]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_kwarg[dim2-all]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_dim_precedence
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars_typing
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[minimal]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[all]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[data_vars3]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_data_vars[data_vars4]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords[different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords[all]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords[coords2]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_raises_merge_error[minimal]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_coords_raises_merge_error[coords1]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index[different]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index[all]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index[data_vars2]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index_None
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_constant_index_minimal
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_size0
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_autoalign
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_errors
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_join_kwarg
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs0-var2_attrs0-expected_attrs0-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs1-var2_attrs1-expected_attrs1-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs2-var2_attrs2-expected_attrs2-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[no_conflicts-var1_attrs3-var2_attrs3-expected_attrs3-True]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[drop-var1_attrs4-var2_attrs4-expected_attrs4-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[identical-var1_attrs5-var2_attrs5-expected_attrs5-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[identical-var1_attrs6-var2_attrs6-expected_attrs6-True]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[override-var1_attrs7-var2_attrs7-expected_attrs7-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[drop_conflicts-var1_attrs8-var2_attrs8-expected_attrs8-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg[<lambda>-var1_attrs9-var2_attrs9-expected_attrs9-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs10-attrs20-expected_attrs0-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs11-attrs21-expected_attrs1-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs12-attrs22-expected_attrs2-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[no_conflicts-attrs13-attrs23-expected_attrs3-True]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[drop-attrs14-attrs24-expected_attrs4-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[identical-attrs15-attrs25-expected_attrs5-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[identical-attrs16-attrs26-expected_attrs6-True]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[override-attrs17-attrs27-expected_attrs7-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[drop_conflicts-attrs18-attrs28-expected_attrs8-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_kwarg_variables[<lambda>-attrs19-attrs29-expected_attrs9-False]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_mixed_dims_within_variables
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_mixed_dims_between_variables
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_mixed_dims_in_coord_variable
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_for_scalars_with_mixed_lengths_along_concat_dim
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_broadcast_1d_x_1d_goes_to_2d
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_scalar_coordinates
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_with_coordinates_of_particular_dtypes
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_do_not_promote
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_dim_is_variable
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_dim_is_dataarray
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_multiindex
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_along_new_dim_multiindex
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[fill_value0]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[2]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[2.0]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_fill_value[fill_value3]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x1-str]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x1-bytes]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x2-str]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_str_dtype[x2-bytes]
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_avoids_index_auto_creation
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_avoids_index_auto_creation_new_1d_coord
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_promote_shape_without_creating_new_index
+PASSED xarray/tests/test_concat.py::TestConcatDataset::test_concat_combine_attrs_nan_after_netcdf_roundtrip
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_encoding
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_lazy
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_avoids_index_auto_creation
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_fill_value[fill_value0]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_fill_value[2]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_fill_value[2.0]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_join_kwarg
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_combine_attrs_kwarg
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x1-str]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x1-bytes]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x2-str]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_str_dtype[x2-bytes]
+PASSED xarray/tests/test_concat.py::TestConcatDataArray::test_concat_coord_name
+PASSED xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr20-attr10]
+PASSED xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr20-attr11]
+PASSED xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr20-attr12]
+PASSED xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr21-attr10]
+PASSED xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr21-attr11]
+PASSED xarray/tests/test_concat.py::test_concat_attrs_first_variable[attr21-attr12]
+PASSED xarray/tests/test_concat.py::test_concat_merge_single_non_dim_coord
+PASSED xarray/tests/test_concat.py::test_concat_preserve_coordinate_order
+PASSED xarray/tests/test_concat.py::test_concat_typing_check
+PASSED xarray/tests/test_concat.py::test_concat_not_all_indexes
+PASSED xarray/tests/test_concat.py::test_concat_index_not_same_dim
+PASSED xarray/tests/test_concat.py::TestNewDefaults::test_concat_second_empty_with_scalar_data_var_only_on_first
+PASSED xarray/tests/test_concat.py::TestNewDefaults::test_concat_multiple_datasets_missing_vars
+PASSED xarray/tests/test_concat.py::TestNewDefaults::test_concat_coords_kwarg[different]
+PASSED xarray/tests/test_concat.py::TestNewDefaults::test_concat_coords_kwarg[minimal]
+PASSED xarray/tests/test_concat.py::TestNewDefaults::test_concat_coords_kwarg[all]
+PASSED xarray/tests/test_concat.py::TestNewDefaults::test_concat_promote_shape_for_scalars_with_mixed_lengths_along_concat_dim
+PASSED xarray/tests/test_concat.py::test_concat_multi_dim_index
+PASSED xarray/tests/test_utils.py::TestAlias::test
+PASSED xarray/tests/test_utils.py::test_maybe_coerce_to_str[a0-b0-expected0]
+PASSED xarray/tests/test_utils.py::test_maybe_coerce_to_str[a1-b1-expected1]
+PASSED xarray/tests/test_utils.py::test_maybe_coerce_to_str_minimal_str_dtype
+PASSED xarray/tests/test_utils.py::TestArrayEquiv::test_0d
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_equivalent
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_safe
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_unsafe
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_compat_dict_intersection
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_compat_dict_union
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_dict_equiv
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_frozen
+PASSED xarray/tests/test_utils.py::TestDictionaries::test_filtered
+PASSED xarray/tests/test_utils.py::test_flat_items
+PASSED xarray/tests/test_utils.py::test_repr_object
+PASSED xarray/tests/test_utils.py::test_repr_object_magic_methods
+PASSED xarray/tests/test_utils.py::test_is_remote_uri
+PASSED xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_sorted_uniform
+PASSED xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_sorted_not_uniform
+PASSED xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_not_sorted_uniform
+PASSED xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_not_sorted_not_uniform
+PASSED xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_two_numbers
+PASSED xarray/tests/test_utils.py::Test_is_uniform_and_sorted::test_relative_tolerance
+PASSED xarray/tests/test_utils.py::Test_hashable::test_hashable
+PASSED xarray/tests/test_utils.py::test_dask_array_is_scalar
+PASSED xarray/tests/test_utils.py::test_hidden_key_dict
+PASSED xarray/tests/test_utils.py::test_either_dict_or_kwargs
+PASSED xarray/tests/test_utils.py::test_infix_dims[supplied0-all_0-expected0]
+PASSED xarray/tests/test_utils.py::test_infix_dims[supplied1-all_1-expected1]
+PASSED xarray/tests/test_utils.py::test_infix_dims[supplied2-all_2-expected2]
+PASSED xarray/tests/test_utils.py::test_infix_dims[supplied3-all_3-expected3]
+PASSED xarray/tests/test_utils.py::test_infix_dims[supplied4-all_4-expected4]
+PASSED xarray/tests/test_utils.py::test_infix_dims[supplied5-all_5-expected5]
+PASSED xarray/tests/test_utils.py::test_infix_dims_errors[supplied0-all_0]
+PASSED xarray/tests/test_utils.py::test_infix_dims_errors[supplied1-all_1]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[str]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_of_str]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_mixed]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_with_ellipsis]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[tuple_of_str]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[list_with_tuple]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[tuple_of_tuple]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[non_sequence_collection]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[empty_tuple]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[empty_collection]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[None]
+PASSED xarray/tests/test_utils.py::test_parse_dims_as_tuple[ellipsis]
+PASSED xarray/tests/test_utils.py::test_parse_dims_set
+PASSED xarray/tests/test_utils.py::test_parse_dims_replace_none[None]
+PASSED xarray/tests/test_utils.py::test_parse_dims_replace_none[ellipsis]
+PASSED xarray/tests/test_utils.py::test_parse_dims_raises[str_missing]
+PASSED xarray/tests/test_utils.py::test_parse_dims_raises[list_missing_one]
+PASSED xarray/tests/test_utils.py::test_parse_dims_raises[list_missing_all]
+PASSED xarray/tests/test_utils.py::test_parse_ordered_dims[str]
+PASSED xarray/tests/test_utils.py::test_parse_ordered_dims[list]
+PASSED xarray/tests/test_utils.py::test_parse_ordered_dims[list_only_ellipsis]
+PASSED xarray/tests/test_utils.py::test_parse_ordered_dims[list_with_ellipsis]
+PASSED xarray/tests/test_utils.py::test_parse_ordered_dims[list_with_middle_ellipsis]
+PASSED xarray/tests/test_utils.py::test_parse_ordered_dims_raises
+PASSED xarray/tests/test_utils.py::test_iterate_nested[nested_list0-expected0]
+PASSED xarray/tests/test_utils.py::test_iterate_nested[nested_list1-expected1]
+PASSED xarray/tests/test_utils.py::test_iterate_nested[nested_list2-expected2]
+PASSED xarray/tests/test_utils.py::test_iterate_nested[nested_list3-expected3]
+PASSED xarray/tests/test_utils.py::test_iterate_nested[nested_list4-expected4]
+PASSED xarray/tests/test_utils.py::test_iterate_nested[nested_list5-expected5]
+PASSED xarray/tests/test_utils.py::test_find_stack_level
+PASSED xarray/tests/test_utils.py::test_attempt_import
+============================= 195 passed in 2.15s ==============================
+Updated 2 paths from fba7188a
+SWE-rebench results:
+PASSED

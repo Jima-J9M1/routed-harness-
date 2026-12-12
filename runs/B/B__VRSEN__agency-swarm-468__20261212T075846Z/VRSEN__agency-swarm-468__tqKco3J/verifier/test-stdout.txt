@@ -1,0 +1,154 @@
+Updated 1 path from 046e52f
+============================= test session starts ==============================
+collecting ... collected 40 items
+
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_should_ignore_file PASSED [  2%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_ignores_dot_and_dunder_files PASSED [  5%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_not_found PASSED [  7%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_no_files_folder_path PASSED [ 10%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_vector_store_not_found PASSED [ 12%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_association_failure PASSED [ 15%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_waits_for_vector_store_ingestion PASSED [ 17%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_defers_wait_when_pending_list_provided PASSED [ 20%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_requires_pending_list_when_wait_deferred PASSED [ 22%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_raises_on_vector_store_ingestion_failure PASSED [ 25%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_file_sync_wait_for_vector_store_file_ready_handles_not_found PASSED [ 27%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_file_sync_list_all_vector_store_files_passes_after_parameter PASSED [ 30%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_preserves_stem_and_sets_remote_mtime PASSED [ 32%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_get_id_from_file_not_found PASSED [ 35%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_get_id_from_file_accepts_digit_free_ids PASSED [ 37%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_get_id_from_file_accepts_lowercase_ids PASSED [ 40%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_reuses_detected_vector_store PASSED [ 42%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_creates_vector_store_without_warning PASSED [ 45%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_missing_files_folder PASSED [ 47%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_when_path_is_file_not_directory PASSED [ 50%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_for_missing_vector_store_directory PASSED [ 52%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_glob_pattern_with_multiple_vs_in_name PASSED [ 55%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_explicit_vector_store_path_is_prioritized PASSED [ 57%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_vector_store_discovery_with_underscores_in_base_name PASSED [ 60%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_no_vector_store_ids PASSED [ 62%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_associate_agent_vs_id PASSED [ 65%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_append_new_vs_id FAILED [ 67%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_updates_include_search_results FAILED [ 70%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_code_interpreter_tool_string_container_warning PASSED [ 72%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_code_interpreter_tool_existing_file_skip PASSED [ 75%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_existing_file_skip PASSED [ 77%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_creation_failure PASSED [ 80%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_failed_status PASSED [ 82%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_cancelled_status PASSED [ 85%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_read_instructions_class_relative_path PASSED [ 87%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_read_instructions_absolute_path PASSED [ 90%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_empty_folder_does_not_create_vector_store PASSED [ 92%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_folder_with_only_skippable_files_does_not_create_vector_store PASSED [ 95%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_folder_with_only_subdirectories_does_not_create_vector_store PASSED [ 97%]
+tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_folder_with_files_creates_vector_store PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert False is True
+     +  where False = <Mock spec='FileSearchTool' id='140737361236800'>.include_search_results
+/testbed/tests/test_agent_modules/test_agent_file_manager.py:768: AssertionError: assert False is True
+E   AssertionError: assert False is True
+     +  where False = <Mock spec='FileSearchTool' id='140737358553904'>.include_search_results
+/testbed/tests/test_agent_modules/test_agent_file_manager.py:785: AssertionError: assert False is True
+==================================== PASSES ====================================
+__ TestAgentFileManager.test_parse_files_folder_ignores_dot_and_dunder_files ___
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:293 Agent TestAgent: Failed to sync vector store with folder: 'Mock' object is not iterable
+_________ TestAgentFileManager.test_upload_file_vector_store_not_found _________
+------------------------------ Captured log call -------------------------------
+WARNING  agency_swarm.agent.file_manager:file_manager.py:136 Agent TestAgent: Failed to rename file tmpdeuej5nk.txt to /tmp/test/tmpdeuej5nk_file-123.txt: [Errno 2] No such file or directory: '/tmp/tmpdeuej5nk.txt' -> '/tmp/test/tmpdeuej5nk_file-123.txt'
+WARNING  agency_swarm.agent.file_manager:file_manager.py:159 Agent TestAgent: Vector Store vs_missing123 not found during file file-123 association. Skipping association.
+__________ TestAgentFileManager.test_upload_file_association_failure ___________
+------------------------------ Captured log call -------------------------------
+WARNING  agency_swarm.agent.file_manager:file_manager.py:136 Agent TestAgent: Failed to rename file tmpc369sl27.txt to /tmp/test/tmpc369sl27_file-123.txt: [Errno 2] No such file or directory: '/tmp/tmpc369sl27.txt' -> '/tmp/test/tmpc369sl27_file-123.txt'
+ERROR    agency_swarm.agent.file_manager:file_manager.py:191 Agent TestAgent: Failed to associate file file-123 with Vector Store vs_valid123: Association failed
+_ TestAgentFileManager.test_upload_file_raises_on_vector_store_ingestion_failure _
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_sync:file_sync.py:251 Agent FailingAgent: Vector Store vs_fail123 returned status failed for file file-fail123. Details: code=server_error, message=ingestion failed
+ERROR    agency_swarm.agent.file_manager:file_manager.py:185 Agent FailingAgent: Failed to associate file file-fail123 with Vector Store vs_fail123: Vector Store vs_fail123 reported status failed while processing file file-fail123 Details: code=server_error, message=ingestion failed
+__ TestAgentFileManager.test_parse_files_folder_reuses_detected_vector_store ___
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:293 Agent TestAgent: Failed to sync vector store with folder: 'Mock' object is not iterable
+_ TestAgentFileManager.test_parse_files_folder_creates_vector_store_without_warning _
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:293 Agent TestAgent: Failed to sync vector store with folder: 'Mock' object is not iterable
+________________ TestAgentFileManager.test_missing_files_folder ________________
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:493 Files folder '/tmp/pytest-of-root/pytest-0/test_missing_files_folder0/missing_folder' does not exist. Skipping...
+_ TestAgentFileManager.test_parse_files_folder_when_path_is_file_not_directory _
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:489 Files folder '/tmp/pytest-of-root/pytest-0/test_parse_files_folder_when_p0/files' is not a directory. Skipping...
+_ TestAgentFileManager.test_parse_files_folder_for_missing_vector_store_directory _
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:493 Files folder '/tmp/pytest-of-root/pytest-0/test_parse_files_folder_for_mi0/files_vs_missing123' does not exist. Skipping...
+_______ TestAgentFileManager.test_glob_pattern_with_multiple_vs_in_name ________
+------------------------------ Captured log call -------------------------------
+INFO     agency_swarm.agent.file_manager:file_manager.py:229 Agent TestAgent: Found existing vector store folder '/tmp/pytest-of-root/pytest-0/test_glob_pattern_with_multipl0/my_vs_test_vs_abc0890f12h897fvh189072gvh' - reusing instead of creating new one.
+ERROR    agency_swarm.agent.file_manager:file_manager.py:293 Agent TestAgent: Failed to sync vector store with folder: 'Mock' object is not iterable
+_____ TestAgentFileManager.test_explicit_vector_store_path_is_prioritized ______
+------------------------------ Captured log call -------------------------------
+INFO     agency_swarm.agent.file_manager:file_manager.py:229 Agent TestAgent: Found existing vector store folder '/tmp/pytest-of-root/pytest-0/test_explicit_vector_store_pat0/files_vs_explicit891y2390g8h1298vh' - reusing instead of creating new one.
+ERROR    agency_swarm.agent.file_manager:file_manager.py:293 Agent TestAgent: Failed to sync vector store with folder: 'Mock' object is not iterable
+_ TestAgentFileManager.test_vector_store_discovery_with_underscores_in_base_name _
+------------------------------ Captured log call -------------------------------
+INFO     agency_swarm.agent.file_manager:file_manager.py:229 Agent TestAgent: Found existing vector store folder '/tmp/pytest-of-root/pytest-0/test_vector_store_discovery_wi0/my_project_files_vs_correct9281gh891h9vb191290vb' - reusing instead of creating new one.
+ERROR    agency_swarm.agent.file_manager:file_manager.py:293 Agent TestAgent: Failed to sync vector store with folder: 'Mock' object is not iterable
+_ TestAgentFileManager.test_add_code_interpreter_tool_string_container_warning _
+------------------------------ Captured log call -------------------------------
+WARNING  agency_swarm.agent.file_manager:file_manager.py:361 Agent TestAgent: Cannot add files to container for code interpreter, add them manually or switch to using file_ids list.
+_____ TestAgentFileManager.test_add_files_to_vector_store_creation_failure _____
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:435 Agent TestAgent: Failed to add file file-123 to Vector Store vs_test123: Create failed
+______ TestAgentFileManager.test_add_files_to_vector_store_failed_status _______
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:409 Agent TestAgent: Vector Store vs_test123 returned status failed for file file-123. Details: code=server_error, message=ingestion failed
+ERROR    agency_swarm.agent.file_manager:file_manager.py:435 Agent TestAgent: Failed to add file file-123 to Vector Store vs_test123: Vector Store vs_test123 reported status failed while adding file file-123 Details: code=server_error, message=ingestion failed
+_____ TestAgentFileManager.test_add_files_to_vector_store_cancelled_status _____
+------------------------------ Captured log call -------------------------------
+ERROR    agency_swarm.agent.file_manager:file_manager.py:409 Agent TestAgent: Vector Store vs_test123 returned status cancelled for file file-456.
+ERROR    agency_swarm.agent.file_manager:file_manager.py:435 Agent TestAgent: Failed to add file file-456 to Vector Store vs_test123: Vector Store vs_test123 reported status cancelled while adding file file-456
+=========================== short test summary info ============================
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_should_ignore_file
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_ignores_dot_and_dunder_files
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_not_found
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_no_files_folder_path
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_vector_store_not_found
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_association_failure
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_waits_for_vector_store_ingestion
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_defers_wait_when_pending_list_provided
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_requires_pending_list_when_wait_deferred
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_raises_on_vector_store_ingestion_failure
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_file_sync_wait_for_vector_store_file_ready_handles_not_found
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_file_sync_list_all_vector_store_files_passes_after_parameter
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_upload_file_preserves_stem_and_sets_remote_mtime
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_get_id_from_file_not_found
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_get_id_from_file_accepts_digit_free_ids
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_get_id_from_file_accepts_lowercase_ids
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_reuses_detected_vector_store
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_creates_vector_store_without_warning
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_missing_files_folder
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_when_path_is_file_not_directory
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_parse_files_folder_for_missing_vector_store_directory
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_glob_pattern_with_multiple_vs_in_name
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_explicit_vector_store_path_is_prioritized
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_vector_store_discovery_with_underscores_in_base_name
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_no_vector_store_ids
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_associate_agent_vs_id
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_code_interpreter_tool_string_container_warning
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_code_interpreter_tool_existing_file_skip
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_existing_file_skip
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_creation_failure
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_failed_status
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_files_to_vector_store_cancelled_status
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_read_instructions_class_relative_path
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_read_instructions_absolute_path
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_empty_folder_does_not_create_vector_store
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_folder_with_only_skippable_files_does_not_create_vector_store
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_folder_with_only_subdirectories_does_not_create_vector_store
+PASSED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_folder_with_files_creates_vector_store
+FAILED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_append_new_vs_id
+FAILED tests/test_agent_modules/test_agent_file_manager.py::TestAgentFileManager::test_add_file_search_tool_updates_include_search_results
+========================= 2 failed, 38 passed in 0.08s =========================
+Updated 1 path from 046e52f
+SWE-rebench results:
+FAILED

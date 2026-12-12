@@ -1,0 +1,860 @@
+Updated 0 paths from 6ce07ee
+============================= test session starts ==============================
+collecting ... collected 389 items
+
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter PASSED [  0%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_exemplar PASSED [  0%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_non_total_exemplar PASSED [  0%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_total PASSED [  1%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_unit PASSED [  1%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_utf8 PASSED [  1%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_utf8_escaped_underscores PASSED [  1%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_enum PASSED [  2%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_escaping PASSED [  2%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_gauge PASSED [  2%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_gaugehistogram PASSED [  2%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_gaugehistogram_negative_buckets PASSED [  3%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram PASSED [  3%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram_exemplar PASSED [  3%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram_negative_buckets PASSED [  3%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram_non_bucket_exemplar PASSED [  4%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_info PASSED [  4%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram PASSED [  4%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_utf8 PASSED [  4%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_utf8_stress PASSED [  5%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_version_comparison PASSED [  5%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_with_classic_histogram PASSED [  5%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_with_labels PASSED [  5%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_with_labels_utf8 PASSED [  6%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_plus_classic_histogram_two_labelsets PASSED [  6%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_native_plus_classic_histogram_two_labelsets_OM_1 PASSED [  6%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_nh_histogram_with_exemplars PASSED [  6%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_nh_longer_spans PASSED [  7%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_nh_no_observation PASSED [  7%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_nonnumber PASSED [  7%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_summary PASSED [  7%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_timestamp PASSED [  8%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_unicode PASSED [  8%]
+tests/openmetrics/test_exposition.py::TestGenerateText::test_untyped_exemplar PASSED [  8%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario0] PASSED [  8%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario1] PASSED [  9%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario2] PASSED [  9%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario3] PASSED [  9%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario4] PASSED [ 10%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario5] PASSED [ 10%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario6] PASSED [ 10%]
+tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario7] PASSED [ 10%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario0] PASSED [ 11%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario1] PASSED [ 11%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario2] PASSED [ 11%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario3] PASSED [ 11%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario4] PASSED [ 12%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario5] PASSED [ 12%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario6] PASSED [ 12%]
+tests/openmetrics/test_exposition.py::test_escape_label_name[scenario7] PASSED [ 12%]
+tests/openmetrics/test_parser.py::TestParse::test_complex_name_counter PASSED [ 13%]
+tests/openmetrics/test_parser.py::TestParse::test_counter_exemplars PASSED [ 13%]
+tests/openmetrics/test_parser.py::TestParse::test_counter_exemplars_empty_brackets PASSED [ 13%]
+tests/openmetrics/test_parser.py::TestParse::test_counter_exemplars_utf8 PASSED [ 13%]
+tests/openmetrics/test_parser.py::TestParse::test_duplicate_timestamps PASSED [ 14%]
+tests/openmetrics/test_parser.py::TestParse::test_empty_brackets PASSED  [ 14%]
+tests/openmetrics/test_parser.py::TestParse::test_empty_help PASSED      [ 14%]
+tests/openmetrics/test_parser.py::TestParse::test_empty_label PASSED     [ 14%]
+tests/openmetrics/test_parser.py::TestParse::test_empty_metadata PASSED  [ 15%]
+tests/openmetrics/test_parser.py::TestParse::test_escaping PASSED        [ 15%]
+tests/openmetrics/test_parser.py::TestParse::test_exemplars_with_hash_in_label_values PASSED [ 15%]
+tests/openmetrics/test_parser.py::TestParse::test_float_gauge PASSED     [ 15%]
+tests/openmetrics/test_parser.py::TestParse::test_gaugehistogram_exemplars PASSED [ 16%]
+tests/openmetrics/test_parser.py::TestParse::test_hash_in_label_value PASSED [ 16%]
+tests/openmetrics/test_parser.py::TestParse::test_help_escaping PASSED   [ 16%]
+tests/openmetrics/test_parser.py::TestParse::test_histogram_exemplars PASSED [ 16%]
+tests/openmetrics/test_parser.py::TestParse::test_histogram_noncanonical PASSED [ 17%]
+tests/openmetrics/test_parser.py::TestParse::test_info_timestamps PASSED [ 17%]
+tests/openmetrics/test_parser.py::TestParse::test_invalid_input PASSED   [ 17%]
+tests/openmetrics/test_parser.py::TestParse::test_label_escaping PASSED  [ 17%]
+tests/openmetrics/test_parser.py::TestParse::test_labels_and_infinite PASSED [ 18%]
+tests/openmetrics/test_parser.py::TestParse::test_labels_with_curly_braces PASSED [ 18%]
+tests/openmetrics/test_parser.py::TestParse::test_leading_zeros_float_gauge PASSED [ 18%]
+tests/openmetrics/test_parser.py::TestParse::test_leading_zeros_simple_gauge PASSED [ 19%]
+tests/openmetrics/test_parser.py::TestParse::test_nan PASSED             [ 19%]
+tests/openmetrics/test_parser.py::TestParse::test_nan_gauge PASSED       [ 19%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram PASSED [ 19%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram_three_pos_spans_no_neg_spans_or_deltas PASSED [ 20%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram_utf8 PASSED [ 20%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram_utf8_stress PASSED [ 20%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram_with_classic_histogram PASSED [ 20%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram_with_labels PASSED [ 21%]
+tests/openmetrics/test_parser.py::TestParse::test_native_histogram_with_labels_utf8 PASSED [ 21%]
+tests/openmetrics/test_parser.py::TestParse::test_native_plus_classic_histogram_two_labelsets PASSED [ 21%]
+tests/openmetrics/test_parser.py::TestParse::test_negative_bucket_gaugehistogram PASSED [ 21%]
+tests/openmetrics/test_parser.py::TestParse::test_negative_bucket_histogram PASSED [ 22%]
+tests/openmetrics/test_parser.py::TestParse::test_no_metadata PASSED     [ 22%]
+tests/openmetrics/test_parser.py::TestParse::test_no_newline_after_eof PASSED [ 22%]
+tests/openmetrics/test_parser.py::TestParse::test_null_byte PASSED       [ 22%]
+tests/openmetrics/test_parser.py::TestParse::test_roundtrip PASSED       [ 23%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_counter PASSED  [ 23%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_gauge PASSED    [ 23%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_gaugehistogram PASSED [ 23%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_histogram PASSED [ 24%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_histogram_float_values PASSED [ 24%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_info PASSED     [ 24%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_stateset PASSED [ 24%]
+tests/openmetrics/test_parser.py::TestParse::test_simple_summary PASSED  [ 25%]
+tests/openmetrics/test_parser.py::TestParse::test_summary_quantiles PASSED [ 25%]
+tests/openmetrics/test_parser.py::TestParse::test_timestamps PASSED      [ 25%]
+tests/openmetrics/test_parser.py::TestParse::test_type_help_switched PASSED [ 25%]
+tests/openmetrics/test_parser.py::TestParse::test_uint64_counter PASSED  [ 26%]
+tests/openmetrics/test_parser.py::TestParse::test_unit_gauge PASSED      [ 26%]
+tests/openmetrics/test_parser.py::TestParse::test_untyped PASSED         [ 26%]
+tests/openmetrics/test_parser.py::TestParse::test_utf8_counter PASSED    [ 26%]
+tests/openmetrics/test_parser.py::TestParse::test_utf8_histogram_float_values PASSED [ 27%]
+tests/test_asgi.py::ASGITest::test_gzip SKIPPED (Don't have asyncio/asgi
+installed.)                                                              [ 27%]
+tests/test_asgi.py::ASGITest::test_gzip_disabled SKIPPED (Don't have
+asyncio/asgi installed.)                                                 [ 27%]
+tests/test_asgi.py::ASGITest::test_openmetrics_encoding SKIPPED (Don't
+have asyncio/asgi installed.)                                            [ 28%]
+tests/test_asgi.py::ASGITest::test_plaintext_encoding SKIPPED (Don't
+have asyncio/asgi installed.)                                            [ 28%]
+tests/test_asgi.py::ASGITest::test_qs_parsing SKIPPED (Don't have
+asyncio/asgi installed.)                                                 [ 28%]
+tests/test_asgi.py::ASGITest::test_report_metrics_1 SKIPPED (Don't have
+asyncio/asgi installed.)                                                 [ 28%]
+tests/test_asgi.py::ASGITest::test_report_metrics_2 SKIPPED (Don't have
+asyncio/asgi installed.)                                                 [ 29%]
+tests/test_asgi.py::ASGITest::test_report_metrics_3 SKIPPED (Don't have
+asyncio/asgi installed.)                                                 [ 29%]
+tests/test_asgi.py::ASGITest::test_report_metrics_4 SKIPPED (Don't have
+asyncio/asgi installed.)                                                 [ 29%]
+tests/test_core.py::TestCounter::test_block_decorator PASSED             [ 29%]
+tests/test_core.py::TestCounter::test_count_exceptions_not_observable PASSED [ 30%]
+tests/test_core.py::TestCounter::test_exemplar_invalid_label_name PASSED [ 30%]
+tests/test_core.py::TestCounter::test_exemplar_too_long PASSED           [ 30%]
+tests/test_core.py::TestCounter::test_exemplar_unicode PASSED            [ 30%]
+tests/test_core.py::TestCounter::test_function_decorator PASSED          [ 31%]
+tests/test_core.py::TestCounter::test_inc_not_observable PASSED          [ 31%]
+tests/test_core.py::TestCounter::test_increment PASSED                   [ 31%]
+tests/test_core.py::TestCounter::test_negative_increment_raises PASSED   [ 31%]
+tests/test_core.py::TestCounter::test_repr PASSED                        [ 32%]
+tests/test_core.py::TestCounter::test_reset PASSED                       [ 32%]
+tests/test_core.py::TestDisableCreated::test_counter PASSED              [ 32%]
+tests/test_core.py::TestDisableCreated::test_histogram PASSED            [ 32%]
+tests/test_core.py::TestDisableCreated::test_summary PASSED              [ 33%]
+tests/test_core.py::TestGauge::test_dec_not_observable PASSED            [ 33%]
+tests/test_core.py::TestGauge::test_function_decorator_multithread PASSED [ 33%]
+tests/test_core.py::TestGauge::test_gauge PASSED                         [ 33%]
+tests/test_core.py::TestGauge::test_gauge_function PASSED                [ 34%]
+tests/test_core.py::TestGauge::test_inc_not_observable PASSED            [ 34%]
+tests/test_core.py::TestGauge::test_inprogress_block_decorator PASSED    [ 34%]
+tests/test_core.py::TestGauge::test_inprogress_function_decorator PASSED [ 34%]
+tests/test_core.py::TestGauge::test_repr PASSED                          [ 35%]
+tests/test_core.py::TestGauge::test_set_function_not_observable PASSED   [ 35%]
+tests/test_core.py::TestGauge::test_set_not_observable PASSED            [ 35%]
+tests/test_core.py::TestGauge::test_time_block_decorator PASSED          [ 35%]
+tests/test_core.py::TestGauge::test_time_block_decorator_with_label PASSED [ 36%]
+tests/test_core.py::TestGauge::test_time_function_decorator PASSED       [ 36%]
+tests/test_core.py::TestGauge::test_timer_not_observable PASSED          [ 36%]
+tests/test_core.py::TestGauge::test_track_in_progress_not_observable PASSED [ 37%]
+tests/test_core.py::TestSummary::test_block_decorator PASSED             [ 37%]
+tests/test_core.py::TestSummary::test_block_decorator_with_label PASSED  [ 37%]
+tests/test_core.py::TestSummary::test_function_decorator PASSED          [ 37%]
+tests/test_core.py::TestSummary::test_function_decorator_multithread PASSED [ 38%]
+tests/test_core.py::TestSummary::test_function_decorator_reentrancy PASSED [ 38%]
+tests/test_core.py::TestSummary::test_repr PASSED                        [ 38%]
+tests/test_core.py::TestSummary::test_summary PASSED                     [ 38%]
+tests/test_core.py::TestSummary::test_summary_not_observable PASSED      [ 39%]
+tests/test_core.py::TestSummary::test_timer_not_observable PASSED        [ 39%]
+tests/test_core.py::TestHistogram::test_block_decorator PASSED           [ 39%]
+tests/test_core.py::TestHistogram::test_block_decorator_with_label PASSED [ 39%]
+tests/test_core.py::TestHistogram::test_exemplar_invalid_label_name PASSED [ 40%]
+tests/test_core.py::TestHistogram::test_exemplar_invalid_legacy_label_name PASSED [ 40%]
+tests/test_core.py::TestHistogram::test_exemplar_too_long PASSED         [ 40%]
+tests/test_core.py::TestHistogram::test_function_decorator PASSED        [ 40%]
+tests/test_core.py::TestHistogram::test_function_decorator_multithread PASSED [ 41%]
+tests/test_core.py::TestHistogram::test_histogram PASSED                 [ 41%]
+tests/test_core.py::TestHistogram::test_histogram_not_observable PASSED  [ 41%]
+tests/test_core.py::TestHistogram::test_labels PASSED                    [ 41%]
+tests/test_core.py::TestHistogram::test_repr PASSED                      [ 42%]
+tests/test_core.py::TestHistogram::test_setting_buckets PASSED           [ 42%]
+tests/test_core.py::TestInfo::test_info PASSED                           [ 42%]
+tests/test_core.py::TestInfo::test_labels PASSED                         [ 42%]
+tests/test_core.py::TestInfo::test_repr PASSED                           [ 43%]
+tests/test_core.py::TestEnum::test_enum PASSED                           [ 43%]
+tests/test_core.py::TestEnum::test_labels PASSED                         [ 43%]
+tests/test_core.py::TestEnum::test_overlapping_labels PASSED             [ 43%]
+tests/test_core.py::TestMetricWrapper::test_child PASSED                 [ 44%]
+tests/test_core.py::TestMetricWrapper::test_clear PASSED                 [ 44%]
+tests/test_core.py::TestMetricWrapper::test_empty_labels_list PASSED     [ 44%]
+tests/test_core.py::TestMetricWrapper::test_incorrect_label_count_raises PASSED [ 44%]
+tests/test_core.py::TestMetricWrapper::test_invalid_legacy_names_raise PASSED [ 45%]
+tests/test_core.py::TestMetricWrapper::test_invalid_names_raise PASSED   [ 45%]
+tests/test_core.py::TestMetricWrapper::test_labels_by_kwarg PASSED       [ 45%]
+tests/test_core.py::TestMetricWrapper::test_labels_coerced_to_string PASSED [ 46%]
+tests/test_core.py::TestMetricWrapper::test_labels_on_labels PASSED      [ 46%]
+tests/test_core.py::TestMetricWrapper::test_name_cleanup_before_unit_append PASSED [ 46%]
+tests/test_core.py::TestMetricWrapper::test_namespace_subsystem_concatenated PASSED [ 46%]
+tests/test_core.py::TestMetricWrapper::test_no_units_for_info_enum PASSED [ 47%]
+tests/test_core.py::TestMetricWrapper::test_non_string_labels_raises PASSED [ 47%]
+tests/test_core.py::TestMetricWrapper::test_remove PASSED                [ 47%]
+tests/test_core.py::TestMetricWrapper::test_unit_appended PASSED         [ 47%]
+tests/test_core.py::TestMetricWrapper::test_unit_notappended PASSED      [ 48%]
+tests/test_core.py::TestMetricFamilies::test_bad_constructors PASSED     [ 48%]
+tests/test_core.py::TestMetricFamilies::test_counter PASSED              [ 48%]
+tests/test_core.py::TestMetricFamilies::test_counter_exemplars_add PASSED [ 48%]
+tests/test_core.py::TestMetricFamilies::test_counter_exemplars_oneline PASSED [ 49%]
+tests/test_core.py::TestMetricFamilies::test_counter_labels PASSED       [ 49%]
+tests/test_core.py::TestMetricFamilies::test_counter_total PASSED        [ 49%]
+tests/test_core.py::TestMetricFamilies::test_counter_utf8 PASSED         [ 49%]
+tests/test_core.py::TestMetricFamilies::test_gauge PASSED                [ 50%]
+tests/test_core.py::TestMetricFamilies::test_gauge_labels PASSED         [ 50%]
+tests/test_core.py::TestMetricFamilies::test_gaugehistogram PASSED       [ 50%]
+tests/test_core.py::TestMetricFamilies::test_gaugehistogram_labels PASSED [ 50%]
+tests/test_core.py::TestMetricFamilies::test_histogram PASSED            [ 51%]
+tests/test_core.py::TestMetricFamilies::test_histogram_labels PASSED     [ 51%]
+tests/test_core.py::TestMetricFamilies::test_info PASSED                 [ 51%]
+tests/test_core.py::TestMetricFamilies::test_info_labels PASSED          [ 51%]
+tests/test_core.py::TestMetricFamilies::test_labelnames PASSED           [ 52%]
+tests/test_core.py::TestMetricFamilies::test_stateset PASSED             [ 52%]
+tests/test_core.py::TestMetricFamilies::test_stateset_labels PASSED      [ 52%]
+tests/test_core.py::TestMetricFamilies::test_summary PASSED              [ 52%]
+tests/test_core.py::TestMetricFamilies::test_summary_labels PASSED       [ 53%]
+tests/test_core.py::TestMetricFamilies::test_untyped PASSED              [ 53%]
+tests/test_core.py::TestMetricFamilies::test_untyped_labels PASSED       [ 53%]
+tests/test_core.py::TestMetricFamilies::test_untyped_unit PASSED         [ 53%]
+tests/test_core.py::TestCollectorRegistry::test_autodescribe_disabled_by_default PASSED [ 54%]
+tests/test_core.py::TestCollectorRegistry::test_duplicate_metrics_raises PASSED [ 54%]
+tests/test_core.py::TestCollectorRegistry::test_restricted_registry PASSED [ 54%]
+tests/test_core.py::TestCollectorRegistry::test_restricted_registry_adds_new_metrics PASSED [ 55%]
+tests/test_core.py::TestCollectorRegistry::test_restricted_registry_does_not_call_extra PASSED [ 55%]
+tests/test_core.py::TestCollectorRegistry::test_restricted_registry_does_not_yield_while_locked PASSED [ 55%]
+tests/test_core.py::TestCollectorRegistry::test_target_info_duplicate_detected PASSED [ 55%]
+tests/test_core.py::TestCollectorRegistry::test_target_info_injected PASSED [ 56%]
+tests/test_core.py::TestCollectorRegistry::test_target_info_restricted_registry PASSED [ 56%]
+tests/test_core.py::TestCollectorRegistry::test_unregister_works PASSED  [ 56%]
+tests/test_exposition.py::TestGenerateText::test_counter PASSED          [ 56%]
+tests/test_exposition.py::TestGenerateText::test_counter_name_unit_append PASSED [ 57%]
+tests/test_exposition.py::TestGenerateText::test_counter_total PASSED    [ 57%]
+tests/test_exposition.py::TestGenerateText::test_counter_utf8 PASSED     [ 57%]
+tests/test_exposition.py::TestGenerateText::test_counter_utf8_escaped_underscores PASSED [ 57%]
+tests/test_exposition.py::TestGenerateText::test_enum PASSED             [ 58%]
+tests/test_exposition.py::TestGenerateText::test_escaping PASSED         [ 58%]
+tests/test_exposition.py::TestGenerateText::test_gauge PASSED            [ 58%]
+tests/test_exposition.py::TestGenerateText::test_gaugehistogram PASSED   [ 58%]
+tests/test_exposition.py::TestGenerateText::test_histogram PASSED        [ 59%]
+tests/test_exposition.py::TestGenerateText::test_info PASSED             [ 59%]
+tests/test_exposition.py::TestGenerateText::test_nonnumber PASSED        [ 59%]
+tests/test_exposition.py::TestGenerateText::test_summary PASSED          [ 59%]
+tests/test_exposition.py::TestGenerateText::test_timestamp PASSED        [ 60%]
+tests/test_exposition.py::TestGenerateText::test_unicode PASSED          [ 60%]
+tests/test_exposition.py::TestPushGateway::test_delete PASSED            [ 60%]
+tests/test_exposition.py::TestPushGateway::test_delete_with_groupingkey PASSED [ 60%]
+tests/test_exposition.py::TestPushGateway::test_instance_ip_grouping_key PASSED [ 61%]
+tests/test_exposition.py::TestPushGateway::test_metrics_handler PASSED   [ 61%]
+tests/test_exposition.py::TestPushGateway::test_metrics_handler_subclassing PASSED [ 61%]
+tests/test_exposition.py::TestPushGateway::test_push PASSED              [ 61%]
+tests/test_exposition.py::TestPushGateway::test_push_schemeless_url PASSED [ 62%]
+tests/test_exposition.py::TestPushGateway::test_push_with_basic_auth_handler PASSED [ 62%]
+tests/test_exposition.py::TestPushGateway::test_push_with_complex_groupingkey PASSED [ 62%]
+tests/test_exposition.py::TestPushGateway::test_push_with_complex_job PASSED [ 62%]
+tests/test_exposition.py::TestPushGateway::test_push_with_groupingkey PASSED [ 63%]
+tests/test_exposition.py::TestPushGateway::test_push_with_groupingkey_empty_label PASSED [ 63%]
+tests/test_exposition.py::TestPushGateway::test_push_with_handler PASSED [ 63%]
+tests/test_exposition.py::TestPushGateway::test_push_with_redirect_handler PASSED [ 64%]
+tests/test_exposition.py::TestPushGateway::test_push_with_tls_auth_handler PASSED [ 64%]
+tests/test_exposition.py::TestPushGateway::test_push_with_trailing_slash PASSED [ 64%]
+tests/test_exposition.py::TestPushGateway::test_pushadd PASSED           [ 64%]
+tests/test_exposition.py::TestPushGateway::test_pushadd_with_groupingkey PASSED [ 65%]
+tests/test_exposition.py::test_basic_metric_families[None-TypeError-CounterMetricFamily] PASSED [ 65%]
+tests/test_exposition.py::test_basic_metric_families[None-TypeError-GaugeMetricFamily] PASSED [ 65%]
+tests/test_exposition.py::test_basic_metric_families[-ValueError-CounterMetricFamily] PASSED [ 65%]
+tests/test_exposition.py::test_basic_metric_families[-ValueError-GaugeMetricFamily] PASSED [ 66%]
+tests/test_exposition.py::test_basic_metric_families[x-ValueError-CounterMetricFamily] PASSED [ 66%]
+tests/test_exposition.py::test_basic_metric_families[x-ValueError-GaugeMetricFamily] PASSED [ 66%]
+tests/test_exposition.py::test_basic_metric_families[value3-TypeError-CounterMetricFamily] PASSED [ 66%]
+tests/test_exposition.py::test_basic_metric_families[value3-TypeError-GaugeMetricFamily] PASSED [ 67%]
+tests/test_exposition.py::test_basic_metric_families[value4-TypeError-CounterMetricFamily] PASSED [ 67%]
+tests/test_exposition.py::test_basic_metric_families[value4-TypeError-GaugeMetricFamily] PASSED [ 67%]
+tests/test_exposition.py::test_summary_metric_family[None-0-TypeError] PASSED [ 67%]
+tests/test_exposition.py::test_summary_metric_family[0-None-TypeError] PASSED [ 68%]
+tests/test_exposition.py::test_summary_metric_family[-0-ValueError] PASSED [ 68%]
+tests/test_exposition.py::test_summary_metric_family[0--ValueError] PASSED [ 68%]
+tests/test_exposition.py::test_summary_metric_family[count_value4-0-TypeError] PASSED [ 68%]
+tests/test_exposition.py::test_summary_metric_family[0-sum_value5-TypeError] PASSED [ 69%]
+tests/test_exposition.py::test_summary_metric_family[count_value6-0-TypeError] PASSED [ 69%]
+tests/test_exposition.py::test_summary_metric_family[0-sum_value7-TypeError] PASSED [ 69%]
+tests/test_exposition.py::test_histogram_metric_families[buckets0-None-TypeError-GaugeHistogramMetricFamily] PASSED [ 69%]
+tests/test_exposition.py::test_histogram_metric_families[buckets1-0-TypeError-GaugeHistogramMetricFamily] PASSED [ 70%]
+tests/test_exposition.py::test_histogram_metric_families[buckets2-0-AttributeError-GaugeHistogramMetricFamily] PASSED [ 70%]
+tests/test_exposition.py::test_histogram_metric_families[buckets3-0-TypeError-GaugeHistogramMetricFamily] PASSED [ 70%]
+tests/test_exposition.py::test_histogram_metric_families[buckets4-0-AttributeError-GaugeHistogramMetricFamily] PASSED [ 70%]
+tests/test_exposition.py::test_histogram_metric_families[buckets5--ValueError-GaugeHistogramMetricFamily] PASSED [ 71%]
+tests/test_exposition.py::test_histogram_metric_families[buckets6-0-ValueError-GaugeHistogramMetricFamily] PASSED [ 71%]
+tests/test_exposition.py::test_histogram_metric_families[buckets7-0-ValueError-GaugeHistogramMetricFamily] PASSED [ 71%]
+tests/test_exposition.py::TestChooseEncoder::test_default_encoder PASSED [ 71%]
+tests/test_exposition.py::TestChooseEncoder::test_openmetrics_dots_escaping PASSED [ 72%]
+tests/test_exposition.py::TestChooseEncoder::test_openmetrics_latest PASSED [ 72%]
+tests/test_exposition.py::TestChooseEncoder::test_openmetrics_no_version PASSED [ 72%]
+tests/test_exposition.py::TestChooseEncoder::test_openmetrics_utf8 PASSED [ 73%]
+tests/test_exposition.py::TestChooseEncoder::test_plain_encoder PASSED   [ 73%]
+tests/test_exposition.py::TestChooseEncoder::test_prom_dots_escaping PASSED [ 73%]
+tests/test_exposition.py::TestChooseEncoder::test_prom_latest PASSED     [ 73%]
+tests/test_exposition.py::TestChooseEncoder::test_prom_no_version PASSED [ 74%]
+tests/test_exposition.py::TestChooseEncoder::test_prom_plain_1_0_0 PASSED [ 74%]
+tests/test_exposition.py::TestChooseEncoder::test_prom_utf8 PASSED       [ 74%]
+tests/test_exposition.py::test_escape_metric_name[scenario0] PASSED      [ 74%]
+tests/test_exposition.py::test_escape_metric_name[scenario1] PASSED      [ 75%]
+tests/test_exposition.py::test_escape_metric_name[scenario2] PASSED      [ 75%]
+tests/test_exposition.py::test_escape_metric_name[scenario3] PASSED      [ 75%]
+tests/test_exposition.py::test_escape_metric_name[scenario4] PASSED      [ 75%]
+tests/test_exposition.py::test_escape_metric_name[scenario5] PASSED      [ 76%]
+tests/test_exposition.py::test_escape_metric_name[scenario6] PASSED      [ 76%]
+tests/test_exposition.py::test_escape_metric_name[scenario7] PASSED      [ 76%]
+tests/test_exposition.py::test_escape_label_name[scenario0] PASSED       [ 76%]
+tests/test_exposition.py::test_escape_label_name[scenario1] PASSED       [ 77%]
+tests/test_exposition.py::test_escape_label_name[scenario2] PASSED       [ 77%]
+tests/test_exposition.py::test_escape_label_name[scenario3] PASSED       [ 77%]
+tests/test_exposition.py::test_escape_label_name[scenario4] PASSED       [ 77%]
+tests/test_exposition.py::test_escape_label_name[scenario5] PASSED       [ 78%]
+tests/test_exposition.py::test_escape_label_name[scenario6] PASSED       [ 78%]
+tests/test_exposition.py::test_escape_label_name[scenario7] PASSED       [ 78%]
+tests/test_gc_collector.py::TestGCCollector::test_empty PASSED           [ 78%]
+tests/test_gc_collector.py::TestGCCollector::test_working PASSED         [ 79%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_labels PASSED    [ 79%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_labels_tags PASSED [ 79%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_nolabels PASSED  [ 79%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_prefix PASSED    [ 80%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_prefix_tags PASSED [ 80%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_sanitizing PASSED [ 80%]
+tests/test_graphite_bridge.py::TestGraphiteBridge::test_sanitizing_tags PASSED [ 80%]
+tests/test_multiprocess.py::TestMultiProcessDeprecation::test_deprecation_warning PASSED [ 81%]
+tests/test_multiprocess.py::TestMultiProcessDeprecation::test_mark_process_dead_respects_lowercase PASSED [ 81%]
+tests/test_multiprocess.py::TestMultiProcess::test_collect PASSED        [ 81%]
+tests/test_multiprocess.py::TestMultiProcess::test_collect_preserves_help PASSED [ 82%]
+tests/test_multiprocess.py::TestMultiProcess::test_counter_across_forks PASSED [ 82%]
+tests/test_multiprocess.py::TestMultiProcess::test_counter_adds PASSED   [ 82%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_all PASSED      [ 82%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_liveall PASSED  [ 83%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_livemax PASSED  [ 83%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_livemin PASSED  [ 83%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_livemostrecent PASSED [ 83%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_livesum PASSED  [ 84%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_max PASSED      [ 84%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_min PASSED      [ 84%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_mostrecent PASSED [ 84%]
+tests/test_multiprocess.py::TestMultiProcess::test_gauge_sum PASSED      [ 85%]
+tests/test_multiprocess.py::TestMultiProcess::test_histogram_adds PASSED [ 85%]
+tests/test_multiprocess.py::TestMultiProcess::test_initialization_detects_pid_change PASSED [ 85%]
+tests/test_multiprocess.py::TestMultiProcess::test_merge_no_accumulate PASSED [ 85%]
+tests/test_multiprocess.py::TestMultiProcess::test_missing_gauge_file_during_merge PASSED [ 86%]
+tests/test_multiprocess.py::TestMultiProcess::test_namespace_subsystem PASSED [ 86%]
+tests/test_multiprocess.py::TestMultiProcess::test_remove_clear_warning PASSED [ 86%]
+tests/test_multiprocess.py::TestMultiProcess::test_summary_adds PASSED   [ 86%]
+tests/test_multiprocess.py::TestMmapedDict::test_corruption_detected PASSED [ 87%]
+tests/test_multiprocess.py::TestMmapedDict::test_expansion PASSED        [ 87%]
+tests/test_multiprocess.py::TestMmapedDict::test_multi_expansion PASSED  [ 87%]
+tests/test_multiprocess.py::TestMmapedDict::test_process_restart PASSED  [ 87%]
+tests/test_multiprocess.py::TestUnsetEnv::test_file_syncpath PASSED      [ 88%]
+tests/test_multiprocess.py::TestUnsetEnv::test_unset_syncdir_env PASSED  [ 88%]
+tests/test_parser.py::TestParse::test_blank_lines_and_comments PASSED    [ 88%]
+tests/test_parser.py::TestParse::test_commas PASSED                      [ 88%]
+tests/test_parser.py::TestParse::test_comments_parts_are_not_validated_against_legacy_metric_name PASSED [ 89%]
+tests/test_parser.py::TestParse::test_complex_name_counter PASSED        [ 89%]
+tests/test_parser.py::TestParse::test_empty_brackets PASSED              [ 89%]
+tests/test_parser.py::TestParse::test_empty_help PASSED                  [ 89%]
+tests/test_parser.py::TestParse::test_empty_label PASSED                 [ 90%]
+tests/test_parser.py::TestParse::test_escaping PASSED                    [ 90%]
+tests/test_parser.py::TestParse::test_extra_whitespace FAILED            [ 90%]
+tests/test_parser.py::TestParse::test_help_escaping PASSED               [ 91%]
+tests/test_parser.py::TestParse::test_label_escaping PASSED              [ 91%]
+tests/test_parser.py::TestParse::test_labels_and_infinite PASSED         [ 91%]
+tests/test_parser.py::TestParse::test_labels_with_curly_braces PASSED    [ 91%]
+tests/test_parser.py::TestParse::test_multiple_trailing_commas PASSED    [ 92%]
+tests/test_parser.py::TestParse::test_nan PASSED                         [ 92%]
+tests/test_parser.py::TestParse::test_no_metadata PASSED                 [ 92%]
+tests/test_parser.py::TestParse::test_roundtrip PASSED                   [ 92%]
+tests/test_parser.py::TestParse::test_simple_counter PASSED              [ 93%]
+tests/test_parser.py::TestParse::test_simple_gauge PASSED                [ 93%]
+tests/test_parser.py::TestParse::test_simple_histogram PASSED            [ 93%]
+tests/test_parser.py::TestParse::test_simple_summary PASSED              [ 93%]
+tests/test_parser.py::TestParse::test_spaces PASSED                      [ 94%]
+tests/test_parser.py::TestParse::test_summary_quantiles PASSED           [ 94%]
+tests/test_parser.py::TestParse::test_tabs PASSED                        [ 94%]
+tests/test_parser.py::TestParse::test_timestamps PASSED                  [ 94%]
+tests/test_parser.py::TestParse::test_type_help_switched PASSED          [ 95%]
+tests/test_parser.py::TestParse::test_untyped PASSED                     [ 95%]
+tests/test_parser.py::TestParse::test_utf8_counter PASSED                [ 95%]
+tests/test_parser.py::test_benchmark_text_string_to_metric_families PASSED [ 95%]
+tests/test_platform_collector.py::TestPlatformCollector::test_python_info PASSED [ 96%]
+tests/test_platform_collector.py::TestPlatformCollector::test_system_info_java PASSED [ 96%]
+tests/test_process_collector.py::TestProcessCollector::test_namespace PASSED [ 96%]
+tests/test_process_collector.py::TestProcessCollector::test_working PASSED [ 96%]
+tests/test_process_collector.py::TestProcessCollector::test_working_584 PASSED [ 97%]
+tests/test_process_collector.py::TestProcessCollector::test_working_fake_pid PASSED [ 97%]
+tests/test_samples.py::TestSamples::test_gt PASSED                       [ 97%]
+tests/test_samples.py::TestSamples::test_lt PASSED                       [ 97%]
+tests/test_twisted.py::MetricsResourceTest::test_reports_metrics SKIPPED [ 98%]
+tests/test_wsgi.py::WSGITest::test_favicon_path PASSED                   [ 98%]
+tests/test_wsgi.py::WSGITest::test_gzip PASSED                           [ 98%]
+tests/test_wsgi.py::WSGITest::test_gzip_disabled PASSED                  [ 98%]
+tests/test_wsgi.py::WSGITest::test_report_metrics_1 PASSED               [ 99%]
+tests/test_wsgi.py::WSGITest::test_report_metrics_2 PASSED               [ 99%]
+tests/test_wsgi.py::WSGITest::test_report_metrics_3 PASSED               [ 99%]
+tests/test_wsgi.py::WSGITest::test_report_metrics_4 PASSED               [100%]
+
+=================================== FAILURES ===================================
+E   ValueError: Invalid metric type:  counter
+/testbed/prometheus_client/metrics_core.py:31: ValueError: Invalid metric type:  counter
+==================================== PASSES ====================================
+___________________ TestGenerateText.test_histogram_exemplar ___________________
+----------------------------- Captured stdout call -----------------------------
+b'# HELP hh A histogram\n# TYPE hh histogram\nhh_bucket{le="1.0"} 1.0 # {a="b"} 0.5 123.456\nhh_bucket{le="2.0"} 2.0 # {le="7"} 1.5 123.456\nhh_bucket{le="3.0"} 3.0 # {a="b"} 2.5 123.456\nhh_bucket{le="4.0"} 4.0 # {a="\\n\\"\\\\"} 3.5 123.456\nhh_bucket{le="+Inf"} 4.0\nhh_count 4.0\nhh_sum 8.0\nhh_created 123.456\n# EOF\n'
+_________________________ TestPushGateway.test_delete __________________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "DELETE /metrics/job/my_job HTTP/1.1" 201 -
+_________________ TestPushGateway.test_delete_with_groupingkey _________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "DELETE /metrics/job/my_job/a/9 HTTP/1.1" 201 -
+__________________________ TestPushGateway.test_push ___________________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job HTTP/1.1" 201 -
+___________________ TestPushGateway.test_push_schemeless_url ___________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job HTTP/1.1" 201 -
+______________ TestPushGateway.test_push_with_basic_auth_handler _______________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job_with_basic_auth HTTP/1.1" 201 -
+______________ TestPushGateway.test_push_with_complex_groupingkey ______________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job/a/9/b@base64/YS8geg== HTTP/1.1" 201 -
+__________________ TestPushGateway.test_push_with_complex_job __________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job@base64/bXkvam9i HTTP/1.1" 201 -
+__________________ TestPushGateway.test_push_with_groupingkey __________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job/a/9 HTTP/1.1" 201 -
+____________ TestPushGateway.test_push_with_groupingkey_empty_label ____________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job/a@base64/= HTTP/1.1" 201 -
+____________________ TestPushGateway.test_push_with_handler ____________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job HTTP/1.1" 201 -
+_______________ TestPushGateway.test_push_with_redirect_handler ________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job_with_redirect HTTP/1.1" 301 -
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /testFlag HTTP/1.1" 201 -
+_______________ TestPushGateway.test_push_with_tls_auth_handler ________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job_with_tls_auth HTTP/1.1" 201 -
+________________ TestPushGateway.test_push_with_trailing_slash _________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "PUT /metrics/job/my_job_with_trailing_slash HTTP/1.1" 201 -
+_________________________ TestPushGateway.test_pushadd _________________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "POST /metrics/job/my_job HTTP/1.1" 201 -
+________________ TestPushGateway.test_pushadd_with_groupingkey _________________
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - - [12/Dec/2026 05:19:06] "POST /metrics/job/my_job/a/9 HTTP/1.1" 201 -
+
+----------------------------------------------------------------- benchmark: 1 tests -----------------------------------------------------------------
+Name (time in us)                                      Min       Max      Mean   StdDev    Median      IQR  Outliers  OPS (Kops/s)  Rounds  Iterations
+------------------------------------------------------------------------------------------------------------------------------------------------------
+test_benchmark_text_string_to_metric_families     211.2920  977.6250  241.5466  32.7804  237.2920  12.5410    76;105        4.1400    1770           1
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+=========================== short test summary info ============================
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_exemplar
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_non_total_exemplar
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_total
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_unit
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_utf8
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_counter_utf8_escaped_underscores
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_enum
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_escaping
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_gauge
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_gaugehistogram
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_gaugehistogram_negative_buckets
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram_exemplar
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram_negative_buckets
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_histogram_non_bucket_exemplar
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_info
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_utf8
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_utf8_stress
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_version_comparison
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_with_classic_histogram
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_with_labels
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_histogram_with_labels_utf8
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_plus_classic_histogram_two_labelsets
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_native_plus_classic_histogram_two_labelsets_OM_1
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_nh_histogram_with_exemplars
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_nh_longer_spans
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_nh_no_observation
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_nonnumber
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_summary
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_timestamp
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_unicode
+PASSED tests/openmetrics/test_exposition.py::TestGenerateText::test_untyped_exemplar
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario0]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario1]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario2]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario3]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario4]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario5]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario6]
+PASSED tests/openmetrics/test_exposition.py::test_escape_metric_name[scenario7]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario0]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario1]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario2]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario3]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario4]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario5]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario6]
+PASSED tests/openmetrics/test_exposition.py::test_escape_label_name[scenario7]
+PASSED tests/openmetrics/test_parser.py::TestParse::test_complex_name_counter
+PASSED tests/openmetrics/test_parser.py::TestParse::test_counter_exemplars
+PASSED tests/openmetrics/test_parser.py::TestParse::test_counter_exemplars_empty_brackets
+PASSED tests/openmetrics/test_parser.py::TestParse::test_counter_exemplars_utf8
+PASSED tests/openmetrics/test_parser.py::TestParse::test_duplicate_timestamps
+PASSED tests/openmetrics/test_parser.py::TestParse::test_empty_brackets
+PASSED tests/openmetrics/test_parser.py::TestParse::test_empty_help
+PASSED tests/openmetrics/test_parser.py::TestParse::test_empty_label
+PASSED tests/openmetrics/test_parser.py::TestParse::test_empty_metadata
+PASSED tests/openmetrics/test_parser.py::TestParse::test_escaping
+PASSED tests/openmetrics/test_parser.py::TestParse::test_exemplars_with_hash_in_label_values
+PASSED tests/openmetrics/test_parser.py::TestParse::test_float_gauge
+PASSED tests/openmetrics/test_parser.py::TestParse::test_gaugehistogram_exemplars
+PASSED tests/openmetrics/test_parser.py::TestParse::test_hash_in_label_value
+PASSED tests/openmetrics/test_parser.py::TestParse::test_help_escaping
+PASSED tests/openmetrics/test_parser.py::TestParse::test_histogram_exemplars
+PASSED tests/openmetrics/test_parser.py::TestParse::test_histogram_noncanonical
+PASSED tests/openmetrics/test_parser.py::TestParse::test_info_timestamps
+PASSED tests/openmetrics/test_parser.py::TestParse::test_invalid_input
+PASSED tests/openmetrics/test_parser.py::TestParse::test_label_escaping
+PASSED tests/openmetrics/test_parser.py::TestParse::test_labels_and_infinite
+PASSED tests/openmetrics/test_parser.py::TestParse::test_labels_with_curly_braces
+PASSED tests/openmetrics/test_parser.py::TestParse::test_leading_zeros_float_gauge
+PASSED tests/openmetrics/test_parser.py::TestParse::test_leading_zeros_simple_gauge
+PASSED tests/openmetrics/test_parser.py::TestParse::test_nan
+PASSED tests/openmetrics/test_parser.py::TestParse::test_nan_gauge
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram_three_pos_spans_no_neg_spans_or_deltas
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram_utf8
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram_utf8_stress
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram_with_classic_histogram
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram_with_labels
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_histogram_with_labels_utf8
+PASSED tests/openmetrics/test_parser.py::TestParse::test_native_plus_classic_histogram_two_labelsets
+PASSED tests/openmetrics/test_parser.py::TestParse::test_negative_bucket_gaugehistogram
+PASSED tests/openmetrics/test_parser.py::TestParse::test_negative_bucket_histogram
+PASSED tests/openmetrics/test_parser.py::TestParse::test_no_metadata
+PASSED tests/openmetrics/test_parser.py::TestParse::test_no_newline_after_eof
+PASSED tests/openmetrics/test_parser.py::TestParse::test_null_byte
+PASSED tests/openmetrics/test_parser.py::TestParse::test_roundtrip
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_counter
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_gauge
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_gaugehistogram
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_histogram
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_histogram_float_values
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_info
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_stateset
+PASSED tests/openmetrics/test_parser.py::TestParse::test_simple_summary
+PASSED tests/openmetrics/test_parser.py::TestParse::test_summary_quantiles
+PASSED tests/openmetrics/test_parser.py::TestParse::test_timestamps
+PASSED tests/openmetrics/test_parser.py::TestParse::test_type_help_switched
+PASSED tests/openmetrics/test_parser.py::TestParse::test_uint64_counter
+PASSED tests/openmetrics/test_parser.py::TestParse::test_unit_gauge
+PASSED tests/openmetrics/test_parser.py::TestParse::test_untyped
+PASSED tests/openmetrics/test_parser.py::TestParse::test_utf8_counter
+PASSED tests/openmetrics/test_parser.py::TestParse::test_utf8_histogram_float_values
+PASSED tests/test_core.py::TestCounter::test_block_decorator
+PASSED tests/test_core.py::TestCounter::test_count_exceptions_not_observable
+PASSED tests/test_core.py::TestCounter::test_exemplar_invalid_label_name
+PASSED tests/test_core.py::TestCounter::test_exemplar_too_long
+PASSED tests/test_core.py::TestCounter::test_exemplar_unicode
+PASSED tests/test_core.py::TestCounter::test_function_decorator
+PASSED tests/test_core.py::TestCounter::test_inc_not_observable
+PASSED tests/test_core.py::TestCounter::test_increment
+PASSED tests/test_core.py::TestCounter::test_negative_increment_raises
+PASSED tests/test_core.py::TestCounter::test_repr
+PASSED tests/test_core.py::TestCounter::test_reset
+PASSED tests/test_core.py::TestDisableCreated::test_counter
+PASSED tests/test_core.py::TestDisableCreated::test_histogram
+PASSED tests/test_core.py::TestDisableCreated::test_summary
+PASSED tests/test_core.py::TestGauge::test_dec_not_observable
+PASSED tests/test_core.py::TestGauge::test_function_decorator_multithread
+PASSED tests/test_core.py::TestGauge::test_gauge
+PASSED tests/test_core.py::TestGauge::test_gauge_function
+PASSED tests/test_core.py::TestGauge::test_inc_not_observable
+PASSED tests/test_core.py::TestGauge::test_inprogress_block_decorator
+PASSED tests/test_core.py::TestGauge::test_inprogress_function_decorator
+PASSED tests/test_core.py::TestGauge::test_repr
+PASSED tests/test_core.py::TestGauge::test_set_function_not_observable
+PASSED tests/test_core.py::TestGauge::test_set_not_observable
+PASSED tests/test_core.py::TestGauge::test_time_block_decorator
+PASSED tests/test_core.py::TestGauge::test_time_block_decorator_with_label
+PASSED tests/test_core.py::TestGauge::test_time_function_decorator
+PASSED tests/test_core.py::TestGauge::test_timer_not_observable
+PASSED tests/test_core.py::TestGauge::test_track_in_progress_not_observable
+PASSED tests/test_core.py::TestSummary::test_block_decorator
+PASSED tests/test_core.py::TestSummary::test_block_decorator_with_label
+PASSED tests/test_core.py::TestSummary::test_function_decorator
+PASSED tests/test_core.py::TestSummary::test_function_decorator_multithread
+PASSED tests/test_core.py::TestSummary::test_function_decorator_reentrancy
+PASSED tests/test_core.py::TestSummary::test_repr
+PASSED tests/test_core.py::TestSummary::test_summary
+PASSED tests/test_core.py::TestSummary::test_summary_not_observable
+PASSED tests/test_core.py::TestSummary::test_timer_not_observable
+PASSED tests/test_core.py::TestHistogram::test_block_decorator
+PASSED tests/test_core.py::TestHistogram::test_block_decorator_with_label
+PASSED tests/test_core.py::TestHistogram::test_exemplar_invalid_label_name
+PASSED tests/test_core.py::TestHistogram::test_exemplar_invalid_legacy_label_name
+PASSED tests/test_core.py::TestHistogram::test_exemplar_too_long
+PASSED tests/test_core.py::TestHistogram::test_function_decorator
+PASSED tests/test_core.py::TestHistogram::test_function_decorator_multithread
+PASSED tests/test_core.py::TestHistogram::test_histogram
+PASSED tests/test_core.py::TestHistogram::test_histogram_not_observable
+PASSED tests/test_core.py::TestHistogram::test_labels
+PASSED tests/test_core.py::TestHistogram::test_repr
+PASSED tests/test_core.py::TestHistogram::test_setting_buckets
+PASSED tests/test_core.py::TestInfo::test_info
+PASSED tests/test_core.py::TestInfo::test_labels
+PASSED tests/test_core.py::TestInfo::test_repr
+PASSED tests/test_core.py::TestEnum::test_enum
+PASSED tests/test_core.py::TestEnum::test_labels
+PASSED tests/test_core.py::TestEnum::test_overlapping_labels
+PASSED tests/test_core.py::TestMetricWrapper::test_child
+PASSED tests/test_core.py::TestMetricWrapper::test_clear
+PASSED tests/test_core.py::TestMetricWrapper::test_empty_labels_list
+PASSED tests/test_core.py::TestMetricWrapper::test_incorrect_label_count_raises
+PASSED tests/test_core.py::TestMetricWrapper::test_invalid_legacy_names_raise
+PASSED tests/test_core.py::TestMetricWrapper::test_invalid_names_raise
+PASSED tests/test_core.py::TestMetricWrapper::test_labels_by_kwarg
+PASSED tests/test_core.py::TestMetricWrapper::test_labels_coerced_to_string
+PASSED tests/test_core.py::TestMetricWrapper::test_labels_on_labels
+PASSED tests/test_core.py::TestMetricWrapper::test_name_cleanup_before_unit_append
+PASSED tests/test_core.py::TestMetricWrapper::test_namespace_subsystem_concatenated
+PASSED tests/test_core.py::TestMetricWrapper::test_no_units_for_info_enum
+PASSED tests/test_core.py::TestMetricWrapper::test_non_string_labels_raises
+PASSED tests/test_core.py::TestMetricWrapper::test_remove
+PASSED tests/test_core.py::TestMetricWrapper::test_unit_appended
+PASSED tests/test_core.py::TestMetricWrapper::test_unit_notappended
+PASSED tests/test_core.py::TestMetricFamilies::test_bad_constructors
+PASSED tests/test_core.py::TestMetricFamilies::test_counter
+PASSED tests/test_core.py::TestMetricFamilies::test_counter_exemplars_add
+PASSED tests/test_core.py::TestMetricFamilies::test_counter_exemplars_oneline
+PASSED tests/test_core.py::TestMetricFamilies::test_counter_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_counter_total
+PASSED tests/test_core.py::TestMetricFamilies::test_counter_utf8
+PASSED tests/test_core.py::TestMetricFamilies::test_gauge
+PASSED tests/test_core.py::TestMetricFamilies::test_gauge_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_gaugehistogram
+PASSED tests/test_core.py::TestMetricFamilies::test_gaugehistogram_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_histogram
+PASSED tests/test_core.py::TestMetricFamilies::test_histogram_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_info
+PASSED tests/test_core.py::TestMetricFamilies::test_info_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_labelnames
+PASSED tests/test_core.py::TestMetricFamilies::test_stateset
+PASSED tests/test_core.py::TestMetricFamilies::test_stateset_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_summary
+PASSED tests/test_core.py::TestMetricFamilies::test_summary_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_untyped
+PASSED tests/test_core.py::TestMetricFamilies::test_untyped_labels
+PASSED tests/test_core.py::TestMetricFamilies::test_untyped_unit
+PASSED tests/test_core.py::TestCollectorRegistry::test_autodescribe_disabled_by_default
+PASSED tests/test_core.py::TestCollectorRegistry::test_duplicate_metrics_raises
+PASSED tests/test_core.py::TestCollectorRegistry::test_restricted_registry
+PASSED tests/test_core.py::TestCollectorRegistry::test_restricted_registry_adds_new_metrics
+PASSED tests/test_core.py::TestCollectorRegistry::test_restricted_registry_does_not_call_extra
+PASSED tests/test_core.py::TestCollectorRegistry::test_restricted_registry_does_not_yield_while_locked
+PASSED tests/test_core.py::TestCollectorRegistry::test_target_info_duplicate_detected
+PASSED tests/test_core.py::TestCollectorRegistry::test_target_info_injected
+PASSED tests/test_core.py::TestCollectorRegistry::test_target_info_restricted_registry
+PASSED tests/test_core.py::TestCollectorRegistry::test_unregister_works
+PASSED tests/test_exposition.py::TestGenerateText::test_counter
+PASSED tests/test_exposition.py::TestGenerateText::test_counter_name_unit_append
+PASSED tests/test_exposition.py::TestGenerateText::test_counter_total
+PASSED tests/test_exposition.py::TestGenerateText::test_counter_utf8
+PASSED tests/test_exposition.py::TestGenerateText::test_counter_utf8_escaped_underscores
+PASSED tests/test_exposition.py::TestGenerateText::test_enum
+PASSED tests/test_exposition.py::TestGenerateText::test_escaping
+PASSED tests/test_exposition.py::TestGenerateText::test_gauge
+PASSED tests/test_exposition.py::TestGenerateText::test_gaugehistogram
+PASSED tests/test_exposition.py::TestGenerateText::test_histogram
+PASSED tests/test_exposition.py::TestGenerateText::test_info
+PASSED tests/test_exposition.py::TestGenerateText::test_nonnumber
+PASSED tests/test_exposition.py::TestGenerateText::test_summary
+PASSED tests/test_exposition.py::TestGenerateText::test_timestamp
+PASSED tests/test_exposition.py::TestGenerateText::test_unicode
+PASSED tests/test_exposition.py::TestPushGateway::test_delete
+PASSED tests/test_exposition.py::TestPushGateway::test_delete_with_groupingkey
+PASSED tests/test_exposition.py::TestPushGateway::test_instance_ip_grouping_key
+PASSED tests/test_exposition.py::TestPushGateway::test_metrics_handler
+PASSED tests/test_exposition.py::TestPushGateway::test_metrics_handler_subclassing
+PASSED tests/test_exposition.py::TestPushGateway::test_push
+PASSED tests/test_exposition.py::TestPushGateway::test_push_schemeless_url
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_basic_auth_handler
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_complex_groupingkey
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_complex_job
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_groupingkey
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_groupingkey_empty_label
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_handler
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_redirect_handler
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_tls_auth_handler
+PASSED tests/test_exposition.py::TestPushGateway::test_push_with_trailing_slash
+PASSED tests/test_exposition.py::TestPushGateway::test_pushadd
+PASSED tests/test_exposition.py::TestPushGateway::test_pushadd_with_groupingkey
+PASSED tests/test_exposition.py::test_basic_metric_families[None-TypeError-CounterMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[None-TypeError-GaugeMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[-ValueError-CounterMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[-ValueError-GaugeMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[x-ValueError-CounterMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[x-ValueError-GaugeMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[value3-TypeError-CounterMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[value3-TypeError-GaugeMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[value4-TypeError-CounterMetricFamily]
+PASSED tests/test_exposition.py::test_basic_metric_families[value4-TypeError-GaugeMetricFamily]
+PASSED tests/test_exposition.py::test_summary_metric_family[None-0-TypeError]
+PASSED tests/test_exposition.py::test_summary_metric_family[0-None-TypeError]
+PASSED tests/test_exposition.py::test_summary_metric_family[-0-ValueError]
+PASSED tests/test_exposition.py::test_summary_metric_family[0--ValueError]
+PASSED tests/test_exposition.py::test_summary_metric_family[count_value4-0-TypeError]
+PASSED tests/test_exposition.py::test_summary_metric_family[0-sum_value5-TypeError]
+PASSED tests/test_exposition.py::test_summary_metric_family[count_value6-0-TypeError]
+PASSED tests/test_exposition.py::test_summary_metric_family[0-sum_value7-TypeError]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets0-None-TypeError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets1-0-TypeError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets2-0-AttributeError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets3-0-TypeError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets4-0-AttributeError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets5--ValueError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets6-0-ValueError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::test_histogram_metric_families[buckets7-0-ValueError-GaugeHistogramMetricFamily]
+PASSED tests/test_exposition.py::TestChooseEncoder::test_default_encoder
+PASSED tests/test_exposition.py::TestChooseEncoder::test_openmetrics_dots_escaping
+PASSED tests/test_exposition.py::TestChooseEncoder::test_openmetrics_latest
+PASSED tests/test_exposition.py::TestChooseEncoder::test_openmetrics_no_version
+PASSED tests/test_exposition.py::TestChooseEncoder::test_openmetrics_utf8
+PASSED tests/test_exposition.py::TestChooseEncoder::test_plain_encoder
+PASSED tests/test_exposition.py::TestChooseEncoder::test_prom_dots_escaping
+PASSED tests/test_exposition.py::TestChooseEncoder::test_prom_latest
+PASSED tests/test_exposition.py::TestChooseEncoder::test_prom_no_version
+PASSED tests/test_exposition.py::TestChooseEncoder::test_prom_plain_1_0_0
+PASSED tests/test_exposition.py::TestChooseEncoder::test_prom_utf8
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario0]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario1]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario2]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario3]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario4]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario5]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario6]
+PASSED tests/test_exposition.py::test_escape_metric_name[scenario7]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario0]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario1]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario2]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario3]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario4]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario5]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario6]
+PASSED tests/test_exposition.py::test_escape_label_name[scenario7]
+PASSED tests/test_gc_collector.py::TestGCCollector::test_empty
+PASSED tests/test_gc_collector.py::TestGCCollector::test_working
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_labels
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_labels_tags
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_nolabels
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_prefix
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_prefix_tags
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_sanitizing
+PASSED tests/test_graphite_bridge.py::TestGraphiteBridge::test_sanitizing_tags
+PASSED tests/test_multiprocess.py::TestMultiProcessDeprecation::test_deprecation_warning
+PASSED tests/test_multiprocess.py::TestMultiProcessDeprecation::test_mark_process_dead_respects_lowercase
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_collect
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_collect_preserves_help
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_counter_across_forks
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_counter_adds
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_all
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_liveall
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_livemax
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_livemin
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_livemostrecent
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_livesum
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_max
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_min
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_mostrecent
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_gauge_sum
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_histogram_adds
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_initialization_detects_pid_change
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_merge_no_accumulate
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_missing_gauge_file_during_merge
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_namespace_subsystem
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_remove_clear_warning
+PASSED tests/test_multiprocess.py::TestMultiProcess::test_summary_adds
+PASSED tests/test_multiprocess.py::TestMmapedDict::test_corruption_detected
+PASSED tests/test_multiprocess.py::TestMmapedDict::test_expansion
+PASSED tests/test_multiprocess.py::TestMmapedDict::test_multi_expansion
+PASSED tests/test_multiprocess.py::TestMmapedDict::test_process_restart
+PASSED tests/test_multiprocess.py::TestUnsetEnv::test_file_syncpath
+PASSED tests/test_multiprocess.py::TestUnsetEnv::test_unset_syncdir_env
+PASSED tests/test_parser.py::TestParse::test_blank_lines_and_comments
+PASSED tests/test_parser.py::TestParse::test_commas
+PASSED tests/test_parser.py::TestParse::test_comments_parts_are_not_validated_against_legacy_metric_name
+PASSED tests/test_parser.py::TestParse::test_complex_name_counter
+PASSED tests/test_parser.py::TestParse::test_empty_brackets
+PASSED tests/test_parser.py::TestParse::test_empty_help
+PASSED tests/test_parser.py::TestParse::test_empty_label
+PASSED tests/test_parser.py::TestParse::test_escaping
+PASSED tests/test_parser.py::TestParse::test_help_escaping
+PASSED tests/test_parser.py::TestParse::test_label_escaping
+PASSED tests/test_parser.py::TestParse::test_labels_and_infinite
+PASSED tests/test_parser.py::TestParse::test_labels_with_curly_braces
+PASSED tests/test_parser.py::TestParse::test_multiple_trailing_commas
+PASSED tests/test_parser.py::TestParse::test_nan
+PASSED tests/test_parser.py::TestParse::test_no_metadata
+PASSED tests/test_parser.py::TestParse::test_roundtrip
+PASSED tests/test_parser.py::TestParse::test_simple_counter
+PASSED tests/test_parser.py::TestParse::test_simple_gauge
+PASSED tests/test_parser.py::TestParse::test_simple_histogram
+PASSED tests/test_parser.py::TestParse::test_simple_summary
+PASSED tests/test_parser.py::TestParse::test_spaces
+PASSED tests/test_parser.py::TestParse::test_summary_quantiles
+PASSED tests/test_parser.py::TestParse::test_tabs
+PASSED tests/test_parser.py::TestParse::test_timestamps
+PASSED tests/test_parser.py::TestParse::test_type_help_switched
+PASSED tests/test_parser.py::TestParse::test_untyped
+PASSED tests/test_parser.py::TestParse::test_utf8_counter
+PASSED tests/test_parser.py::test_benchmark_text_string_to_metric_families
+PASSED tests/test_platform_collector.py::TestPlatformCollector::test_python_info
+PASSED tests/test_platform_collector.py::TestPlatformCollector::test_system_info_java
+PASSED tests/test_process_collector.py::TestProcessCollector::test_namespace
+PASSED tests/test_process_collector.py::TestProcessCollector::test_working
+PASSED tests/test_process_collector.py::TestProcessCollector::test_working_584
+PASSED tests/test_process_collector.py::TestProcessCollector::test_working_fake_pid
+PASSED tests/test_samples.py::TestSamples::test_gt
+PASSED tests/test_samples.py::TestSamples::test_lt
+PASSED tests/test_wsgi.py::WSGITest::test_favicon_path
+PASSED tests/test_wsgi.py::WSGITest::test_gzip
+PASSED tests/test_wsgi.py::WSGITest::test_gzip_disabled
+PASSED tests/test_wsgi.py::WSGITest::test_report_metrics_1
+PASSED tests/test_wsgi.py::WSGITest::test_report_metrics_2
+PASSED tests/test_wsgi.py::WSGITest::test_report_metrics_3
+PASSED tests/test_wsgi.py::WSGITest::test_report_metrics_4
+SKIPPED [1] tests/test_asgi.py:153: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:168: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:184: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:194: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:203: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:141: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:144: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:147: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_asgi.py:150: Don't have asyncio/asgi installed.
+SKIPPED [1] tests/test_twisted.py:29: Don't have twisted installed.
+FAILED tests/test_parser.py::TestParse::test_extra_whitespace - ValueError: Invalid metric type:  counter
+================== 1 failed, 378 passed, 10 skipped in 5.87s ===================
+Updated 1 path from 6ce07ee
+SWE-rebench results:
+FAILED

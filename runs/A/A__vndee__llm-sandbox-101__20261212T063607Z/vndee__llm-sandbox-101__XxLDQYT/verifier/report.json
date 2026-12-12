@@ -1,0 +1,30 @@
+{
+  "fail_to_pass": {
+    "tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_disabled": "FAILED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_enabled_supported_language": "FAILED"
+  },
+  "pass_to_pass": {
+    "tests/test_session.py::TestCreateSession::test_check_dependency_docker_missing": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_check_dependency_kubernetes_missing": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_check_dependency_podman_missing": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_create_docker_session": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_create_kubernetes_session": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_create_podman_session": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_create_micromamba_session": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_unsupported_backend": "PASSED",
+    "tests/test_session.py::TestCreateSession::test_sandbox_session_alias": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_init_with_defaults": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_init_with_custom_params": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_context_manager_enter": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_context_manager_exit": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_getattr_delegation": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_enabled_unsupported_language": "PASSED",
+    "tests/test_session.py::TestArtifactSandboxSession::test_run_with_custom_timeout": "PASSED",
+    "tests/test_session.py::TestSessionConfig::test_image_and_dockerfile_both_provided": "PASSED",
+    "tests/test_session.py::TestSessionConfig::test_container_id_with_dockerfile": "PASSED",
+    "tests/test_session.py::TestSessionConfig::test_valid_config_combinations": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

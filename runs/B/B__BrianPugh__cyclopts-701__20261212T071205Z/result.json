@@ -1,0 +1,34 @@
+{
+    "id": "cadf665a-e2ef-40f2-a3d5-831c1436577b",
+    "started_at": "2026-12-12T10:12:11.271173",
+    "finished_at": "2026-12-12T10:17:07.191750",
+    "n_total_trials": 1,
+    "stats": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "evals": {
+            "pi__nvidia/nemotron-3.5-lightning-30b-a3b__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "BrianPugh__cyclopts-701__U5XahUB"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 86097,
+        "n_cache_tokens": 63360,
+        "n_output_tokens": 1862,
+        "cost_usd": 0.001071425
+    }
+}

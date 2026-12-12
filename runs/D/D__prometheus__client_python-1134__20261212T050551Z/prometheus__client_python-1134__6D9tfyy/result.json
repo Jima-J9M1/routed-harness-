@@ -1,0 +1,105 @@
+{
+    "id": "3af42e74-138a-4ea0-8db7-12745eebc86a",
+    "task_name": "swe-rebench/prometheus__client_python-1134",
+    "trial_name": "prometheus__client_python-1134__6D9tfyy",
+    "trial_uri": "file:///Users/jima/Documents/10academy/week1/routed-harness/runs/D/D__prometheus__client_python-1134__20261212T050551Z/prometheus__client_python-1134__6D9tfyy",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "prometheus__client_python-1134",
+        "ref": "sha256:8d51324b55239244bb32c3166a5e559de64937f286cd6fcc00c0865fbc3fc79c"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "100ba55d53370a52d6ad352c1fc80a9f775f5de9f36b0f886846eb0d7b639d64",
+    "config": {
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/prometheus__client_python-1134",
+            "ref": "sha256:8d51324b55239244bb32c3166a5e559de64937f286cd6fcc00c0865fbc3fc79c",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "prometheus__client_python-1134__6D9tfyy",
+        "trials_dir": "runs/D/D__prometheus__client_python-1134__20261212T050551Z",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "routed_pi:RoutedPi",
+            "model_name": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts_json": null,
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "46d3c5e4-9fa9-4e5b-912c-642566101204"
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": "nvidia"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 530424,
+        "n_cache_tokens": 461504,
+        "n_output_tokens": 7418,
+        "cost_usd": 0.01077545,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-12-12T05:05:58.571878Z",
+    "finished_at": "2026-12-12T05:09:54.832609Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T05:05:58.630410Z",
+        "finished_at": "2026-12-12T05:06:02.197120Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T05:06:02.197200Z",
+        "finished_at": "2026-12-12T05:07:45.040362Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T05:07:45.040946Z",
+        "finished_at": "2026-12-12T05:09:44.436506Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T05:09:44.606077Z",
+        "finished_at": "2026-12-12T05:09:52.720669Z"
+    },
+    "step_results": null
+}

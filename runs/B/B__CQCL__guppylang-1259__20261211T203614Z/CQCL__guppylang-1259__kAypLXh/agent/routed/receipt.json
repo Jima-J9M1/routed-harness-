@@ -1,0 +1,20 @@
+{
+  "calls": 31,
+  "switches": 0,
+  "effortRaises": 0,
+  "byModel": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "calls": 31,
+      "tokens": 267595,
+      "cost": 0.002539735
+    }
+  },
+  "paid": 0,
+  "piReportedCost": 0.002539735,
+  "listCost": 0.002539735,
+  "cacheHitRate": 0.8504773373956714,
+  "configACost": 0.03047682,
+  "savingVsA": 0.9166666666666666,
+  "rules": {},
+  "off": true
+}

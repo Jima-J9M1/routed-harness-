@@ -82,6 +82,17 @@ The decision runs between two model calls, so it adds no model latency. Its own 
 Both run under the same policy, pool and guards. Only the engine differs between D and E, so D vs E measures
 whether the engine matters.
 
+## 3b. Two levels of routing
+
+| Level | When | Context the work receives | What a switch costs and loses |
+|---|---|---|---|
+| **Per call** (`turn_end`) | after every agent turn | Pi's own context, unchanged: system prompt, tools, full history. The plugin never edits the request (T9). | The new model reads the whole prefix uncached once. Pi drops the old model's thinking blocks. Priced before every switch. |
+| **Per sub-task** (`subtask` tool, `src/subtask/subtask.ts`) | when the agent hands off self-contained work | Only a written spec: goal, files, what is known, what to return. A child Pi with a fresh context, in the same repo. | Nothing of the parent's cache is reused either way, so the cost is the spec read uncached (logged as `estimate.switch`) against one more parent call (`estimate.stay`). The child does not see the parent's history; the spec must carry it. |
+
+Sub-task model choice uses the same order as per-call routing: engine suggestion on the spec → policy floors (paths
+in the spec or its file list) → guard. The child runs with routing off, its usage is added to the parent's receipt
+and budget, and its records go to the trace with `"subtask": n`. Added at the freeze and not tuned (KNOWN_GAPS 18).
+
 ## 4. Model pool
 
 All three models are free on NVIDIA's API (build.nvidia.com). On 11 December 2026 we tested 10 candidates for tool
@@ -102,8 +113,8 @@ NVIDIA; see KNOWN_GAPS.md.
 
 | Check | Where |
 |---|---|
-| 59 unit tests: estimator formulas, floors, injection, engine swap, guards, receipt, `/route`, YAML checks, fake-Pi end to end, replay | `plugin/test/` |
+| 68 unit tests: estimator formulas, floors, injection, engine swap, guards, receipt, `/route`, YAML checks, fake-Pi end to end, replay, sub-task routing | `plugin/test/` |
 | Plugin loads in the real Pi 1.8.0 | install test |
-| Real runs through Harbor on 20 tuning tasks and 5 held-out tasks | `runs/` |
+| Real runs through Harbor on 14 tuning tasks and 5 held-out tasks | `runs/`, `traces/` |
 | Every table | made by `scripts/analyze.py` |
 | Every decision can be re-run from its trace | `scripts/replay.ts`, REPLAY.md |

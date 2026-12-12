@@ -13,6 +13,8 @@ export interface Policy {
   floors: { path: string; min: Tier }[];
   minCallsBetweenSwitches: number; effortGraceCalls: number; extraThinkingTokens: number;
   budgetPerTask: number; allowedModels: string[]; failsafeModel: string;
+  latency: { callP90Sec: number; taskSec: number };
+  subtasks: { enabled: boolean; maxPerTask: number; timeoutSec: number };
 }
 
 /** "tier:strong" -> that tier's model; a plain id must be in the pool. */
@@ -30,7 +32,9 @@ export function loadPolicy(file: string): Policy {
   const y: any = parseYaml(readFileSync(file, "utf8"));
   // A renamed or missing key must stop the plugin, never load as "no rule" (interim incident A, floor-gone-quiet).
   const KNOWN: Record<string, string[]> = {
-    "": ["version", "floors", "switching", "guard"],
+    "": ["version", "floors", "switching", "latency", "subtasks", "guard"],
+    latency: ["target_call_p90_sec", "target_task_sec"],
+    subtasks: ["enabled", "max_per_task", "timeout_sec"],
     switching: ["min_calls_between_switches", "effort_grace_calls", "extra_thinking_tokens"],
     guard: ["budget_per_task_usd", "allowed_models", "failsafe_model"],
   };
@@ -48,7 +52,8 @@ export function loadPolicy(file: string): Policy {
     if (!TIER_ORDER.includes(f.min)) throw new Error(`${file}: floors[${i}].min must be one of ${TIER_ORDER.join(", ")}`);
     return { path: f.path, min: f.min as Tier };
   });
-  const sw = y.switching ?? {}, g = y.guard ?? {};
+  const sw = y.switching ?? {}, g = y.guard ?? {}, lat = y.latency ?? {}, st = y.subtasks ?? {};
+  if (typeof st.enabled !== "boolean") throw new Error(`${file}: subtasks.enabled must be true or false`);
   const budget = g.budget_per_task_usd;
   if (typeof budget !== "number" || budget < 0) throw new Error(`${file}: guard.budget_per_task_usd must be a number >= 0`);
   const allowed = g.allowed_models === "all" || g.allowed_models == null
@@ -62,6 +67,10 @@ export function loadPolicy(file: string): Policy {
     extraThinkingTokens: int(sw.extra_thinking_tokens, `${file}: switching.extra_thinking_tokens`),
     budgetPerTask: budget, allowedModels: allowed,
     failsafeModel: modelRef(String(g.failsafe_model ?? "tier:strong"), `${file}: guard.failsafe_model`),
+    latency: { callP90Sec: int(lat.target_call_p90_sec, `${file}: latency.target_call_p90_sec`),
+      taskSec: int(lat.target_task_sec, `${file}: latency.target_task_sec`) },
+    subtasks: { enabled: st.enabled, maxPerTask: int(st.max_per_task, `${file}: subtasks.max_per_task`),
+      timeoutSec: int(st.timeout_sec, `${file}: subtasks.timeout_sec`) },
   };
 }
 

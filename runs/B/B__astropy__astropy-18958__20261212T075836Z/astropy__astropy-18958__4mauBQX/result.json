@@ -1,0 +1,105 @@
+{
+    "id": "1a48a525-d0e5-4ba0-a9ae-5bc4b8e939ba",
+    "task_name": "swe-rebench/astropy__astropy-18958",
+    "trial_name": "astropy__astropy-18958__4mauBQX",
+    "trial_uri": "file:///Users/jima/Documents/10academy/week1/routed-harness/runs/B/B__astropy__astropy-18958__20261212T075836Z/astropy__astropy-18958__4mauBQX",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "astropy__astropy-18958",
+        "ref": "sha256:0df73a22172fd39e5c447e41e933c295f42ac81d03781cc418bf237f247f53cf"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "89333c23eab21a65107dc8bafad4f851ca839beec8a6afb953a40b66aeb38861",
+    "config": {
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/astropy__astropy-18958",
+            "ref": "sha256:0df73a22172fd39e5c447e41e933c295f42ac81d03781cc418bf237f247f53cf",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "astropy__astropy-18958__4mauBQX",
+        "trials_dir": "runs/B/B__astropy__astropy-18958__20261212T075836Z",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "routed_pi:RoutedPi",
+            "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts_json": null,
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "ba752b6b-1ca6-4ee4-afbc-994be8ad0a45"
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "provider": "nvidia"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 16057,
+        "n_cache_tokens": 8448,
+        "n_output_tokens": 587,
+        "cost_usd": 0.000291165,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-12-12T07:58:43.916801Z",
+    "finished_at": "2026-12-12T08:11:20.596825Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T07:58:43.957895Z",
+        "finished_at": "2026-12-12T07:58:47.519356Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T07:58:47.519494Z",
+        "finished_at": "2026-12-12T08:00:21.324226Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T08:00:21.324746Z",
+        "finished_at": "2026-12-12T08:11:07.834789Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T08:11:07.985141Z",
+        "finished_at": "2026-12-12T08:11:18.161291Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,124 @@
+Updated 1 path from e056c0aae
+============================= test session starts ==============================
+collecting ... collected 55 items
+
+tests/test_route53/test_route53.py::test_create_hosted_zone PASSED       [  1%]
+tests/test_route53/test_route53.py::test_get_hosted_zone PASSED          [  3%]
+tests/test_route53/test_route53.py::test_list_hosted_zones PASSED        [  5%]
+tests/test_route53/test_route53.py::test_delete_hosted_zone PASSED       [  7%]
+tests/test_route53/test_route53.py::test_delete_hosted_zone_with_change_sets PASSED [  9%]
+tests/test_route53/test_route53.py::test_get_hosted_zone_count_no_zones PASSED [ 10%]
+tests/test_route53/test_route53.py::test_get_hosted_zone_count_one_zone PASSED [ 12%]
+tests/test_route53/test_route53.py::test_get_hosted_zone_count_many_zones PASSED [ 14%]
+tests/test_route53/test_route53.py::test_get_unknown_hosted_zone PASSED  [ 16%]
+tests/test_route53/test_route53.py::test_update_hosted_zone_comment PASSED [ 18%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_unknown_zone PASSED [ 20%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_unknown_type PASSED [ 21%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_invalid_start_record_name[ ] PASSED [ 23%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_invalid_start_record_name[\t] PASSED [ 25%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[*] PASSED [ 27%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[.] PASSED [ 29%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\\t] PASSED [ 30%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\\ ] PASSED [ 32%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\u56fd] PASSED [ 34%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[}] PASSED [ 36%]
+tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\\\xe7] PASSED [ 38%]
+tests/test_route53/test_route53.py::test_use_health_check_in_resource_record_set PASSED [ 40%]
+tests/test_route53/test_route53.py::test_hosted_zone_comment_preserved PASSED [ 41%]
+tests/test_route53/test_route53.py::test_deleting_weighted_route PASSED  [ 43%]
+tests/test_route53/test_route53.py::test_create_delete_create PASSED     [ 45%]
+tests/test_route53/test_route53.py::test_deleting_latency_route PASSED   [ 47%]
+tests/test_route53/test_route53.py::test_list_or_change_tags_for_resource_request PASSED [ 49%]
+tests/test_route53/test_route53.py::test_list_tags_for_resources PASSED  [ 50%]
+tests/test_route53/test_route53.py::test_list_hosted_zones_by_name PASSED [ 52%]
+tests/test_route53/test_route53.py::test_list_hosted_zones_by_dns_name PASSED [ 54%]
+tests/test_route53/test_route53.py::test_list_hosted_zones_pagination PASSED [ 56%]
+tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid PASSED [ 58%]
+tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid_with_special_xml_chars[True] PASSED [ 60%]
+tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid_with_special_xml_chars[False] PASSED [ 61%]
+tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid_with_special_xml_chars[None] PASSED [ 63%]
+tests/test_route53/test_route53.py::test_change_resource_record_set__delete_should_match_create PASSED [ 65%]
+tests/test_route53/test_route53.py::test_change_weighted_resource_record_sets PASSED [ 67%]
+tests/test_route53/test_route53.py::test_failover_record_sets PASSED     [ 69%]
+tests/test_route53/test_route53.py::test_geolocation_record_sets PASSED  [ 70%]
+tests/test_route53/test_route53.py::test_change_resource_record_invalid PASSED [ 72%]
+tests/test_route53/test_route53.py::test_change_resource_record_invalid_action_value PASSED [ 74%]
+tests/test_route53/test_route53.py::test_change_resource_record_set_create__should_fail_when_record_already_exists PASSED [ 76%]
+tests/test_route53/test_route53.py::test_change_resource_record_set__should_create_record_when_using_upsert PASSED [ 78%]
+tests/test_route53/test_route53.py::test_list_resource_record_sets_name_type_filters PASSED [ 80%]
+tests/test_route53/test_route53.py::test_get_change PASSED               [ 81%]
+tests/test_route53/test_route53.py::test_change_resource_record_sets_records_limit PASSED [ 83%]
+tests/test_route53/test_route53.py::test_list_resource_recordset_pagination PASSED [ 85%]
+tests/test_route53/test_route53.py::test_get_dns_sec PASSED              [ 87%]
+tests/test_route53/test_route53.py::test_conflicting_domain_exists[a.com-a.com] PASSED [ 89%]
+tests/test_route53/test_route53.py::test_conflicting_domain_exists[a.b.com-b.com] PASSED [ 90%]
+tests/test_route53/test_route53.py::test_conflicting_domain_exists[b.com-a.b.com] PASSED [ 92%]
+tests/test_route53/test_route53.py::test_conflicting_domain_exists[a.b.com-a.b.com] PASSED [ 94%]
+tests/test_route53/test_route53.py::test_create_hosted_zone_with_custom_id[delegation_identifier] PASSED [ 96%]
+tests/test_route53/test_route53.py::test_create_hosted_zone_with_custom_id[None] PASSED [ 98%]
+tests/test_route53/test_route53.py::test_delete_non_existent_tag_no_crash FAILED [100%]
+
+=================================== FAILURES ===================================
+E   KeyError: 'initial-tag-key'
+/testbed/moto/route53/models.py:678: KeyError: 'initial-tag-key'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_route53/test_route53.py::test_create_hosted_zone
+PASSED tests/test_route53/test_route53.py::test_get_hosted_zone
+PASSED tests/test_route53/test_route53.py::test_list_hosted_zones
+PASSED tests/test_route53/test_route53.py::test_delete_hosted_zone
+PASSED tests/test_route53/test_route53.py::test_delete_hosted_zone_with_change_sets
+PASSED tests/test_route53/test_route53.py::test_get_hosted_zone_count_no_zones
+PASSED tests/test_route53/test_route53.py::test_get_hosted_zone_count_one_zone
+PASSED tests/test_route53/test_route53.py::test_get_hosted_zone_count_many_zones
+PASSED tests/test_route53/test_route53.py::test_get_unknown_hosted_zone
+PASSED tests/test_route53/test_route53.py::test_update_hosted_zone_comment
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_unknown_zone
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_unknown_type
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_invalid_start_record_name[ ]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_invalid_start_record_name[\t]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[*]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[.]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\\t]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\\ ]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\u56fd]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[}]
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_set_valid_characters[\\\xe7]
+PASSED tests/test_route53/test_route53.py::test_use_health_check_in_resource_record_set
+PASSED tests/test_route53/test_route53.py::test_hosted_zone_comment_preserved
+PASSED tests/test_route53/test_route53.py::test_deleting_weighted_route
+PASSED tests/test_route53/test_route53.py::test_create_delete_create
+PASSED tests/test_route53/test_route53.py::test_deleting_latency_route
+PASSED tests/test_route53/test_route53.py::test_list_or_change_tags_for_resource_request
+PASSED tests/test_route53/test_route53.py::test_list_tags_for_resources
+PASSED tests/test_route53/test_route53.py::test_list_hosted_zones_by_name
+PASSED tests/test_route53/test_route53.py::test_list_hosted_zones_by_dns_name
+PASSED tests/test_route53/test_route53.py::test_list_hosted_zones_pagination
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid_with_special_xml_chars[True]
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid_with_special_xml_chars[False]
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_sets_crud_valid_with_special_xml_chars[None]
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_set__delete_should_match_create
+PASSED tests/test_route53/test_route53.py::test_change_weighted_resource_record_sets
+PASSED tests/test_route53/test_route53.py::test_failover_record_sets
+PASSED tests/test_route53/test_route53.py::test_geolocation_record_sets
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_invalid
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_invalid_action_value
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_set_create__should_fail_when_record_already_exists
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_set__should_create_record_when_using_upsert
+PASSED tests/test_route53/test_route53.py::test_list_resource_record_sets_name_type_filters
+PASSED tests/test_route53/test_route53.py::test_get_change
+PASSED tests/test_route53/test_route53.py::test_change_resource_record_sets_records_limit
+PASSED tests/test_route53/test_route53.py::test_list_resource_recordset_pagination
+PASSED tests/test_route53/test_route53.py::test_get_dns_sec
+PASSED tests/test_route53/test_route53.py::test_conflicting_domain_exists[a.com-a.com]
+PASSED tests/test_route53/test_route53.py::test_conflicting_domain_exists[a.b.com-b.com]
+PASSED tests/test_route53/test_route53.py::test_conflicting_domain_exists[b.com-a.b.com]
+PASSED tests/test_route53/test_route53.py::test_conflicting_domain_exists[a.b.com-a.b.com]
+PASSED tests/test_route53/test_route53.py::test_create_hosted_zone_with_custom_id[delegation_identifier]
+PASSED tests/test_route53/test_route53.py::test_create_hosted_zone_with_custom_id[None]
+FAILED tests/test_route53/test_route53.py::test_delete_non_existent_tag_no_crash
+========================= 1 failed, 54 passed in 2.68s =========================
+Updated 1 path from e056c0aae
+SWE-rebench results:
+FAILED

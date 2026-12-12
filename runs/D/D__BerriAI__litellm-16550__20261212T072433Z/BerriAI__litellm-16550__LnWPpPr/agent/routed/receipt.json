@@ -1,0 +1,33 @@
+{
+  "calls": 19,
+  "switches": 2,
+  "effortRaises": 0,
+  "byModel": {
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "calls": 4,
+      "tokens": 10486,
+      "cost": 0.0033870000000000003
+    },
+    "minimaxai/minimax-m3.1-flash": {
+      "calls": 4,
+      "tokens": 42982,
+      "cost": 0.0011952975
+    },
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "calls": 11,
+      "tokens": 67109,
+      "cost": 0.000769505
+    }
+  },
+  "paid": 0,
+  "piReportedCost": 0.005351802500000001,
+  "listCost": 0.005351802500000001,
+  "cacheHitRate": 0.6679281380849689,
+  "configACost": 0.018332940000000002,
+  "savingVsA": 0.7080772369298105,
+  "rules": {
+    "switch:step_down:pays_now": 1,
+    "switch:step_down:payback_within_remaining": 1
+  },
+  "off": false
+}

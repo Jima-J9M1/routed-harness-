@@ -5,6 +5,7 @@
 //   ROUTER=optimized|naive|off   ROUTER_ENGINE=rules|engine2   ROUTER_TRACE_DIR (default /logs/agent/routed)   ROUTER_PROVIDER (default openrouter)
 //   ROUTER_POLICY (default plugin/policy.yaml)   ROUTER_MODELS (default plugin/models.yaml)   ROUTER_EXPECTED_CALLS (default 40)
 //   ROUTER_TASK_ID   Overrides for tests: ROUTER_FAILSAFE_MODEL, ROUTER_ALLOWED (comma list), ROUTER_BUDGET
+// Tool: subtask (second routing level, see src/subtask/subtask.ts). Registered only when routing is on and policy.subtasks.enabled.
 // Commands: /route (receipt)   /route off (pin config A's model)   /route on (resume)
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import type { Decision, Router, State } from "./types.ts";
@@ -19,8 +20,10 @@ import { POLICY } from "./policy/policy.ts";
 import { guard, type GuardConfig } from "./guard/guard.ts";
 import { buildReceipt, formatReceipt, listCost, type CallRecord } from "./commands/receipt.ts";
 import { explain, type DecisionRecord } from "./commands/explain.ts";
+import { planSubtask, runChild, specText, type SubtaskSpec } from "./subtask/subtask.ts";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const textOf = (r: any): string => {
   if (typeof r === "string") return r;
@@ -29,7 +32,7 @@ const textOf = (r: any): string => {
   return JSON.stringify(r ?? "");
 };
 
-export default function routedHarness(pi: ExtensionAPI) {
+export default async function routedHarness(pi: ExtensionAPI) {
   const env = process.env;
   const mode = env.ROUTER ?? "optimized";
   const engine = env.ROUTER_ENGINE === "engine2" ? engine2 : rulesEngine;
@@ -191,4 +194,57 @@ export default function routedHarness(pi: ExtensionAPI) {
       expectModel = null;
     }
   });
+
+  // Second routing level: sub-tasks in a fresh context with a written spec.
+  // Last, after every event handler is registered: the import below is the only await in this function.
+  if (mode === "off" || !POLICY.subtasks.enabled || env.ROUTER_SUBTASK_DEPTH) return;
+  let Type: any;
+  try { ({ Type } = await import("typebox")); } catch { trace.write("subtask_unavailable", { reason: "typebox not found" }); return; }
+  let subtasks = 0;
+  const pluginEntry = fileURLToPath(import.meta.url);
+  pi.registerTool({
+    name: "subtask",
+    label: "Subtask",
+    description: "Hand a self-contained piece of work to a fresh agent with its own context. It sees only the spec you write, " +
+      "not this conversation, so the spec must say everything it needs. It can read and edit files in the same repository. Returns its final report.",
+    promptSnippet: "subtask: hand a self-contained piece of work (with a complete written spec) to a fresh agent",
+    promptGuidelines: [
+      "Use subtask for work that does not need this conversation's history, for example: write a reproduction test for a described bug, " +
+      "find every caller of a function, or check a fix against a list of edge cases. Give subtask a complete spec: goal, files, what is known, what to return.",
+    ],
+    parameters: Type.Object({
+      goal: Type.String({ description: "What the sub-task must achieve, in one or two sentences" }),
+      files: Type.Optional(Type.Array(Type.String(), { description: "Files it should read or change" })),
+      known: Type.Optional(Type.String({ description: "What you already know that it should not rediscover" })),
+      deliver: Type.Optional(Type.String({ description: "What to return (for example: the test file path and its output)" })),
+    }),
+    async execute(_id: string, params: SubtaskSpec, signal: AbortSignal | undefined, _onUpdate: unknown, ctx: any) {
+      const n = ++subtasks;
+      const cur = ctx.model?.id ?? failsafe;
+      const lastCall = calls[calls.length - 1];
+      const parentPrefix = lastCall ? lastCall.input + lastCall.cacheRead + lastCall.cacheWrite : 0;
+      if (n > POLICY.subtasks.maxPerTask) {
+        trace.write("subtask", { n, refused: "policy:subtasks.max_per_task", max: POLICY.subtasks.maxPerTask });
+        return { content: [{ type: "text", text: `Refused: the policy allows at most ${POLICY.subtasks.maxPerTask} sub-tasks per task. Do the work here.` }], details: {} };
+      }
+      const plan = off
+        ? { decision: { action: "switch" as const, model: failsafe, effort: "low" as const, rule: "route_off", engine: { tier: "strong" as const, effort: "low" as const, confidence: 1, reason: "routing off" } }, floor: null, specTokens: 0 }
+        : planSubtask(params, engine, cur, parentPrefix, spent, guardCfg);
+      const model = plan.decision.model;
+      const spec = specText(params);
+      const r = await runChild({ cwd: ctx.cwd ?? process.cwd(), provider: MODELS[model]?.provider ?? provider, model, spec, pluginEntry,
+        traceDir: join(traceDir, "subtasks", String(n)), timeoutSec: POLICY.subtasks.timeoutSec, signal });
+      let cost = 0;
+      for (const call of r.calls) { calls.push(call); const mi = MODELS[call.model]; if (mi) cost += listCost(call, mi); }
+      spent += cost;
+      acted.push(`subtask:${plan.decision.rule}`);
+      trace.write("subtask", { n, parentModel: cur, parentPrefixTokens: parentPrefix, spec, specTokens: plan.specTokens,
+        model, rule: plan.decision.rule, engine: plan.decision.engine, floor: plan.floor, estimate: plan.decision.estimate,
+        childCalls: r.calls.length, childUsage: r.calls.reduce((a, x) => ({ input: a.input + x.input, cacheRead: a.cacheRead + x.cacheRead,
+          cacheWrite: a.cacheWrite + x.cacheWrite, output: a.output + x.output }), { input: 0, cacheRead: 0, cacheWrite: 0, output: 0 }),
+        cost: +cost.toFixed(6), ms: r.ms, ok: r.ok, exitCode: r.exitCode, timedOut: r.timedOut, stderr: r.ok ? undefined : r.stderr.slice(-300) });
+      const head = `[subtask ${n} ran on ${model} (${plan.decision.rule}): ${r.calls.length} calls, ${(r.ms / 1000).toFixed(0)} s${r.ok ? "" : r.timedOut ? ", TIMED OUT" : ", FAILED"}]`;
+      return { content: [{ type: "text", text: `${head}\n${r.text || "(no report)"}` }], details: { model, rule: plan.decision.rule, ok: r.ok } };
+    },
+  } as any);
 }

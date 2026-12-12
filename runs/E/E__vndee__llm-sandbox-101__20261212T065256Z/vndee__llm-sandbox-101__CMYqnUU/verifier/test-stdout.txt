@@ -1,0 +1,62 @@
+Updated 1 path from ca87729
+============================= test session starts ==============================
+collecting ... collected 21 items
+
+tests/test_session.py::TestCreateSession::test_check_dependency_docker_missing PASSED [  4%]
+tests/test_session.py::TestCreateSession::test_check_dependency_kubernetes_missing PASSED [  9%]
+tests/test_session.py::TestCreateSession::test_check_dependency_podman_missing PASSED [ 14%]
+tests/test_session.py::TestCreateSession::test_create_docker_session PASSED [ 19%]
+tests/test_session.py::TestCreateSession::test_create_kubernetes_session PASSED [ 23%]
+tests/test_session.py::TestCreateSession::test_create_podman_session PASSED [ 28%]
+tests/test_session.py::TestCreateSession::test_create_micromamba_session PASSED [ 33%]
+tests/test_session.py::TestCreateSession::test_unsupported_backend PASSED [ 38%]
+tests/test_session.py::TestCreateSession::test_sandbox_session_alias PASSED [ 42%]
+tests/test_session.py::TestArtifactSandboxSession::test_init_with_defaults PASSED [ 47%]
+tests/test_session.py::TestArtifactSandboxSession::test_init_with_custom_params PASSED [ 52%]
+tests/test_session.py::TestArtifactSandboxSession::test_context_manager_enter PASSED [ 57%]
+tests/test_session.py::TestArtifactSandboxSession::test_context_manager_exit PASSED [ 61%]
+tests/test_session.py::TestArtifactSandboxSession::test_getattr_delegation PASSED [ 66%]
+tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_disabled FAILED [ 71%]
+tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_enabled_supported_language FAILED [ 76%]
+tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_enabled_unsupported_language PASSED [ 80%]
+tests/test_session.py::TestArtifactSandboxSession::test_run_with_custom_timeout PASSED [ 85%]
+tests/test_session.py::TestSessionConfig::test_image_and_dockerfile_both_provided PASSED [ 90%]
+tests/test_session.py::TestSessionConfig::test_container_id_with_dockerfile PASSED [ 95%]
+tests/test_session.py::TestSessionConfig::test_valid_config_combinations PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: expected call not found.
+    Expected: run_with_artifacts(container=<MagicMock name='create_session()' id='140737412575696'>, code="print('hello')", libraries=['numpy'], enable_plotting=False, output_dir='/tmp/sandbox_plots', timeout=60)
+      Actual: run_with_artifacts(container=<MagicMock name='create_session()' id='140737412575696'>, code="print('hello')", libraries=['numpy'], enable_plotting=False, output_dir='/tmp/sandbox_plots', timeout=30)
+/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py:949: AssertionError: expected call not found.
+E   AssertionError: expected call not found.
+    Expected: run_with_artifacts(container=<MagicMock name='create_session()' id='140737414551056'>, code='import matplotlib.pyplot as plt; plt.plot([1,2,3])', libraries=None, enable_plotting=True, output_dir='/tmp/sandbox_plots', timeout=60)
+      Actual: run_with_artifacts(container=<MagicMock name='create_session()' id='140737414551056'>, code='import matplotlib.pyplot as plt; plt.plot([1,2,3])', libraries=None, enable_plotting=True, output_dir='/tmp/sandbox_plots', timeout=30)
+/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py:949: AssertionError: expected call not found.
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_session.py::TestCreateSession::test_check_dependency_docker_missing
+PASSED tests/test_session.py::TestCreateSession::test_check_dependency_kubernetes_missing
+PASSED tests/test_session.py::TestCreateSession::test_check_dependency_podman_missing
+PASSED tests/test_session.py::TestCreateSession::test_create_docker_session
+PASSED tests/test_session.py::TestCreateSession::test_create_kubernetes_session
+PASSED tests/test_session.py::TestCreateSession::test_create_podman_session
+PASSED tests/test_session.py::TestCreateSession::test_create_micromamba_session
+PASSED tests/test_session.py::TestCreateSession::test_unsupported_backend
+PASSED tests/test_session.py::TestCreateSession::test_sandbox_session_alias
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_init_with_defaults
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_init_with_custom_params
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_context_manager_enter
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_context_manager_exit
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_getattr_delegation
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_enabled_unsupported_language
+PASSED tests/test_session.py::TestArtifactSandboxSession::test_run_with_custom_timeout
+PASSED tests/test_session.py::TestSessionConfig::test_image_and_dockerfile_both_provided
+PASSED tests/test_session.py::TestSessionConfig::test_container_id_with_dockerfile
+PASSED tests/test_session.py::TestSessionConfig::test_valid_config_combinations
+FAILED tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_disabled
+FAILED tests/test_session.py::TestArtifactSandboxSession::test_run_with_plotting_enabled_supported_language
+========================= 2 failed, 19 passed in 2.04s =========================
+Updated 1 path from ca87729
+SWE-rebench results:
+FAILED

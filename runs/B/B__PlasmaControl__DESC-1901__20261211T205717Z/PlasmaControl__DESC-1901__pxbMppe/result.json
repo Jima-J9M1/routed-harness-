@@ -1,0 +1,90 @@
+{
+    "id": "07b35dd8-4ec4-4060-8650-7b9931a4064d",
+    "task_name": "swe-rebench/PlasmaControl__DESC-1901",
+    "trial_name": "PlasmaControl__DESC-1901__pxbMppe",
+    "trial_uri": "file:///Users/jima/Documents/10academy/week1/routed-harness/runs/B/B__PlasmaControl__DESC-1901__20261211T205717Z/PlasmaControl__DESC-1901__pxbMppe",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "PlasmaControl__DESC-1901",
+        "ref": "sha256:808c52a4f080056022936f57ca9acaf35edbd287c858a6131a401b62e45d48e3"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "4dc9c7503cc19f1e2b5a9b828eafb12a5987346e01ebba27e91c28dd518da6de",
+    "config": {
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/PlasmaControl__DESC-1901",
+            "ref": "sha256:808c52a4f080056022936f57ca9acaf35edbd287c858a6131a401b62e45d48e3",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "PlasmaControl__DESC-1901__pxbMppe",
+        "trials_dir": "runs/B/B__PlasmaControl__DESC-1901__20261211T205717Z",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "routed_pi:RoutedPi",
+            "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts_json": null,
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "c8f99a36-8e3b-42a7-adc2-10901745c3b5"
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "unknown",
+        "model_info": {
+            "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "provider": "nvidia"
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Docker compose command failed for environment swe-rebench/PlasmaControl__DESC-1901. Command: docker compose --project-name plasmacontrol__desc-1901__pxbmppe --project-directory /Users/jima/.cache/harbor/tasks/packages/swe-rebench/PlasmaControl__DESC-1901/808c52a4f080056022936f57ca9acaf35edbd287c858a6131a401b62e45d48e3/environment -f /Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout: #1 [internal] load local bake definitions\n#1 reading from stdin 805B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 288B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.plasmacontrol_1776_desc-1901:latest\n#3 DONE 1.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.plasmacontrol_1776_desc-1901:latest@sha256:6594fa861700972b0a001c3c6eebe3b61f2dbe3ac97d113fc3a86221627369d0\n#5 resolve docker.io/swerebench/sweb.eval.x86_64.plasmacontrol_1776_desc-1901:latest@sha256:6594fa861700972b0a001c3c6eebe3b61f2dbe3ac97d113fc3a86221627369d0 done\n#5 sha256:b1a895bd117f9146d67130ab7a5eb68d024f251a13d4d9ef02c4017833119a47 117B / 117B 0.5s done\n#5 sha256:689b266c09e0ede2b655a313bf4f6f826556b4cba7371aeaf0e9ee5cf23d90d0 2.67GB / 2.67GB 1903.2s done\n#5 sha256:bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c 3.09GB / 4.02GB 3602.7s\n#5 DONE 4411.9s\n\n#6 [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh\n#6 ERROR: failed commit on ref \"layer-sha256:bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c\": commit failed: rename /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/ingest/970578f788610c9e4c42739d9aabfa1792bd354ea2eb558e1060c2c6ab44b712/data /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c: no such file or directory\n------\n > [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh:\n------\nDockerfile:6\n\n--------------------\n\n   4 |     \n\n   5 |     ARG UV_URL=https://astral.sh/uv/0.7.13/install.sh\n\n   6 | >>> RUN (curl -fsSL \"$UV_URL\" 2>/dev/null || wget -qO- \"$UV_URL\") | UV_INSTALL_DIR=/usr/local/bin sh\n\n   7 |     RUN mkdir -p /logs\n\n   8 |     \n\n--------------------\n\nfailed to solve: failed to compute cache key: failed commit on ref \"layer-sha256:bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c\": commit failed: rename /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/ingest/970578f788610c9e4c42739d9aabfa1792bd354ea2eb558e1060c2c6ab44b712/data /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c: no such file or directory\n\n. Stderr: None. ",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 951, in run\n    await self._setup_environment()\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 313, in _setup_environment\n    await self._start_environment_with_retry()\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/__init__.py\", line 393, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 325, in _start_environment_with_retry\n    await asyncio.wait_for(\n    ...<4 lines>...\n    )\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 478, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 382, in _run_docker_compose_command\n    raise RuntimeError(\n    ...<5 lines>...\n    )\nRuntimeError: Docker compose command failed for environment swe-rebench/PlasmaControl__DESC-1901. Command: docker compose --project-name plasmacontrol__desc-1901__pxbmppe --project-directory /Users/jima/.cache/harbor/tasks/packages/swe-rebench/PlasmaControl__DESC-1901/808c52a4f080056022936f57ca9acaf35edbd287c858a6131a401b62e45d48e3/environment -f /Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-base.yaml -f /Users/jima/Documents/revelo/harbor_venv/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml build. Return code: 1. Stdout: #1 [internal] load local bake definitions\n#1 reading from stdin 805B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 288B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.plasmacontrol_1776_desc-1901:latest\n#3 DONE 1.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.plasmacontrol_1776_desc-1901:latest@sha256:6594fa861700972b0a001c3c6eebe3b61f2dbe3ac97d113fc3a86221627369d0\n#5 resolve docker.io/swerebench/sweb.eval.x86_64.plasmacontrol_1776_desc-1901:latest@sha256:6594fa861700972b0a001c3c6eebe3b61f2dbe3ac97d113fc3a86221627369d0 done\n#5 sha256:b1a895bd117f9146d67130ab7a5eb68d024f251a13d4d9ef02c4017833119a47 117B / 117B 0.5s done\n#5 sha256:689b266c09e0ede2b655a313bf4f6f826556b4cba7371aeaf0e9ee5cf23d90d0 2.67GB / 2.67GB 1903.2s done\n#5 sha256:bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c 3.09GB / 4.02GB 3602.7s\n#5 DONE 4411.9s\n\n#6 [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh\n#6 ERROR: failed commit on ref \"layer-sha256:bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c\": commit failed: rename /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/ingest/970578f788610c9e4c42739d9aabfa1792bd354ea2eb558e1060c2c6ab44b712/data /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c: no such file or directory\n------\n > [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh:\n------\nDockerfile:6\n\n--------------------\n\n   4 |     \n\n   5 |     ARG UV_URL=https://astral.sh/uv/0.7.13/install.sh\n\n   6 | >>> RUN (curl -fsSL \"$UV_URL\" 2>/dev/null || wget -qO- \"$UV_URL\") | UV_INSTALL_DIR=/usr/local/bin sh\n\n   7 |     RUN mkdir -p /logs\n\n   8 |     \n\n--------------------\n\nfailed to solve: failed to compute cache key: failed commit on ref \"layer-sha256:bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c\": commit failed: rename /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/ingest/970578f788610c9e4c42739d9aabfa1792bd354ea2eb558e1060c2c6ab44b712/data /var/lib/desktop-containerd/daemon/io.containerd.content.v1.content/blobs/sha256/bc31212b6a848c35aedd56cf693753c7c60f01642752a5c672359c9188ebf18c: no such file or directory\n\n. Stderr: None. \n",
+        "occurred_at": "2026-12-12T00:10:51.502485"
+    },
+    "started_at": "2026-12-11T20:57:29.763025Z",
+    "finished_at": "2026-12-11T21:10:51.637676Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T20:57:29.815194Z",
+        "finished_at": "2026-12-11T21:10:51.203034Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null
+}

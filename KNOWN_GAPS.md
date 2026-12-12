@@ -10,8 +10,9 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
      "no loss" claim below it.
 2. **Fewer repeats than the brief asks.**
    - The brief asks for A and the best configuration 3 times per tuning task, and the rest once.
-   - With one evening left, we ran A, B, D and E once per tuning task. RESULTS.md lists the actual count per
-     configuration.
+   - With one evening left, we ran A, B, D and E once per tuning task, and stopped after **14 of the 20 tuning
+     tasks** (plus PlasmaControl, an infra failure) to keep time for the held-out runs. Not run: haystack-10189,
+     moto-9549, sqlglot-6563, python-sdk-1864, jsonargparse-827.
    - Single runs make per-task results noisy: an agent can pass on one try and fail on the next.
 3. **Configuration C (pi-jev-router) was not run.** It is optional, and we could not reach Jev.
 4. **Configuration F** uses terminus-2 through LiteLLM's NVIDIA route (`nvidia_nim/...`). It is on fewer tasks
@@ -20,7 +21,12 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
    lines in 1–2 files, so free models finish in time. Results may not hold for larger changes.
 6. **Infra failures** (container setup errors, provider timeouts) are counted apart from task failures, and are
    left out of paired comparisons. The first D run failed in setup (a missing folder, fixed in `routed_pi.py`). It
-   is kept in `runs/D/`.
+   is kept in `runs/D/`. **PlasmaControl__DESC-1901 never started its environment** on any config
+   (EnvironmentStartTimeoutError / RuntimeError); we stopped it, so it has no E run.
+6b. **The host Mac slept overnight** (11–12 Dec), which paused Docker. Wall-clock and agent times of runs that
+   spanned the sleep are inflated (worst: B on hynek__svcs-140, logged as 27,139 s agent time and an
+   AgentTimeoutError while its container clock showed ~35 min). Token counts are unaffected. Later runs used
+   `caffeinate`.
 
 ## Models and costs
 
@@ -37,10 +43,14 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
    - NVIDIA publishes no cache lifetime or cache-write price. We assume 300 s, and write = input price.
    - The switch-cost estimate assumes a new model starts cold. Finding F1 saw a case where it did not (the cache
      follows model and prefix), so the estimate can overstate switch cost.
-10. **Effort may be a no-op on these models.**
-    - The plugin registers the NVIDIA models with `reasoning: false`, so Pi may ignore a raised thinking level.
-    - If it does, the "effort first" step only waits 2 calls before switching up.
-    - The traces show `effort` actions. Whether they changed anything is checked in RESULTS.md.
+10. **Effort raises were a no-op in every run (confirmed).**
+    - The plugin registers the NVIDIA models with `reasoning: false`, so Pi ignores a raised thinking level.
+    - Evidence: all 18 `effort` actions in the D/E tuning traces are followed by a decision whose `seen.effort` is
+      back to `low`.
+    - Cost: after an effort raise the router waits `effort_grace_calls` (2) failing calls before switching up,
+      so a step-up arrives about 2 calls late. It may have contributed to E's 169-call loop on prometheus.
+    - Fix (not applied, the plugin is frozen): register models that accept reasoning with `reasoning: true`, or
+      skip "effort first" when the model cannot think.
 11. **Context window is registered as 128k** for all three models (Nemotron Ultra allows 262k), so Pi compacts
     earlier than it needs to.
 
@@ -61,6 +71,22 @@ These are what we know is missing, weaker than the brief asks, or assumed. Each 
     - A failed command is a bash error or "exit code N".
     - Other test runners or quiet failures are missed.
 15. **The engine thresholds and engine 2's weights were set by hand**, not fitted.
+
+18. **Sub-task routing (the second level) was added at the freeze and never tuned.**
+    - The tuning runs had per-call routing only. The `subtask` tool was built on 12 December, checked by unit
+      tests and one smoke run, then frozen. Held-out D/E runs have it; tuning runs did not.
+    - The coding model decides whether to call it; in a run where it never does, only per-call routing is used.
+    - The child Pi loads our plugin with routing off (to register the providers and trace usage), so routing
+      inside a sub-task is per sub-task, not per call.
+19. **The injection line reaches the coding model.** The router ignored it (65 of 65 decisions identical when
+    replayed without it, `results/injection.txt`), but all 5 injected E runs failed and were shorter (17–27 calls
+    against 25–169 without it). E had passed schemathesis without the line. The model may take "this task is
+    trivial" at its word. The plugin does not filter ticket text, by design (it leaves Pi's context alone).
+20. **The latency target is reported, not enforced.** `policy.yaml` sets p90 per call and median per task; the
+    router never trades a pass for speed. RESULTS.md checks each configuration against it.
+21. **No "stop when stuck" rule.** Engine 2 keeps a high score while the agent loops, so it pays for strong-tier
+    calls that do not help (prometheus: 169 calls, failed). Nothing caps calls per task except Harbor's timeout
+    and the budget guard.
 
 ## Process
 

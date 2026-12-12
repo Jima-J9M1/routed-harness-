@@ -21,7 +21,8 @@ AGENT_ARGS=(--agent-import-path routed_pi:RoutedPi)
 export PYTHONPATH="$PWD/scripts/harbor${PYTHONPATH:+:$PYTHONPATH}"
 
 free_gb() { df -g . | awk 'NR==2 {print $4}'; }
-mkdir -p "runs/$CONFIG"
+OUT="${JOBS_ROOT:-runs}/$CONFIG"
+mkdir -p "$OUT"
 grep -vE '^\s*(#|$)' "$LIST" | while read -r TASK; do
   if [ "$(free_gb)" -lt "$MIN_FREE_GB" ]; then
     echo "STOP: less than ${MIN_FREE_GB} GB free on disk" >&2; exit 2
@@ -29,7 +30,7 @@ grep -vE '^\s*(#|$)' "$LIST" | while read -r TASK; do
   JOB="${CONFIG}__${TASK}__$(date -u +%Y%m%dT%H%M%SZ)"
   echo "== $JOB (attempts: $ATTEMPTS, model: $MODEL)"
   "$HARBOR" run -d "$DATASET" -i "swe-rebench/$TASK" "${AGENT_ARGS[@]}" -m "$MODEL" \
-    --n-attempts "$ATTEMPTS" --n-concurrent 1 --jobs-dir "runs/$CONFIG" --job-name "$JOB" \
+    --n-attempts "$ATTEMPTS" --n-concurrent 1 --jobs-dir "$OUT" --job-name "$JOB" \
     --agent-setup-timeout-multiplier 3 --delete --yes </dev/null || echo "harbor exited with $? for $TASK" >&2
   # One task image is ~4-5 GB: remove it before the next task (KEEP_IMAGE=1 keeps it for the next config).
   [ -n "${KEEP_IMAGE:-}" ] && continue

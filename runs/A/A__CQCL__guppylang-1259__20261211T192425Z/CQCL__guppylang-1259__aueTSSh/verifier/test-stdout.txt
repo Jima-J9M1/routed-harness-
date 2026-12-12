@@ -1,0 +1,47 @@
+Updated 0 paths from 397679b
+   Building guppylang @ file:///testbed/guppylang
+   Building miette-py @ file:///testbed/miette-py
+   Building guppylang-internals @ file:///testbed/guppylang-internals
+      Built guppylang-internals @ file:///testbed/guppylang-internals
+  × Failed to build `guppylang @ file:///testbed/guppylang`
+  ├─▶ The build backend returned an error
+  ╰─▶ Call to `hatchling.build.build_editable` failed (exit status: 1)
+
+      [stderr]
+      Traceback (most recent call last):
+        File "<string>", line 11, in <module>
+          wheel_filename =
+      backend.build_editable("/root/.cache/uv/builds-v0/.tmp1y8AcF", {}, None)
+        File
+      "/root/.cache/uv/builds-v0/.tmpOuXdZJ/lib/python3.13/site-packages/hatchling/build.py",
+      line 83, in build_editable
+          return os.path.basename(next(builder.build(directory=wheel_directory,
+      versions=["editable"])))
+      
+      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File
+      "/root/.cache/uv/builds-v0/.tmpOuXdZJ/lib/python3.13/site-packages/hatchling/builders/plugin/interface.py",
+      line 101, in build
+          self.metadata.validate_fields()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File
+      "/root/.cache/uv/builds-v0/.tmpOuXdZJ/lib/python3.13/site-packages/hatchling/metadata/core.py",
+      line 283, in validate_fields
+          self.core.validate_fields()
+          ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File
+      "/root/.cache/uv/builds-v0/.tmpOuXdZJ/lib/python3.13/site-packages/hatchling/metadata/core.py",
+      line 1460, in validate_fields
+          getattr(self, attribute)
+          ~~~~~~~^^^^^^^^^^^^^^^^^
+        File
+      "/root/.cache/uv/builds-v0/.tmpOuXdZJ/lib/python3.13/site-packages/hatchling/metadata/core.py",
+      line 550, in readme
+          raise ValueError(message)
+      ValueError: Readme path must be within the project directory:
+      ../README.md
+
+
+hint: Build failures usually indicate a problem with the package or the build environmentUpdated 2 paths from 397679b
+SWE-rebench results:
+FAILED

@@ -1,0 +1,105 @@
+{
+    "id": "5ca6fc39-7053-434d-8f71-f8b1cb420ef6",
+    "task_name": "swe-rebench/astropy__astropy-18958",
+    "trial_name": "astropy__astropy-18958__Fi2T7vi",
+    "trial_uri": "file:///Users/jima/Documents/10academy/week1/routed-harness/runs/D/D__astropy__astropy-18958__20261212T081120Z/astropy__astropy-18958__Fi2T7vi",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "astropy__astropy-18958",
+        "ref": "sha256:0df73a22172fd39e5c447e41e933c295f42ac81d03781cc418bf237f247f53cf"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "89333c23eab21a65107dc8bafad4f851ca839beec8a6afb953a40b66aeb38861",
+    "config": {
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/astropy__astropy-18958",
+            "ref": "sha256:0df73a22172fd39e5c447e41e933c295f42ac81d03781cc418bf237f247f53cf",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "astropy__astropy-18958__Fi2T7vi",
+        "trials_dir": "runs/D/D__astropy__astropy-18958__20261212T081120Z",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "routed_pi:RoutedPi",
+            "model_name": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts_json": null,
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "b5efa8cf-a727-4ae0-bdcf-826356db9265"
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": "nvidia"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 58039,
+        "n_cache_tokens": 17875,
+        "n_output_tokens": 1488,
+        "cost_usd": 0.011008632499999999,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-12-12T08:11:30.864182Z",
+    "finished_at": "2026-12-12T08:21:38.077964Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T08:11:30.915327Z",
+        "finished_at": "2026-12-12T08:11:33.818968Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T08:11:33.819027Z",
+        "finished_at": "2026-12-12T08:13:49.646515Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T08:13:49.647176Z",
+        "finished_at": "2026-12-12T08:21:26.463945Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T08:21:26.614195Z",
+        "finished_at": "2026-12-12T08:21:36.167630Z"
+    },
+    "step_results": null
+}

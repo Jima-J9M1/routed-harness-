@@ -1,0 +1,102 @@
+Updated 0 paths from c83c86b
+============================= test session starts ==============================
+collecting ... collected 29 items
+
+tests/test_lazy_commands.py::test_command_spec_basic_function PASSED     [  3%]
+tests/test_lazy_commands.py::test_command_spec_invalid_format PASSED     [  6%]
+tests/test_lazy_commands.py::test_command_spec_module_not_found PASSED   [ 10%]
+tests/test_lazy_commands.py::test_command_spec_attribute_not_found PASSED [ 13%]
+tests/test_lazy_commands.py::test_command_spec_caching PASSED            [ 17%]
+tests/test_lazy_commands.py::test_lazy_command_registration PASSED       [ 20%]
+tests/test_lazy_commands.py::test_lazy_command_execution PASSED          [ 24%]
+tests/test_lazy_commands.py::test_lazy_command_name_transform PASSED     [ 27%]
+tests/test_lazy_commands.py::test_lazy_command_with_alias PASSED         [ 31%]
+tests/test_lazy_commands.py::test_lazy_command_collision PASSED          [ 34%]
+tests/test_lazy_commands.py::test_lazy_command_help PASSED               [ 37%]
+tests/test_lazy_commands.py::test_lazy_and_immediate_commands_mixed PASSED [ 41%]
+tests/test_lazy_commands.py::test_lazy_command_not_resolved_until_accessed PASSED [ 44%]
+tests/test_lazy_commands.py::test_lazy_command_app_kwargs PASSED         [ 48%]
+tests/test_lazy_commands.py::test_lazy_command_parse_commands PASSED     [ 51%]
+tests/test_lazy_commands.py::test_lazy_command_iteration PASSED          [ 55%]
+tests/test_lazy_commands.py::test_lazy_command_contains PASSED           [ 58%]
+tests/test_lazy_commands.py::test_lazy_command_resolves_to_app_instance PASSED [ 62%]
+tests/test_lazy_commands.py::test_lazy_subcommands PASSED                [ 65%]
+tests/test_lazy_commands.py::test_lazy_command_custom_name_in_help PASSED [ 68%]
+tests/test_lazy_commands.py::test_lazy_function_inherits_parent_help_flags PASSED [ 72%]
+tests/test_lazy_commands.py::test_lazy_function_inherits_parent_version_flags PASSED [ 75%]
+tests/test_lazy_commands.py::test_lazy_function_inherits_parent_groups PASSED [ 79%]
+tests/test_lazy_commands.py::test_lazy_app_inherits_parent_groups_when_unset PASSED [ 82%]
+tests/test_lazy_commands.py::test_lazy_app_doesnt_override_existing_groups PASSED [ 86%]
+tests/test_lazy_commands.py::test_lazy_app_rejects_kwargs PASSED         [ 89%]
+tests/test_lazy_commands.py::test_lazy_app_name_must_match PASSED        [ 93%]
+tests/test_lazy_commands.py::test_lazy_app_name_match_allows_resolution PASSED [ 96%]
+tests/test_lazy_commands.py::test_lazy_subapp_help_excludes_help_version_flags FAILED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert '--help' not in 'Usage: App greet NAME\n\nGreet a person by name.\n\n╭─ Commands ─────────────────────────────────────────────────────────╮\n│ --help -h  Display this message and exit.                          │\n│ --version  Display application version.                            │\n╰────────────────────────────────────────────────────────────────────╯\n╭─ Parameters ───────────────────────────────────────────────────────╮\n│ *  NAME --name  [required]                                         │\n╰────────────────────────────────────────────────────────────────────╯\n'
+      
+      '--help' is contained here:
+        Usage: App greet NAME
+        
+        Greet a person by name.
+        
+        ╭─ Commands ─────────────────────────────────────────────────────────╮
+      ?   ^
+        │ --help -h  Display this message and exit.                          │
+      ?   ^  ++++++
+        │ --version  Display application version.                            │
+        ╰────────────────────────────────────────────────────────────────────╯
+        ╭─ Parameters ───────────────────────────────────────────────────────╮
+        │ *  NAME --name  [required]                                         │
+        ╰────────────────────────────────────────────────────────────────────╯
+/testbed/tests/test_lazy_commands.py:626: AssertionError: assert '--help' not in 'Usage: App greet NAME\n\nGreet a person by name.\n\n╭─ Commands ─────────────────────────────────────────────────────────╮\n│ --help -h  Display this message and exit.                          │\n│ --version  Display application version.                            │\n╰────────────────────────────────────────────────────────────────────╯\n╭─ Parameters ───────────────────────────────────────────────────────╮\n│ *  NAME --name  [required]                                         │\n╰────────────────────────────────────────────────────────────────────╯\n'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_lazy_commands.py::test_command_spec_basic_function
+PASSED tests/test_lazy_commands.py::test_command_spec_invalid_format
+PASSED tests/test_lazy_commands.py::test_command_spec_module_not_found
+PASSED tests/test_lazy_commands.py::test_command_spec_attribute_not_found
+PASSED tests/test_lazy_commands.py::test_command_spec_caching
+PASSED tests/test_lazy_commands.py::test_lazy_command_registration
+PASSED tests/test_lazy_commands.py::test_lazy_command_execution
+PASSED tests/test_lazy_commands.py::test_lazy_command_name_transform
+PASSED tests/test_lazy_commands.py::test_lazy_command_with_alias
+PASSED tests/test_lazy_commands.py::test_lazy_command_collision
+PASSED tests/test_lazy_commands.py::test_lazy_command_help
+PASSED tests/test_lazy_commands.py::test_lazy_and_immediate_commands_mixed
+PASSED tests/test_lazy_commands.py::test_lazy_command_not_resolved_until_accessed
+PASSED tests/test_lazy_commands.py::test_lazy_command_app_kwargs
+PASSED tests/test_lazy_commands.py::test_lazy_command_parse_commands
+PASSED tests/test_lazy_commands.py::test_lazy_command_iteration
+PASSED tests/test_lazy_commands.py::test_lazy_command_contains
+PASSED tests/test_lazy_commands.py::test_lazy_command_resolves_to_app_instance
+PASSED tests/test_lazy_commands.py::test_lazy_subcommands
+PASSED tests/test_lazy_commands.py::test_lazy_command_custom_name_in_help
+PASSED tests/test_lazy_commands.py::test_lazy_function_inherits_parent_help_flags
+PASSED tests/test_lazy_commands.py::test_lazy_function_inherits_parent_version_flags
+PASSED tests/test_lazy_commands.py::test_lazy_function_inherits_parent_groups
+PASSED tests/test_lazy_commands.py::test_lazy_app_inherits_parent_groups_when_unset
+PASSED tests/test_lazy_commands.py::test_lazy_app_doesnt_override_existing_groups
+PASSED tests/test_lazy_commands.py::test_lazy_app_rejects_kwargs
+PASSED tests/test_lazy_commands.py::test_lazy_app_name_must_match
+PASSED tests/test_lazy_commands.py::test_lazy_app_name_match_allows_resolution
+FAILED tests/test_lazy_commands.py::test_lazy_subapp_help_excludes_help_version_flags - AssertionError: assert '--help' not in 'Usage: App greet NAME\n\nGreet a person by name.\n\n╭─ Commands ─────────────────────────────────────────────────────────╮\n│ --help -h  Display this message and exit.                          │\n│ --version  Display application version.                            │\n╰────────────────────────────────────────────────────────────────────╯\n╭─ Parameters ───────────────────────────────────────────────────────╮\n│ *  NAME --name  [required]                                         │\n╰────────────────────────────────────────────────────────────────────╯\n'
+  
+  '--help' is contained here:
+    Usage: App greet NAME
+    
+    Greet a person by name.
+    
+    ╭─ Commands ─────────────────────────────────────────────────────────╮
+  ?   ^
+    │ --help -h  Display this message and exit.                          │
+  ?   ^  ++++++
+    │ --version  Display application version.                            │
+    ╰────────────────────────────────────────────────────────────────────╯
+    ╭─ Parameters ───────────────────────────────────────────────────────╮
+    │ *  NAME --name  [required]                                         │
+    ╰────────────────────────────────────────────────────────────────────╯
+========================= 1 failed, 28 passed in 0.16s =========================
+Updated 1 path from c83c86b
+SWE-rebench results:
+FAILED

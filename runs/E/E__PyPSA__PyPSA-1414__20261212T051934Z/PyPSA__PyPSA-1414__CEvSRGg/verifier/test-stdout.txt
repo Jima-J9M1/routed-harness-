@@ -1,0 +1,183 @@
+Updated 0 paths from 30a56396
+============================= test session starts ==============================
+collecting ... collected 11 items
+
+test/test_bugs.py::test_1144 PASSED                                      [  9%]
+test/test_bugs.py::test_890 FAILED                                       [ 18%]
+test/test_bugs.py::test_331 PASSED                                       [ 27%]
+test/test_bugs.py::test_nomansland_bus PASSED                            [ 36%]
+test/test_bugs.py::test_515 PASSED                                       [ 45%]
+test/test_bugs.py::test_779 PASSED                                       [ 54%]
+test/test_bugs.py::test_multiport_assignment_defaults_single_add PASSED  [ 63%]
+test/test_bugs.py::test_multiport_assignment_defaults_multiple_add PASSED [ 72%]
+test/test_bugs.py::test_1268 SKIPPED (openpyxl not installed)            [ 81%]
+test/test_bugs.py::test_1319 PASSED                                      [ 90%]
+test/test_bugs.py::test_1411 PASSED                                      [100%]
+
+=================================== FAILURES ===================================
+E   ModuleNotFoundError: Optional dependency 'sklearn' not found.Install via 'conda install -c conda-forge scikit-learn' or 'pip install scikit-learn'
+/testbed/pypsa/clustering/spatial.py:693: ModuleNotFoundError: Optional dependency 'sklearn' not found.Install via 'conda install -c conda-forge scikit-learn' or 'pip install scikit-learn'
+==================================== PASSES ====================================
+___________________________________ test_331 ___________________________________
+----------------------------- Captured stdout call -----------------------------
+Running HiGHS 1.14.0 (git hash: 7df0786): Copyright (c) 2026 under MIT licence terms
+LP linopy-problem-1mow4o0k has 3 rows; 1 col; 3 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 1e+01]
+  Bound   [0e+00, 0e+00]
+  RHS     [1e+01, 2e+01]
+Presolving model
+0 rows, 0 cols, 0 nonzeros 0s
+0 rows, 0 cols, 0 nonzeros 0s
+Presolve reductions: rows 0(-3); columns 0(-1); nonzeros 0(-3) - Reduced to empty
+Performed postsolve
+Solving the original LP from the solution after postsolve
+
+Model name          : linopy-problem-1mow4o0k
+Model status        : Optimal
+Objective value     :  1.0000000000e+02
+P-D objective error :  0.0000000000e+00
+HiGHS run time      :          0.02
+Running HiGHS 1.14.0 (git hash: 7df0786): Copyright (c) 2026 under MIT licence terms
+LP linopy-problem-b8ixfvwy has 5 rows; 2 cols; 6 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [5e+00, 1e+01]
+  Bound   [0e+00, 0e+00]
+  RHS     [5e+00, 2e+01]
+Presolving model
+0 rows, 0 cols, 0 nonzeros 0s
+0 rows, 0 cols, 0 nonzeros 0s
+Presolve reductions: rows 0(-5); columns 0(-2); nonzeros 0(-6) - Reduced to empty
+Performed postsolve
+Solving the original LP from the solution after postsolve
+
+Model name          : linopy-problem-b8ixfvwy
+Model status        : Optimal
+Objective value     :  7.5000000000e+01
+P-D objective error :  0.0000000000e+00
+HiGHS run time      :          0.00
+------------------------------ Captured log call -------------------------------
+WARNING  pypsa.consistency:consistency.py:45 The following buses have carriers which are not defined:
+Index(['bus'], dtype='str', name='name')
+WARNING  pypsa.consistency:consistency.py:45 The following buses have carriers which are not defined:
+Index(['bus'], dtype='str', name='name')
+WARNING  pypsa.consistency:consistency.py:45 The following sub_networks have carriers which are not defined:
+Index(['0'], dtype='str', name='name')
+_____________________________ test_nomansland_bus ______________________________
+----------------------------- Captured stdout call -----------------------------
+Running HiGHS 1.14.0 (git hash: 7df0786): Copyright (c) 2026 under MIT licence terms
+LP linopy-problem-ccbd7vzd has 3 rows; 1 col; 3 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 1e+01]
+  Bound   [0e+00, 0e+00]
+  RHS     [1e+01, 2e+01]
+Presolving model
+0 rows, 0 cols, 0 nonzeros 0s
+0 rows, 0 cols, 0 nonzeros 0s
+Presolve reductions: rows 0(-3); columns 0(-1); nonzeros 0(-3) - Reduced to empty
+Performed postsolve
+Solving the original LP from the solution after postsolve
+
+Model name          : linopy-problem-ccbd7vzd
+Model status        : Optimal
+Objective value     :  1.0000000000e+02
+P-D objective error :  0.0000000000e+00
+HiGHS run time      :          0.00
+------------------------------ Captured log call -------------------------------
+WARNING  pypsa.consistency:consistency.py:45 The following buses have carriers which are not defined:
+Index(['bus'], dtype='str', name='name')
+WARNING  pypsa.consistency:consistency.py:45 The following buses have carriers which are not defined:
+Index(['bus', 'extrabus'], dtype='str', name='name')
+WARNING  pypsa.consistency:consistency.py:45 The following buses have no attached components, which can break the lopf: {'extrabus'}
+WARNING  pypsa.consistency:consistency.py:45 The following buses have carriers which are not defined:
+Index(['bus', 'extrabus'], dtype='str', name='name')
+WARNING  pypsa.consistency:consistency.py:45 The following buses have no attached components, which can break the lopf: {'extrabus'}
+___________________________________ test_515 ___________________________________
+----------------------------- Captured stdout call -----------------------------
+Running HiGHS 1.14.0 (git hash: 7df0786): Copyright (c) 2026 under MIT licence terms
+LP linopy-problem-h_169xdg has 6 rows; 2 cols; 6 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 1e+01]
+  Bound   [0e+00, 0e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+0 rows, 0 cols, 0 nonzeros 0s
+0 rows, 0 cols, 0 nonzeros 0s
+Presolve reductions: rows 0(-6); columns 0(-2); nonzeros 0(-6) - Reduced to empty
+Performed postsolve
+Solving the original LP from the solution after postsolve
+
+Model name          : linopy-problem-h_169xdg
+Model status        : Optimal
+Objective value     :  1.0000000000e+01
+P-D objective error :  0.0000000000e+00
+HiGHS run time      :          0.00
+------------------------------ Captured log call -------------------------------
+WARNING  pypsa.consistency:consistency.py:45 The following buses have carriers which are not defined:
+Index(['bus'], dtype='str', name='name')
+___________________________________ test_779 ___________________________________
+------------------------------ Captured log call -------------------------------
+WARNING  pypsa.networks:networks.py:677 The network has not been optimized yet and no model is stored.
+WARNING  pypsa.networks:networks.py:713 The network has not been optimized yet and no objective value is stored.
+WARNING  pypsa.networks:networks.py:744 The network has not been optimized yet and no objective constant is stored.
+WARNING  pypsa.networks:networks.py:677 The network has not been optimized yet and no model is stored.
+WARNING  pypsa.networks:networks.py:713 The network has not been optimized yet and no objective value is stored.
+WARNING  pypsa.networks:networks.py:744 The network has not been optimized yet and no objective constant is stored.
+__________________________________ test_1319 ___________________________________
+----------------------------- Captured stdout call -----------------------------
+Running HiGHS 1.14.0 (git hash: 7df0786): Copyright (c) 2026 under MIT licence terms
+LP linopy-problem-4acam5cv has 468 rows; 188 cols; 1007 nonzeros
+Coefficient ranges:
+  Matrix  [1e-02, 1e+00]
+  Cost    [9e-03, 3e+03]
+  Bound   [2e+07, 2e+07]
+  RHS     [9e-01, 1e+03]
+WARNING: Problem has some excessively large column bounds
+WARNING:    Consider scaling the    bounds by 1e-2, or setting the user_bound_scale option to -5
+Presolving model
+391 rows, 187 cols, 930 nonzeros 0s
+305 rows, 101 cols, 1042 nonzeros 0s
+Dependent equations search running on 22 equations with time limit of 1000.00s
+Dependent equations search removed 0 rows and 0 nonzeros in 0.00s (limit = 1000.00s)
+303 rows, 99 cols, 1058 nonzeros 0s
+Presolve reductions: rows 303(-165); columns 99(-89); nonzeros 1058(+51) 
+Solving the presolved LP
+Using dual simplex solver
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -2.1204510016e+07 Pr: 102(98953); Du: 0(4.73182e-11) 0.0s
+        126    -3.4742560405e+06 Pr: 0(0) 0.0s
+
+Performed postsolve
+Solving the original LP from the solution after postsolve
+
+Model name          : linopy-problem-4acam5cv
+Model status        : Optimal
+Simplex   iterations: 126
+Objective value     : -3.4742560405e+06
+P-D objective error :  1.3403192363e-16
+HiGHS run time      :          0.02
+------------------------------ Captured log call -------------------------------
+WARNING  pypsa.consistency:consistency.py:45 The following lines have zero x, which could break the linear load flow:
+Index(['2', '3', '4'], dtype='str', name='name')
+WARNING  pypsa.consistency:consistency.py:45 The following lines have zero r, which could break the linear load flow:
+Index(['0', '1', '5', '6'], dtype='str', name='name')
+=========================== short test summary info ============================
+PASSED test/test_bugs.py::test_1144
+PASSED test/test_bugs.py::test_331
+PASSED test/test_bugs.py::test_nomansland_bus
+PASSED test/test_bugs.py::test_515
+PASSED test/test_bugs.py::test_779
+PASSED test/test_bugs.py::test_multiport_assignment_defaults_single_add
+PASSED test/test_bugs.py::test_multiport_assignment_defaults_multiple_add
+PASSED test/test_bugs.py::test_1319
+PASSED test/test_bugs.py::test_1411
+SKIPPED [1] test/test_bugs.py:158: openpyxl not installed
+FAILED test/test_bugs.py::test_890 - ModuleNotFoundError: Optional dependency...
+==================== 1 failed, 9 passed, 1 skipped in 4.32s ====================
+Updated 1 path from 30a56396
+SWE-rebench results:
+PASSED

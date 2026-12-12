@@ -1,0 +1,18 @@
+{
+  "fail_to_pass": {
+    "test/test_bugs.py::test_1411": "PASSED"
+  },
+  "pass_to_pass": {
+    "test/test_bugs.py::test_1144": "PASSED",
+    "test/test_bugs.py::test_331": "PASSED",
+    "test/test_bugs.py::test_nomansland_bus": "PASSED",
+    "test/test_bugs.py::test_515": "PASSED",
+    "test/test_bugs.py::test_779": "PASSED",
+    "test/test_bugs.py::test_multiport_assignment_defaults_single_add": "PASSED",
+    "test/test_bugs.py::test_multiport_assignment_defaults_multiple_add": "PASSED",
+    "test/test_bugs.py::test_1319": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

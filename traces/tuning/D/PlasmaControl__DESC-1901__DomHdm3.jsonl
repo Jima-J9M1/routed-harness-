@@ -1,0 +1,1 @@
+{"ev": "outcome", "config": "D", "task": "PlasmaControl__DESC-1901", "trial": "PlasmaControl__DESC-1901__DomHdm3", "job": "D__PlasmaControl__DESC-1901__20261211T211052Z", "reward": null, "exception": "CancelledError", "run_dir": "runs/D/D__PlasmaControl__DESC-1901__20261211T211052Z/PlasmaControl__DESC-1901__DomHdm3"}

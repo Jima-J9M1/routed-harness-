@@ -1,0 +1,77 @@
+Updated 1 path from 8d19e03e58
+============================= test session starts ==============================
+collecting ... collected 26 items
+
+sympy/printing/tests/test_rust.py::test_Integer PASSED                   [  3%]
+sympy/printing/tests/test_rust.py::test_Relational PASSED                [  7%]
+sympy/printing/tests/test_rust.py::test_Rational PASSED                  [ 11%]
+sympy/printing/tests/test_rust.py::test_basic_ops PASSED                 [ 15%]
+sympy/printing/tests/test_rust.py::test_printmethod PASSED               [ 19%]
+sympy/printing/tests/test_rust.py::test_Functions PASSED                 [ 23%]
+sympy/printing/tests/test_rust.py::test_Pow PASSED                       [ 26%]
+sympy/printing/tests/test_rust.py::test_constants PASSED                 [ 30%]
+sympy/printing/tests/test_rust.py::test_constants_other PASSED           [ 34%]
+sympy/printing/tests/test_rust.py::test_boolean PASSED                   [ 38%]
+sympy/printing/tests/test_rust.py::test_Piecewise PASSED                 [ 42%]
+sympy/printing/tests/test_rust.py::test_dereference_printing PASSED      [ 46%]
+sympy/printing/tests/test_rust.py::test_sign PASSED                      [ 50%]
+sympy/printing/tests/test_rust.py::test_reserved_words PASSED            [ 53%]
+sympy/printing/tests/test_rust.py::test_ITE PASSED                       [ 57%]
+sympy/printing/tests/test_rust.py::test_Indexed PASSED                   [ 61%]
+sympy/printing/tests/test_rust.py::test_dummy_loops PASSED               [ 65%]
+sympy/printing/tests/test_rust.py::test_loops PASSED                     [ 69%]
+sympy/printing/tests/test_rust.py::test_loops_multiple_contractions PASSED [ 73%]
+sympy/printing/tests/test_rust.py::test_loops_addfactor PASSED           [ 76%]
+sympy/printing/tests/test_rust.py::test_settings PASSED                  [ 80%]
+sympy/printing/tests/test_rust.py::test_inline_function PASSED           [ 84%]
+sympy/printing/tests/test_rust.py::test_user_functions PASSED            [ 88%]
+sympy/printing/tests/test_rust.py::test_matrix PASSED                    [ 92%]
+sympy/printing/tests/test_rust.py::test_sparse_matrix PASSED             [ 96%]
+sympy/printing/tests/test_rust.py::test_parenthesize_typecast FAILED     [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: assert '(1_f64/3.0)*...ulus.powi(-2)' == '(1_f64/3.0)*...ulus.powi(-2)'
+      
+      - (1_f64/3.0)*(0.5 + (2.0*(-y + 1.44269504088896*x.ln()).ceil() + 8.0).exp2())*modulus.powi(-2)
+      ?             -                                                             -
+      + (1_f64/3.0)*0.5 + (2.0*(-y + 1.44269504088896*x.ln()).ceil() + 8.0).exp2()*modulus.powi(-2)
+/testbed/sympy/printing/tests/test_rust.py:368: AssertionError: assert '(1_f64/3.0)*...ulus.powi(-2)' == '(1_f64/3.0)*...ulus.powi(-2)'
+=============================== warnings summary ===============================
+sympy/printing/tests/test_rust.py::test_parenthesize_typecast
+  /opt/conda/envs/testbed/lib/python3.12/site-packages/mpmath/libmp/libelefun.py:741: DeprecationWarning: mpf_log is deprecated, use mpf_ln
+    warnings.warn("mpf_log is deprecated, use mpf_ln",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+                                DO *NOT* COMMIT!                                
+=========================== short test summary info ============================
+PASSED sympy/printing/tests/test_rust.py::test_Integer
+PASSED sympy/printing/tests/test_rust.py::test_Relational
+PASSED sympy/printing/tests/test_rust.py::test_Rational
+PASSED sympy/printing/tests/test_rust.py::test_basic_ops
+PASSED sympy/printing/tests/test_rust.py::test_printmethod
+PASSED sympy/printing/tests/test_rust.py::test_Functions
+PASSED sympy/printing/tests/test_rust.py::test_Pow
+PASSED sympy/printing/tests/test_rust.py::test_constants
+PASSED sympy/printing/tests/test_rust.py::test_constants_other
+PASSED sympy/printing/tests/test_rust.py::test_boolean
+PASSED sympy/printing/tests/test_rust.py::test_Piecewise
+PASSED sympy/printing/tests/test_rust.py::test_dereference_printing
+PASSED sympy/printing/tests/test_rust.py::test_sign
+PASSED sympy/printing/tests/test_rust.py::test_reserved_words
+PASSED sympy/printing/tests/test_rust.py::test_ITE
+PASSED sympy/printing/tests/test_rust.py::test_Indexed
+PASSED sympy/printing/tests/test_rust.py::test_dummy_loops
+PASSED sympy/printing/tests/test_rust.py::test_loops
+PASSED sympy/printing/tests/test_rust.py::test_loops_multiple_contractions
+PASSED sympy/printing/tests/test_rust.py::test_loops_addfactor
+PASSED sympy/printing/tests/test_rust.py::test_settings
+PASSED sympy/printing/tests/test_rust.py::test_inline_function
+PASSED sympy/printing/tests/test_rust.py::test_user_functions
+PASSED sympy/printing/tests/test_rust.py::test_matrix
+PASSED sympy/printing/tests/test_rust.py::test_sparse_matrix
+FAILED sympy/printing/tests/test_rust.py::test_parenthesize_typecast - Assert...
+=================== 1 failed, 25 passed, 1 warning in 0.34s ====================
+Updated 1 path from 8d19e03e58
+SWE-rebench results:
+FAILED

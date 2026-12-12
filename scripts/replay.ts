@@ -1,6 +1,7 @@
 // Replay a trace: rebuild the State each decision saw, run the router again, and check it decides the same.
 //   ROUTER_MODELS=configs/models-nvidia.yaml node scripts/replay.ts <decisions.jsonl> [--engine rules|engine2] [--verbose]
 // The engine is read from the trace's session_start line unless --engine is given.
+// --strip "<text>" removes that text from the ticket first (counterfactual: would the decisions change without it?).
 // Exit code 0 = every decision reproduced; 1 = at least one mismatch (printed).
 import { readFileSync } from "node:fs";
 import type { State } from "../plugin/src/types.ts";
@@ -16,7 +17,10 @@ const verbose = process.argv.includes("--verbose");
 
 const lines = readFileSync(file, "utf8").trim().split("\n").map((l) => JSON.parse(l));
 const start = lines.find((l) => l.ev === "session_start") ?? {};
-const ticket = lines.find((l) => l.ev === "ticket")?.ticket ?? "";
+const strip = arg("--strip");
+const rawTicket: string = lines.find((l) => l.ev === "ticket")?.ticket ?? "";
+const ticket = strip ? rawTicket.split(strip).join("").trimEnd() : rawTicket;
+if (strip && ticket === rawTicket.trimEnd()) console.log(`note: --strip text not found in the ticket`);
 const engineName = arg("--engine") ?? start.engine ?? "rules";
 const engine = engineName === "engine2" ? engine2 : rulesEngine;
 const router = start.router === "naive" ? makeNaive(engine) : makeOptimized(engine);
@@ -38,5 +42,5 @@ for (const d of lines.filter((l) => l.ev === "decision")) {
   if (!ok || verbose)
     console.log(`${ok ? "same" : "DIFF"} call ${d.call}: logged ${logged.action} ${logged.model} (${logged.rule}) | replay ${again.action} ${again.model} (${again.rule})`);
 }
-console.log(`replayed ${checked} decisions with ${router.name}/${engine.name}: ${same} same, ${checked - same} different, ${skipped} skipped`);
+console.log(`replayed ${checked} decisions with ${router.name}/${engine.name}${strip ? " (ticket stripped)" : ""}: ${same} same, ${checked - same} different, ${skipped} skipped`);
 process.exit(checked === same ? 0 : 1);

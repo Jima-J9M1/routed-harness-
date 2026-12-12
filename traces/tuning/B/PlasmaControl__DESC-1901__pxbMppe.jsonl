@@ -1,0 +1,1 @@
+{"ev": "outcome", "config": "B", "task": "PlasmaControl__DESC-1901", "trial": "PlasmaControl__DESC-1901__pxbMppe", "job": "B__PlasmaControl__DESC-1901__20261211T205717Z", "reward": null, "exception": "RuntimeError", "run_dir": "runs/B/B__PlasmaControl__DESC-1901__20261211T205717Z/PlasmaControl__DESC-1901__pxbMppe"}

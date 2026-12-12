@@ -1,0 +1,1075 @@
+Updated 1 path from be14890
+============================= test session starts ==============================
+collecting ... collected 421 items
+
+tests/test_azure.py::FakeBlobClientTest::test_delete_blob PASSED         [  0%]
+tests/test_azure.py::FakeBlobClientTest::test_upload_blob PASSED         [  0%]
+tests/test_azure.py::FakeContainerClientTest::test_delete_blob PASSED    [  0%]
+tests/test_azure.py::FakeContainerClientTest::test_delete_blobs PASSED   [  0%]
+tests/test_azure.py::FakeContainerClientTest::test_delete_container PASSED [  1%]
+tests/test_azure.py::FakeContainerClientTest::test_list_blobs PASSED     [  1%]
+tests/test_azure.py::FakeContainerClientTest::test_nonexistent_blob PASSED [  1%]
+tests/test_azure.py::FakeContainerClientTest::test_upload_blob PASSED    [  1%]
+tests/test_azure.py::FakeBlobServiceClientTest::test_create_container PASSED [  2%]
+tests/test_azure.py::FakeBlobServiceClientTest::test_delete_container PASSED [  2%]
+tests/test_azure.py::FakeBlobServiceClientTest::test_duplicate_container PASSED [  2%]
+tests/test_azure.py::FakeBlobServiceClientTest::test_get_blob_client PASSED [  2%]
+tests/test_azure.py::FakeBlobServiceClientTest::test_nonexistent_container PASSED [  3%]
+tests/test_azure.py::ReaderTest::test_detect_eof PASSED                  [  3%]
+tests/test_azure.py::ReaderTest::test_iter PASSED                        [  3%]
+tests/test_azure.py::ReaderTest::test_iter_context_manager PASSED        [  3%]
+tests/test_azure.py::ReaderTest::test_nonexisting_container PASSED       [  4%]
+tests/test_azure.py::ReaderTest::test_read PASSED                        [  4%]
+tests/test_azure.py::ReaderTest::test_read0_does_not_return_data PASSED  [  4%]
+tests/test_azure.py::ReaderTest::test_read_blob_client PASSED            [  4%]
+tests/test_azure.py::ReaderTest::test_read_container_client PASSED       [  4%]
+tests/test_azure.py::ReaderTest::test_read_gzip PASSED                   [  5%]
+tests/test_azure.py::ReaderTest::test_read_max_concurrency PASSED        [  5%]
+tests/test_azure.py::ReaderTest::test_read_past_end PASSED               [  5%]
+tests/test_azure.py::ReaderTest::test_readline PASSED                    [  5%]
+tests/test_azure.py::ReaderTest::test_readline_tiny_buffer PASSED        [  6%]
+tests/test_azure.py::ReaderTest::test_seek_beginning PASSED              [  6%]
+tests/test_azure.py::ReaderTest::test_seek_current PASSED                [  6%]
+tests/test_azure.py::ReaderTest::test_seek_end PASSED                    [  6%]
+tests/test_azure.py::ReaderTest::test_seek_start PASSED                  [  7%]
+tests/test_azure.py::WriterTest::test_abort_upload PASSED                [  7%]
+tests/test_azure.py::WriterTest::test_abort_upload_compressed PASSED     [  7%]
+tests/test_azure.py::WriterTest::test_abort_upload_text_mode PASSED      [  7%]
+tests/test_azure.py::WriterTest::test_binary_iterator PASSED             [  8%]
+tests/test_azure.py::WriterTest::test_buffered_writer_wrapper_works PASSED [  8%]
+tests/test_azure.py::WriterTest::test_double_close PASSED                [  8%]
+tests/test_azure.py::WriterTest::test_flush_close PASSED                 [  8%]
+tests/test_azure.py::WriterTest::test_gzip PASSED                        [  9%]
+tests/test_azure.py::WriterTest::test_incorrect_input PASSED             [  9%]
+tests/test_azure.py::WriterTest::test_nonexisting_container PASSED       [  9%]
+tests/test_azure.py::WriterTest::test_write_01 PASSED                    [  9%]
+tests/test_azure.py::WriterTest::test_write_02 PASSED                    [  9%]
+tests/test_azure.py::WriterTest::test_write_03 PASSED                    [ 10%]
+tests/test_azure.py::WriterTest::test_write_03a PASSED                   [ 10%]
+tests/test_azure.py::WriterTest::test_write_04 PASSED                    [ 10%]
+tests/test_azure.py::WriterTest::test_write_blob_client PASSED           [ 10%]
+tests/test_azure.py::WriterTest::test_write_container_client PASSED      [ 11%]
+tests/test_bytebuffer.py::ByteBufferTest::test_empty PASSED              [ 11%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_from_iterable PASSED [ 11%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_from_list PASSED     [ 11%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_from_reader PASSED   [ 12%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_iterable_exhaustion PASSED [ 12%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_multiple PASSED      [ 12%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_reader_exhaustion PASSED [ 12%]
+tests/test_bytebuffer.py::ByteBufferTest::test_fill_size PASSED          [ 13%]
+tests/test_bytebuffer.py::ByteBufferTest::test_len PASSED                [ 13%]
+tests/test_bytebuffer.py::ByteBufferTest::test_peek PASSED               [ 13%]
+tests/test_bytebuffer.py::ByteBufferTest::test_read PASSED               [ 13%]
+tests/test_bytebuffer.py::ByteBufferTest::test_read_size PASSED          [ 14%]
+tests/test_bytebuffer.py::ByteBufferTest::test_readline PASSED           [ 14%]
+tests/test_bytebuffer.py::ByteBufferTest::test_readline_middle PASSED    [ 14%]
+tests/test_bytebuffer.py::ByteBufferTest::test_readline_terminator PASSED [ 14%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj0-disable-None] PASSED [ 14%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj1-disable-] PASSED [ 15%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj2-infer_from_extension-file.txt] PASSED [ 15%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj3-infer_from_extension-file.TXT] PASSED [ 15%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj4-.unknown-] PASSED [ 15%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj5-infer_from_extension-file.gz] PASSED [ 16%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj6-infer_from_extension-file.GZ] PASSED [ 16%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj7-infer_from_extension-] PASSED [ 16%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj8-.gz-file.gz] PASSED [ 16%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj9-infer_from_extension-file.zst] PASSED [ 17%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj10-infer_from_extension-file.ZST] PASSED [ 17%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj11-infer_from_extension-] PASSED [ 17%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj12-.zst-file.zst] PASSED [ 17%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj13-infer_from_extension-file.xz] PASSED [ 18%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj14-infer_from_extension-file.XZ] PASSED [ 18%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj15-infer_from_extension-] PASSED [ 18%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj16-.xz-file.xz] PASSED [ 18%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj17-infer_from_extension-file.bz2] PASSED [ 19%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj18-infer_from_extension-file.BZ2] PASSED [ 19%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj19-infer_from_extension-] PASSED [ 19%]
+tests/test_compression.py::test_compression_wrapper_read[fileobj20-.bz2-file.bz2] PASSED [ 19%]
+tests/test_gcs.py::FakeBucketTest::test_blob_alternate_constuctor PASSED [ 19%]
+tests/test_gcs.py::FakeBucketTest::test_blob_registers_with_bucket PASSED [ 20%]
+tests/test_gcs.py::FakeBucketTest::test_delete PASSED                    [ 20%]
+tests/test_gcs.py::FakeBucketTest::test_get_multiple_blobs PASSED        [ 20%]
+tests/test_gcs.py::FakeBucketTest::test_get_nonexistent_blob PASSED      [ 20%]
+tests/test_gcs.py::FakeBucketTest::test_list_blobs PASSED                [ 21%]
+tests/test_gcs.py::FakeClientTest::test_bucket PASSED                    [ 21%]
+tests/test_gcs.py::FakeClientTest::test_create_bucket PASSED             [ 21%]
+tests/test_gcs.py::FakeClientTest::test_duplicate_bucket PASSED          [ 21%]
+tests/test_gcs.py::FakeClientTest::test_nonexistent_bucket PASSED        [ 22%]
+tests/test_gcs.py::OpenTest::test_read_never_returns_none PASSED         [ 22%]
+tests/test_gcs.py::OpenTest::test_round_trip PASSED                      [ 22%]
+tests/test_gcs.py::WriterTest::test_default_open_kwargs PASSED           [ 22%]
+tests/test_gcs.py::WriterTest::test_get_blob_kwargs_passthrough PASSED   [ 23%]
+tests/test_gcs.py::WriterTest::test_non_existing_bucket PASSED           [ 23%]
+tests/test_gcs.py::WriterTest::test_open_kwargs_passthrough PASSED       [ 23%]
+tests/test_gcs.py::WriterTest::test_property_passthrough PASSED          [ 23%]
+tests/test_hdfs.py::test_sanity_read_bytes PASSED                        [ 23%]
+tests/test_hdfs.py::test_sanity_read_text PASSED                         [ 24%]
+tests/test_hdfs.py::test_read[schema0] PASSED                            [ 24%]
+tests/test_hdfs.py::test_read[schema1] PASSED                            [ 24%]
+tests/test_hdfs.py::test_read_75[schema0] PASSED                         [ 24%]
+tests/test_hdfs.py::test_read_75[schema1] PASSED                         [ 25%]
+tests/test_hdfs.py::test_unzip[schema0] PASSED                           [ 25%]
+tests/test_hdfs.py::test_unzip[schema1] PASSED                           [ 25%]
+tests/test_hdfs.py::test_context_manager[schema0] PASSED                 [ 25%]
+tests/test_hdfs.py::test_context_manager[schema1] PASSED                 [ 26%]
+tests/test_hdfs.py::test_write[schema0] PASSED                           [ 26%]
+tests/test_hdfs.py::test_write[schema1] PASSED                           [ 26%]
+tests/test_hdfs.py::test_write_zip[schema0] PASSED                       [ 26%]
+tests/test_hdfs.py::test_write_zip[schema1] PASSED                       [ 27%]
+tests/test_http.py::HttpTest::test_headers PASSED                        [ 27%]
+tests/test_http.py::HttpTest::test_headers_are_as_assigned PASSED        [ 27%]
+tests/test_http.py::HttpTest::test_https_seek_forward PASSED             [ 27%]
+tests/test_http.py::HttpTest::test_https_seek_reverse PASSED             [ 28%]
+tests/test_http.py::HttpTest::test_https_seek_start PASSED               [ 28%]
+tests/test_http.py::HttpTest::test_read_all PASSED                       [ 28%]
+tests/test_http.py::HttpTest::test_seek_from_current PASSED              [ 28%]
+tests/test_http.py::HttpTest::test_seek_from_end PASSED                  [ 28%]
+tests/test_http.py::HttpTest::test_seek_from_start PASSED                [ 29%]
+tests/test_http.py::HttpTest::test_session_attribute PASSED              [ 29%]
+tests/test_http.py::HttpTest::test_timeout_attribute PASSED              [ 29%]
+tests/test_http.py::test_seek_implicitly_enabled PASSED                  [ 29%]
+tests/test_http.py::test_seek_implicitly_disabled PASSED                 [ 30%]
+tests/test_package.py::PackageTests::test_aws_raises_helpful_error_with_missing_deps SKIPPED [ 30%]
+tests/test_package.py::PackageTests::test_azure_raises_helpful_error_with_missing_deps SKIPPED [ 30%]
+tests/test_package.py::PackageTests::test_gcs_raises_helpful_error_with_missing_deps SKIPPED [ 30%]
+tests/test_s3.py::SeekableRawReaderTest::test_read_from_a_closed_body SKIPPED [ 31%]
+tests/test_s3.py::IncrementalBackoffTest::test_every_read_fails PASSED   [ 31%]
+tests/test_s3.py::IncrementalBackoffTest::test_every_second_read_fails PASSED [ 31%]
+tests/test_s3.py::ReaderTest::test_binary_iterator PASSED                [ 31%]
+tests/test_s3.py::ReaderTest::test_defer_seek PASSED                     [ 32%]
+tests/test_s3.py::ReaderTest::test_detect_eof PASSED                     [ 32%]
+tests/test_s3.py::ReaderTest::test_iter PASSED                           [ 32%]
+tests/test_s3.py::ReaderTest::test_iter_context_manager PASSED           [ 32%]
+tests/test_s3.py::ReaderTest::test_read PASSED                           [ 33%]
+tests/test_s3.py::ReaderTest::test_read0_does_not_return_data PASSED     [ 33%]
+tests/test_s3.py::ReaderTest::test_read_empty_file PASSED                [ 33%]
+tests/test_s3.py::ReaderTest::test_read_empty_file_no_actual_size PASSED [ 33%]
+tests/test_s3.py::ReaderTest::test_read_gzip PASSED                      [ 33%]
+tests/test_s3.py::ReaderTest::test_readline PASSED                       [ 34%]
+tests/test_s3.py::ReaderTest::test_readline_tiny_buffer PASSED           [ 34%]
+tests/test_s3.py::ReaderTest::test_seek_beginning PASSED                 [ 34%]
+tests/test_s3.py::ReaderTest::test_seek_current FAILED                   [ 34%]
+tests/test_s3.py::ReaderTest::test_seek_empty_file_from_end PASSED       [ 35%]
+tests/test_s3.py::ReaderTest::test_seek_end PASSED                       [ 35%]
+tests/test_s3.py::ReaderTest::test_seek_forward_within_buffer FAILED     [ 35%]
+tests/test_s3.py::ReaderTest::test_seek_past_end PASSED                  [ 35%]
+tests/test_s3.py::ReaderTest::test_seek_past_end_from_end PASSED         [ 36%]
+tests/test_s3.py::ReaderTest::test_seek_start PASSED                     [ 36%]
+tests/test_s3.py::ReaderTest::test_text_iterator PASSED                  [ 36%]
+tests/test_s3.py::ReaderTest::test_to_boto3 PASSED                       [ 36%]
+tests/test_s3.py::MultipartWriterTest::test_buffered_writer_wrapper_works PASSED [ 37%]
+tests/test_s3.py::MultipartWriterTest::test_double_close PASSED          [ 37%]
+tests/test_s3.py::MultipartWriterTest::test_flush_close PASSED           [ 37%]
+tests/test_s3.py::MultipartWriterTest::test_gzip PASSED                  [ 37%]
+tests/test_s3.py::MultipartWriterTest::test_nonexisting_bucket PASSED    [ 38%]
+tests/test_s3.py::MultipartWriterTest::test_read_nonexisting_key PASSED  [ 38%]
+tests/test_s3.py::MultipartWriterTest::test_to_boto3 PASSED              [ 38%]
+tests/test_s3.py::MultipartWriterTest::test_write_01 PASSED              [ 38%]
+tests/test_s3.py::MultipartWriterTest::test_write_01a PASSED             [ 38%]
+tests/test_s3.py::MultipartWriterTest::test_write_02 PASSED              [ 39%]
+tests/test_s3.py::MultipartWriterTest::test_write_03 PASSED              [ 39%]
+tests/test_s3.py::MultipartWriterTest::test_write_04 PASSED              [ 39%]
+tests/test_s3.py::MultipartWriterTest::test_write_gz_not_using_context_manager PASSED [ 39%]
+tests/test_s3.py::MultipartWriterTest::test_write_gz_using_context_manager PASSED [ 40%]
+tests/test_s3.py::MultipartWriterTest::test_write_gz_with_error PASSED   [ 40%]
+tests/test_s3.py::MultipartWriterTest::test_write_text_with_error PASSED [ 40%]
+tests/test_s3.py::MultipartWriterTest::test_writebuffer PASSED           [ 40%]
+tests/test_s3.py::SinglepartWriterTest::test_buffered_writer_wrapper_works PASSED [ 41%]
+tests/test_s3.py::SinglepartWriterTest::test_double_close PASSED         [ 41%]
+tests/test_s3.py::SinglepartWriterTest::test_ensure_no_side_effects_on_exception PASSED [ 41%]
+tests/test_s3.py::SinglepartWriterTest::test_flush_close PASSED          [ 41%]
+tests/test_s3.py::SinglepartWriterTest::test_nonexisting_bucket PASSED   [ 42%]
+tests/test_s3.py::SinglepartWriterTest::test_seekable PASSED             [ 42%]
+tests/test_s3.py::SinglepartWriterTest::test_str PASSED                  [ 42%]
+tests/test_s3.py::SinglepartWriterTest::test_truncate PASSED             [ 42%]
+tests/test_s3.py::SinglepartWriterTest::test_write_01 PASSED             [ 42%]
+tests/test_s3.py::SinglepartWriterTest::test_write_01a PASSED            [ 43%]
+tests/test_s3.py::SinglepartWriterTest::test_write_02 PASSED             [ 43%]
+tests/test_s3.py::SinglepartWriterTest::test_write_04 PASSED             [ 43%]
+tests/test_s3.py::SinglepartWriterTest::test_writebuffer PASSED          [ 43%]
+tests/test_s3.py::IterBucketTest::test_accepts_boto3_bucket PASSED       [ 44%]
+tests/test_s3.py::IterBucketTest::test_deprecated_top_level_s3_iter_bucket PASSED [ 44%]
+tests/test_s3.py::IterBucketTest::test_iter_bucket PASSED                [ 44%]
+tests/test_s3.py::IterBucketTest::test_iter_bucket_404 PASSED            [ 44%]
+tests/test_s3.py::IterBucketTest::test_iter_bucket_non_404 PASSED        [ 45%]
+tests/test_s3.py::IterBucketTest::test_list_bucket PASSED                [ 45%]
+tests/test_s3.py::IterBucketTest::test_list_bucket_long PASSED           [ 45%]
+tests/test_s3.py::IterBucketConcurrentFuturesTest::test PASSED           [ 45%]
+tests/test_s3.py::IterBucketMultiprocessingTest::test PASSED             [ 46%]
+tests/test_s3.py::IterBucketSingleProcessTest::test PASSED               [ 46%]
+tests/test_s3.py::IterBucketCredentialsTest::test PASSED                 [ 46%]
+tests/test_s3.py::DownloadKeyTest::test_happy PASSED                     [ 46%]
+tests/test_s3.py::DownloadKeyTest::test_intermittent_error PASSED        [ 47%]
+tests/test_s3.py::DownloadKeyTest::test_intermittent_error_retries PASSED [ 47%]
+tests/test_s3.py::DownloadKeyTest::test_persistent_error PASSED          [ 47%]
+tests/test_s3.py::DownloadKeyTest::test_propagates_other_exception PASSED [ 47%]
+tests/test_s3.py::OpenTest::test_read_never_returns_none PASSED          [ 47%]
+tests/test_s3.py::RetryIfFailedTest::test_failure_client_error PASSED    [ 48%]
+tests/test_s3.py::RetryIfFailedTest::test_failure_exception PASSED       [ 48%]
+tests/test_s3.py::RetryIfFailedTest::test_success PASSED                 [ 48%]
+tests/test_s3.py::test_client_propagation_singlepart PASSED              [ 48%]
+tests/test_s3.py::test_client_propagation_multipart PASSED               [ 49%]
+tests/test_s3.py::test_resource_propagation_reader PASSED                [ 49%]
+tests/test_s3_version.py::TestVersionId::test_bad_id PASSED              [ 49%]
+tests/test_s3_version.py::TestVersionId::test_bad_mode PASSED            [ 49%]
+tests/test_s3_version.py::TestVersionId::test_good_id PASSED             [ 50%]
+tests/test_s3_version.py::TestVersionId::test_newest_version PASSED      [ 50%]
+tests/test_s3_version.py::TestVersionId::test_no_version PASSED          [ 50%]
+tests/test_s3_version.py::TestVersionId::test_oldest_version PASSED      [ 50%]
+tests/test_s3_version.py::TestVersionId::test_version_to_boto3 PASSED    [ 51%]
+tests/test_smart_open.py::test_compression_extensions PASSED             [ 51%]
+tests/test_smart_open.py::ParseUriTest::test_azure_blob_uri PASSED       [ 51%]
+tests/test_smart_open.py::ParseUriTest::test_azure_blob_uri_contains_slash PASSED [ 51%]
+tests/test_smart_open.py::ParseUriTest::test_azure_blob_uri_root_container PASSED [ 52%]
+tests/test_smart_open.py::ParseUriTest::test_gs_uri PASSED               [ 52%]
+tests/test_smart_open.py::ParseUriTest::test_gs_uri_contains_question_mark PASSED [ 52%]
+tests/test_smart_open.py::ParseUriTest::test_gs_uri_contains_slash PASSED [ 52%]
+tests/test_smart_open.py::ParseUriTest::test_host_and_port PASSED        [ 52%]
+tests/test_smart_open.py::ParseUriTest::test_invalid_port PASSED         [ 53%]
+tests/test_smart_open.py::ParseUriTest::test_invalid_port2 PASSED        [ 53%]
+tests/test_smart_open.py::ParseUriTest::test_leading_slash_local_file PASSED [ 53%]
+tests/test_smart_open.py::ParseUriTest::test_pathlib_monkeypatch PASSED  [ 53%]
+tests/test_smart_open.py::ParseUriTest::test_pathlib_monkeypatch_read_gz PASSED [ 54%]
+tests/test_smart_open.py::ParseUriTest::test_s3_handles_fragments PASSED [ 54%]
+tests/test_smart_open.py::ParseUriTest::test_s3_handles_querystring PASSED [ 54%]
+tests/test_smart_open.py::ParseUriTest::test_s3_invalid_uri_missing_colon PASSED [ 54%]
+tests/test_smart_open.py::ParseUriTest::test_s3_invalid_url_atmark_in_bucket_name PASSED [ 55%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri PASSED               [ 55%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_contains_question_mark PASSED [ 55%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_contains_slash PASSED [ 55%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_atmark_in_key_name PASSED [ 56%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_atmark_in_key_name2 PASSED [ 56%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_atmark_in_key_name3 PASSED [ 56%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_colon_in_secret PASSED [ 56%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_at_symbol_in_key_name0 PASSED [ 57%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_at_symbol_in_key_name1 PASSED [ 57%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_colon_in_key_name PASSED [ 57%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_credentials PASSED [ 57%]
+tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_credentials2 PASSED [ 57%]
+tests/test_smart_open.py::ParseUriTest::test_scheme PASSED               [ 58%]
+tests/test_smart_open.py::ParseUriTest::test_scp PASSED                  [ 58%]
+tests/test_smart_open.py::ParseUriTest::test_scp_with_pass PASSED        [ 58%]
+tests/test_smart_open.py::ParseUriTest::test_sftp PASSED                 [ 58%]
+tests/test_smart_open.py::ParseUriTest::test_sftp_with_user_and_pass PASSED [ 59%]
+tests/test_smart_open.py::ParseUriTest::test_ssh PASSED                  [ 59%]
+tests/test_smart_open.py::ParseUriTest::test_ssh_complex_password_with_colon PASSED [ 59%]
+tests/test_smart_open.py::ParseUriTest::test_ssh_with_pass PASSED        [ 59%]
+tests/test_smart_open.py::ParseUriTest::test_uri_from_issue_223_works PASSED [ 60%]
+tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http PASSED  [ 60%]
+tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http_with_query PASSED [ 60%]
+tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http_with_user PASSED [ 60%]
+tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http_with_user_and_query PASSED [ 61%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_bz2 PASSED        [ 61%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_bz2_query PASSED  [ 61%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_cert PASSED       [ 61%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_gz PASSED         [ 61%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_gz_query PASSED   [ 62%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_pass PASSED       [ 62%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_http_read PASSED       [ 62%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_https_readline PASSED  [ 62%]
+tests/test_smart_open.py::SmartOpenHttpTest::test_read_ssh PASSED        [ 63%]
+tests/test_smart_open.py::RealFileSystemTests::test_ab PASSED            [ 63%]
+tests/test_smart_open.py::RealFileSystemTests::test_aplus PASSED         [ 63%]
+tests/test_smart_open.py::RealFileSystemTests::test_at PASSED            [ 63%]
+tests/test_smart_open.py::RealFileSystemTests::test_atplus PASSED        [ 64%]
+tests/test_smart_open.py::RealFileSystemTests::test_rt PASSED            [ 64%]
+tests/test_smart_open.py::RealFileSystemTests::test_wt PASSED            [ 64%]
+tests/test_smart_open.py::CompressionRealFileSystemTests::test_ab PASSED [ 64%]
+tests/test_smart_open.py::CompressionRealFileSystemTests::test_aplus PASSED [ 65%]
+tests/test_smart_open.py::CompressionRealFileSystemTests::test_at PASSED [ 65%]
+tests/test_smart_open.py::CompressionRealFileSystemTests::test_atplus PASSED [ 65%]
+tests/test_smart_open.py::CompressionRealFileSystemTests::test_rt PASSED [ 65%]
+tests/test_smart_open.py::CompressionRealFileSystemTests::test_wt PASSED [ 66%]
+tests/test_smart_open.py::SmartOpenReadTest::test_file PASSED            [ 66%]
+tests/test_smart_open.py::SmartOpenReadTest::test_file_buffering PASSED  [ 66%]
+tests/test_smart_open.py::SmartOpenReadTest::test_file_buffering2 PASSED [ 66%]
+tests/test_smart_open.py::SmartOpenReadTest::test_file_errors PASSED     [ 66%]
+tests/test_smart_open.py::SmartOpenReadTest::test_hdfs PASSED            [ 67%]
+tests/test_smart_open.py::SmartOpenReadTest::test_open_and_read_pathlib_path PASSED [ 67%]
+tests/test_smart_open.py::SmartOpenReadTest::test_open_binary PASSED     [ 67%]
+tests/test_smart_open.py::SmartOpenReadTest::test_open_with_keywords PASSED [ 67%]
+tests/test_smart_open.py::SmartOpenReadTest::test_open_with_keywords_explicit_r PASSED [ 68%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_never_returns_none PASSED [ 68%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_binary PASSED [ 68%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_cr PASSED [ 68%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_crlf PASSED [ 69%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_empty PASSED [ 69%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_lf PASSED [ 69%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_none PASSED [ 69%]
+tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_slurp PASSED [ 70%]
+tests/test_smart_open.py::SmartOpenReadTest::test_readline PASSED        [ 70%]
+tests/test_smart_open.py::SmartOpenReadTest::test_readline_eof PASSED    [ 70%]
+tests/test_smart_open.py::SmartOpenReadTest::test_readline_iter PASSED   [ 70%]
+tests/test_smart_open.py::SmartOpenReadTest::test_s3_iter_lines PASSED   [ 71%]
+tests/test_smart_open.py::SmartOpenReadTest::test_s3_iter_moto PASSED    [ 71%]
+tests/test_smart_open.py::SmartOpenReadTest::test_s3_read_moto PASSED    [ 71%]
+tests/test_smart_open.py::SmartOpenReadTest::test_s3_seek_moto PASSED    [ 71%]
+tests/test_smart_open.py::SmartOpenReadTest::test_s3_tell PASSED         [ 71%]
+tests/test_smart_open.py::SmartOpenReadTest::test_shortcut PASSED        [ 72%]
+tests/test_smart_open.py::SmartOpenReadTest::test_webhdfs PASSED         [ 72%]
+tests/test_smart_open.py::SmartOpenReadTest::test_webhdfs_encoding PASSED [ 72%]
+tests/test_smart_open.py::SmartOpenReadTest::test_webhdfs_read PASSED    [ 72%]
+tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_cr PASSED [ 73%]
+tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_crlf PASSED [ 73%]
+tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_empty PASSED [ 73%]
+tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_lf PASSED [ 73%]
+tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_none PASSED [ 74%]
+tests/test_smart_open.py::SmartOpenS3KwargsTest::test_credentials PASSED [ 74%]
+tests/test_smart_open.py::SmartOpenS3KwargsTest::test_host PASSED        [ 74%]
+tests/test_smart_open.py::SmartOpenS3KwargsTest::test_no_kwargs PASSED   [ 74%]
+tests/test_smart_open.py::SmartOpenS3KwargsTest::test_s3_upload PASSED   [ 75%]
+tests/test_smart_open.py::SmartOpenTest::test_append_binary_absolute_path PASSED [ 75%]
+tests/test_smart_open.py::SmartOpenTest::test_append_utf8 PASSED         [ 75%]
+tests/test_smart_open.py::SmartOpenTest::test_binary PASSED              [ 75%]
+tests/test_smart_open.py::SmartOpenTest::test_expanded_path PASSED       [ 76%]
+tests/test_smart_open.py::SmartOpenTest::test_file_mode_mock PASSED      [ 76%]
+tests/test_smart_open.py::SmartOpenTest::test_hdfs PASSED                [ 76%]
+tests/test_smart_open.py::SmartOpenTest::test_incorrect PASSED           [ 76%]
+tests/test_smart_open.py::SmartOpenTest::test_newline PASSED             [ 76%]
+tests/test_smart_open.py::SmartOpenTest::test_newline_csv PASSED         [ 77%]
+tests/test_smart_open.py::SmartOpenTest::test_s3_metadata_write PASSED   [ 77%]
+tests/test_smart_open.py::SmartOpenTest::test_s3_mode_mock PASSED        [ 77%]
+tests/test_smart_open.py::SmartOpenTest::test_s3_modes_moto PASSED       [ 77%]
+tests/test_smart_open.py::SmartOpenTest::test_text PASSED                [ 78%]
+tests/test_smart_open.py::SmartOpenTest::test_write_bad_encoding_replace PASSED [ 78%]
+tests/test_smart_open.py::SmartOpenTest::test_write_bad_encoding_strict PASSED [ 78%]
+tests/test_smart_open.py::SmartOpenTest::test_write_utf8 PASSED          [ 78%]
+tests/test_smart_open.py::SmartOpenTest::test_write_utf8_absolute_path PASSED [ 79%]
+tests/test_smart_open.py::WebHdfsWriteTest::test_initialize_write PASSED [ 79%]
+tests/test_smart_open.py::WebHdfsWriteTest::test_write PASSED            [ 79%]
+tests/test_smart_open.py::CompressionFormatTest::test_gzip_text PASSED   [ 79%]
+tests/test_smart_open.py::CompressionFormatTest::test_open_gz PASSED     [ 80%]
+tests/test_smart_open.py::CompressionFormatTest::test_write_read_bz2 PASSED [ 80%]
+tests/test_smart_open.py::CompressionFormatTest::test_write_read_gz PASSED [ 80%]
+tests/test_smart_open.py::MultistreamsBZ2Test::test_can_read_multistream_bz2 PASSED [ 80%]
+tests/test_smart_open.py::MultistreamsBZ2Test::test_file_smart_open_can_read_multistream_bz2 PASSED [ 80%]
+tests/test_smart_open.py::S3OpenTest::test_bad_mode PASSED               [ 81%]
+tests/test_smart_open.py::S3OpenTest::test_gzip_read_mode PASSED         [ 81%]
+tests/test_smart_open.py::S3OpenTest::test_gzip_write_mode PASSED        [ 81%]
+tests/test_smart_open.py::S3OpenTest::test_r PASSED                      [ 81%]
+tests/test_smart_open.py::S3OpenTest::test_read_encoding PASSED          [ 82%]
+tests/test_smart_open.py::S3OpenTest::test_read_encoding_implicit_text PASSED [ 82%]
+tests/test_smart_open.py::S3OpenTest::test_respects_endpoint_url_read PASSED [ 82%]
+tests/test_smart_open.py::S3OpenTest::test_respects_endpoint_url_write PASSED [ 82%]
+tests/test_smart_open.py::S3OpenTest::test_rw_encoding PASSED            [ 83%]
+tests/test_smart_open.py::S3OpenTest::test_rw_gzip PASSED                [ 83%]
+tests/test_smart_open.py::S3OpenTest::test_transport_params_is_not_mutable PASSED [ 83%]
+tests/test_smart_open.py::S3OpenTest::test_write_bad_encoding_replace PASSED [ 83%]
+tests/test_smart_open.py::S3OpenTest::test_write_bad_encoding_strict PASSED [ 84%]
+tests/test_smart_open.py::S3OpenTest::test_write_encoding PASSED         [ 84%]
+tests/test_smart_open.py::S3OpenTest::test_write_text_gzip PASSED        [ 84%]
+tests/test_smart_open.py::CheckKwargsTest::test PASSED                   [ 84%]
+tests/test_smart_open.py::test_s3_gzip_compress_sanity PASSED            [ 85%]
+tests/test_smart_open.py::test_s3_read_explicit[s3://bucket/gzipped-.gz] PASSED [ 85%]
+tests/test_smart_open.py::test_s3_read_explicit[s3://bucket/bzipped-.bz2] PASSED [ 85%]
+tests/test_smart_open.py::test_s3_write_explicit[.gz-\x1f\x8b\x08\x087'\x93`\x02\xffkey\x00\xbb\xb0\xf7\xc2V\x85\x8b\x8d\x17v_\xec\xbe\xd8qa\xef\xc5n\x85\x0b\x9b@\xfc\r\x17\xb6\lV\xb8\xb0\x05\xc8\xd8\x06R\xd1qa\xdf\xc5\x06 n\xbd\xb0\x03\x00\xa8\xcd3\xf43\x00\x00\x00] PASSED [ 85%]
+tests/test_smart_open.py::test_s3_write_explicit[.bz2-BZh91AY&SY?\x07\x8f?\x00\x00\x13\x10J@\x00jHWK`\x00 \x001M2111\x06\x93CM4\xd1\x88\x98V\x14@P"WP\xf3\xe3\xeaD\x08\xad\x869\xbf+\xe2\xeeH\xa7\n\x12\x07\xe0\xf1\xe7\xe0] PASSED [ 85%]
+tests/test_smart_open.py::test_s3_write_implicit[s3://bucket/key.gz-.gz-\x1f\x8b\x08\x087'\x93`\x02\xffkey\x00\xbb\xb0\xf7\xc2V\x85\x8b\x8d\x17v_\xec\xbe\xd8qa\xef\xc5n\x85\x0b\x9b@\xfc\r\x17\xb6\lV\xb8\xb0\x05\xc8\xd8\x06R\xd1qa\xdf\xc5\x06 n\xbd\xb0\x03\x00\xa8\xcd3\xf43\x00\x00\x00] PASSED [ 86%]
+tests/test_smart_open.py::test_s3_write_implicit[s3://bucket/key.bz2-.bz2-BZh91AY&SY?\x07\x8f?\x00\x00\x13\x10J@\x00jHWK`\x00 \x001M2111\x06\x93CM4\xd1\x88\x98V\x14@P"WP\xf3\xe3\xeaD\x08\xad\x869\xbf+\xe2\xeeH\xa7\n\x12\x07\xe0\xf1\xe7\xe0] PASSED [ 86%]
+tests/test_smart_open.py::test_s3_disable_compression[s3://bucket/key.gz-.gz-\x1f\x8b\x08\x087'\x93`\x02\xffkey\x00\xbb\xb0\xf7\xc2V\x85\x8b\x8d\x17v_\xec\xbe\xd8qa\xef\xc5n\x85\x0b\x9b@\xfc\r\x17\xb6\lV\xb8\xb0\x05\xc8\xd8\x06R\xd1qa\xdf\xc5\x06 n\xbd\xb0\x03\x00\xa8\xcd3\xf43\x00\x00\x00] PASSED [ 86%]
+tests/test_smart_open.py::test_s3_disable_compression[s3://bucket/key.bz2-.bz2-BZh91AY&SY?\x07\x8f?\x00\x00\x13\x10J@\x00jHWK`\x00 \x001M2111\x06\x93CM4\xd1\x88\x98V\x14@P"WP\xf3\xe3\xeaD\x08\xad\x869\xbf+\xe2\xeeH\xa7\n\x12\x07\xe0\xf1\xe7\xe0] PASSED [ 86%]
+tests/test_smart_open.py::test_get_binary_mode[r-rb] PASSED              [ 87%]
+tests/test_smart_open.py::test_get_binary_mode[r+-rb+] PASSED            [ 87%]
+tests/test_smart_open.py::test_get_binary_mode[rt-rb] PASSED             [ 87%]
+tests/test_smart_open.py::test_get_binary_mode[rt+-rb+] PASSED           [ 87%]
+tests/test_smart_open.py::test_get_binary_mode[r+t-rb+] PASSED           [ 88%]
+tests/test_smart_open.py::test_get_binary_mode[w-wb] PASSED              [ 88%]
+tests/test_smart_open.py::test_get_binary_mode[w+-wb+] PASSED            [ 88%]
+tests/test_smart_open.py::test_get_binary_mode[wt-wb] PASSED             [ 88%]
+tests/test_smart_open.py::test_get_binary_mode[wt+-wb+] PASSED           [ 89%]
+tests/test_smart_open.py::test_get_binary_mode[w+t-wb+] PASSED           [ 89%]
+tests/test_smart_open.py::test_get_binary_mode[a-ab] PASSED              [ 89%]
+tests/test_smart_open.py::test_get_binary_mode[a+-ab+] PASSED            [ 89%]
+tests/test_smart_open.py::test_get_binary_mode[at-ab] PASSED             [ 90%]
+tests/test_smart_open.py::test_get_binary_mode[at+-ab+] PASSED           [ 90%]
+tests/test_smart_open.py::test_get_binary_mode[a+t-ab+] PASSED           [ 90%]
+tests/test_smart_open.py::test_get_binary_mode_bad[mode0] PASSED         [ 90%]
+tests/test_smart_open.py::test_get_binary_mode_bad[mode1] PASSED         [ 90%]
+tests/test_smart_open.py::test_get_binary_mode_bad[mode2] PASSED         [ 91%]
+tests/test_smart_open.py::test_get_binary_mode_bad[mode3] PASSED         [ 91%]
+tests/test_smart_open.py::test_get_binary_mode_bad[mode4] PASSED         [ 91%]
+tests/test_smart_open.py::test_get_binary_mode_bad[mode5] PASSED         [ 91%]
+tests/test_smart_open.py::test_backwards_compatibility_wrapper PASSED    [ 92%]
+tests/test_smart_open.py::test_read_file_descriptor PASSED               [ 92%]
+tests/test_smart_open.py::test_write_file_descriptor PASSED              [ 92%]
+tests/test_smart_open.py::test_to_boto3 PASSED                           [ 92%]
+tests/test_ssh.py::SSHOpen::test_open PASSED                             [ 93%]
+tests/test_ssh.py::SSHOpen::test_open_with_key_filename PASSED           [ 93%]
+tests/test_ssh.py::SSHOpen::test_open_with_openssh_config PASSED         [ 93%]
+tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_missing_port PASSED [ 93%]
+tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_override_port PASSED [ 94%]
+tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_override_port2 PASSED [ 94%]
+tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_override_user PASSED [ 94%]
+tests/test_ssh.py::SSHOpen::test_open_with_prefetch PASSED               [ 94%]
+tests/test_ssh.py::SSHOpen::test_open_with_transport_params PASSED       [ 95%]
+tests/test_ssh.py::SSHOpen::test_open_without_password PASSED            [ 95%]
+tests/test_ssh.py::SSHOpen::test_open_without_prefetch PASSED            [ 95%]
+tests/test_ssh.py::SSHOpen::test_percent_encoding PASSED                 [ 95%]
+tests/test_ssh.py::SSHOpen::test_reconnect_after_session_timeout PASSED  [ 95%]
+tests/test_transport.py::TransportTest::test_registry_errors_get_transport_for_module_with_missing_deps PASSED [ 96%]
+tests/test_transport.py::TransportTest::test_registry_errors_on_double_register_scheme PASSED [ 96%]
+tests/test_transport.py::TransportTest::test_registry_requires_declared_schemes PASSED [ 96%]
+tests/test_utils.py::test_clamp[5-0-10-5] PASSED                         [ 96%]
+tests/test_utils.py::test_clamp[11-0-10-10] PASSED                       [ 97%]
+tests/test_utils.py::test_clamp[-1-0-10-0] PASSED                        [ 97%]
+tests/test_utils.py::test_clamp[10-0-None-10] PASSED                     [ 97%]
+tests/test_utils.py::test_clamp[-10-0-None-0] PASSED                     [ 97%]
+tests/test_utils.py::test_clamp_defaults[10-params0-10] PASSED           [ 98%]
+tests/test_utils.py::test_clamp_defaults[-10-params1-0] PASSED           [ 98%]
+tests/test_utils.py::test_clamp_defaults[-10-params2--5] PASSED          [ 98%]
+tests/test_utils.py::test_clamp_defaults[10-params3-5] PASSED            [ 98%]
+tests/test_utils.py::test_check_kwargs PASSED                            [ 99%]
+tests/test_utils.py::test_safe_urlsplit[s3://bucket/key-expected0] PASSED [ 99%]
+tests/test_utils.py::test_safe_urlsplit[s3://bucket/key?-expected1] PASSED [ 99%]
+tests/test_utils.py::test_safe_urlsplit[s3://bucket/???-expected2] PASSED [ 99%]
+tests/test_utils.py::test_safe_urlsplit[https://host/path?foo=bar-expected3] PASSED [100%]
+
+=================================== FAILURES ===================================
+E   AssertionError: {} != defaultdict(<class 'int'>, {'GetObject': 1})
+    - {}
+    + defaultdict(<class 'int'>, {'GetObject': 1})
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: {} != defaultdict(<class 'int'>, {'GetObject': 1})
+E   AssertionError: {'GetObject': 1} != defaultdict(<class 'int'>, {'GetObject': 3})
+    - {'GetObject': 1}
+    + defaultdict(<class 'int'>, {'GetObject': 3})
+/opt/conda/envs/testbed/lib/python3.12/unittest/case.py:715: AssertionError: {'GetObject': 1} != defaultdict(<class 'int'>, {'GetObject': 3})
+=============================== warnings summary ===============================
+tests/test_smart_open.py::SmartOpenTest::test_incorrect
+tests/test_smart_open.py::SmartOpenTest::test_incorrect
+tests/test_smart_open.py::SmartOpenTest::test_incorrect
+tests/test_smart_open.py::SmartOpenTest::test_incorrect
+  /testbed/smart_open/smart_open_lib.py:501: DeprecationWarning: This function is deprecated.  See https://github.com/piskvorky/smart_open/blob/develop/MIGRATING_FROM_OLDER_VERSIONS.rst for more information
+    warnings.warn(message, category=DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_________________ IncrementalBackoffTest.test_every_read_fails _________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading -1 bytes, sleeping 1s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading -1 bytes, sleeping 2s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading -1 bytes, sleeping 4s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading -1 bytes, sleeping 8s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading -1 bytes, sleeping 16s before retry
+_____________ IncrementalBackoffTest.test_every_second_read_fails ______________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading 1 bytes, sleeping 1s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading 1 bytes, sleeping 1s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading 1 bytes, sleeping 1s before retry
+WARNING  smart_open.s3:s3.py:648 smart_open.s3._SeekableReader('bucket', 'key'): caught BotoCoreError('An unspecified error occurred') while reading 1 bytes, sleeping 1s before retry
+_________ MultipartWriterTest.test_write_gz_not_using_context_manager __________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.s3:s3.py:920 adjusting part_size from 10 to 5242880
+___________ MultipartWriterTest.test_write_gz_using_context_manager ____________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.s3:s3.py:920 adjusting part_size from 10 to 5242880
+_________________ MultipartWriterTest.test_write_gz_with_error _________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.s3:s3.py:920 adjusting part_size from 10 to 5242880
+________________ MultipartWriterTest.test_write_text_with_error ________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.s3:s3.py:920 adjusting part_size from 10 to 5242880
+_________________ RetryIfFailedTest.test_failure_client_error __________________
+------------------------------ Captured log call -------------------------------
+CRITICAL smart_open.s3:s3.py:105 Caught non-fatal ClientError (NoSuchUpload), retrying 2 more times
+ERROR    smart_open.s3:s3.py:110 An error occurred (NoSuchUpload) when calling the NoSuchUpload operation: Unknown
+Traceback (most recent call last):
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+botocore.exceptions.ClientError: An error occurred (NoSuchUpload) when calling the NoSuchUpload operation: Unknown
+CRITICAL smart_open.s3:s3.py:105 Caught non-fatal ClientError (NoSuchUpload), retrying 1 more times
+ERROR    smart_open.s3:s3.py:110 An error occurred (NoSuchUpload) when calling the NoSuchUpload operation: Unknown
+Traceback (most recent call last):
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+botocore.exceptions.ClientError: An error occurred (NoSuchUpload) when calling the NoSuchUpload operation: Unknown
+CRITICAL smart_open.s3:s3.py:105 Caught non-fatal ClientError (NoSuchUpload), retrying 0 more times
+ERROR    smart_open.s3:s3.py:110 An error occurred (NoSuchUpload) when calling the NoSuchUpload operation: Unknown
+Traceback (most recent call last):
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+botocore.exceptions.ClientError: An error occurred (NoSuchUpload) when calling the NoSuchUpload operation: Unknown
+CRITICAL smart_open.s3:s3.py:113 encountered too many non-fatal errors, giving up
+___________________ RetryIfFailedTest.test_failure_exception ___________________
+------------------------------ Captured log call -------------------------------
+CRITICAL smart_open.s3:s3.py:94 Caught non-fatal , retrying 2 more times
+ERROR    smart_open.s3:s3.py:99 
+Traceback (most recent call last):
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+ValueError
+CRITICAL smart_open.s3:s3.py:94 Caught non-fatal , retrying 1 more times
+ERROR    smart_open.s3:s3.py:99 
+Traceback (most recent call last):
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+ValueError
+CRITICAL smart_open.s3:s3.py:94 Caught non-fatal , retrying 0 more times
+ERROR    smart_open.s3:s3.py:99 
+Traceback (most recent call last):
+  File "/testbed/smart_open/s3.py", line 92, in _do
+    return fn()
+           ^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/testbed/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+ValueError
+CRITICAL smart_open.s3:s3.py:113 encountered too many non-fatal errors, giving up
+__________________________ TestVersionId.test_bad_id ___________________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['40005c91-e629-46bd-845e-bfef4143520e']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['40005c91-e629-46bd-845e-bfef4143520e', '5e518549-890c-48ff-a42d-b45b63910b1f']
+_________________________ TestVersionId.test_bad_mode __________________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['94cbdcf2-62ae-404b-8bf0-61182b7c1e40']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['94cbdcf2-62ae-404b-8bf0-61182b7c1e40', '3b5d7588-abee-4401-8347-e375adf52596']
+__________________________ TestVersionId.test_good_id __________________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['aaccb821-ddd4-4354-96dd-954712de2303']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['aaccb821-ddd4-4354-96dd-954712de2303', '31170597-07b3-4f5b-8230-83c81ff4e1be']
+______________________ TestVersionId.test_newest_version _______________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['bb77ffba-b14f-42f6-89e4-48207219ef50']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['bb77ffba-b14f-42f6-89e4-48207219ef50', '558992c9-1a2f-4451-9d27-6d301856f514']
+________________________ TestVersionId.test_no_version _________________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['4b5c988f-72c5-451e-b35c-a18a21c892f7']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['4b5c988f-72c5-451e-b35c-a18a21c892f7', '456ab8e1-7d06-46b9-9447-44041ab9c751']
+______________________ TestVersionId.test_oldest_version _______________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['4d0bfdff-fec8-4b45-93b0-e770753279ea']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['4d0bfdff-fec8-4b45-93b0-e770753279ea', '4f5042db-03b1-499f-8b53-5f93c66c54ed']
+_____________________ TestVersionId.test_version_to_boto3 ______________________
+------------------------------ Captured log call -------------------------------
+CRITICAL root:test_s3_version.py:58 versions after first write: ['468022d7-0b41-496c-a547-48bb9011117b']
+CRITICAL root:test_s3_version.py:64 versions after second write: ['468022d7-0b41-496c-a547-48bb9011117b', '3bdca455-82d2-4db6-9867-e516788c0abc']
+_______________________ SmartOpenHttpTest.test_read_ssh ________________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.utils:utils.py:75 ignoring unsupported keyword arguments: ['hello']
+_____________________ SmartOpenReadTest.test_s3_iter_moto ______________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.utils:utils.py:75 ignoring unsupported keyword arguments: ['s3_min_part_size']
+_____________________________ CheckKwargsTest.test _____________________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.utils:utils.py:75 ignoring unsupported keyword arguments: ['bad']
+__________________________ test_read_file_descriptor ___________________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.compression:compression.py:151 unable to transparently decompress <_io.BufferedReader name=21> because it seems to lack a string-like .name
+__________________________ test_write_file_descriptor __________________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.compression:compression.py:151 unable to transparently decompress <_io.BufferedWriter name=23> because it seems to lack a string-like .name
+______________________________ test_check_kwargs _______________________________
+------------------------------ Captured log call -------------------------------
+WARNING  smart_open.utils:utils.py:75 ignoring unsupported keyword arguments: ['unsupported']
+=========================== short test summary info ============================
+PASSED tests/test_azure.py::FakeBlobClientTest::test_delete_blob
+PASSED tests/test_azure.py::FakeBlobClientTest::test_upload_blob
+PASSED tests/test_azure.py::FakeContainerClientTest::test_delete_blob
+PASSED tests/test_azure.py::FakeContainerClientTest::test_delete_blobs
+PASSED tests/test_azure.py::FakeContainerClientTest::test_delete_container
+PASSED tests/test_azure.py::FakeContainerClientTest::test_list_blobs
+PASSED tests/test_azure.py::FakeContainerClientTest::test_nonexistent_blob
+PASSED tests/test_azure.py::FakeContainerClientTest::test_upload_blob
+PASSED tests/test_azure.py::FakeBlobServiceClientTest::test_create_container
+PASSED tests/test_azure.py::FakeBlobServiceClientTest::test_delete_container
+PASSED tests/test_azure.py::FakeBlobServiceClientTest::test_duplicate_container
+PASSED tests/test_azure.py::FakeBlobServiceClientTest::test_get_blob_client
+PASSED tests/test_azure.py::FakeBlobServiceClientTest::test_nonexistent_container
+PASSED tests/test_azure.py::ReaderTest::test_detect_eof
+PASSED tests/test_azure.py::ReaderTest::test_iter
+PASSED tests/test_azure.py::ReaderTest::test_iter_context_manager
+PASSED tests/test_azure.py::ReaderTest::test_nonexisting_container
+PASSED tests/test_azure.py::ReaderTest::test_read
+PASSED tests/test_azure.py::ReaderTest::test_read0_does_not_return_data
+PASSED tests/test_azure.py::ReaderTest::test_read_blob_client
+PASSED tests/test_azure.py::ReaderTest::test_read_container_client
+PASSED tests/test_azure.py::ReaderTest::test_read_gzip
+PASSED tests/test_azure.py::ReaderTest::test_read_max_concurrency
+PASSED tests/test_azure.py::ReaderTest::test_read_past_end
+PASSED tests/test_azure.py::ReaderTest::test_readline
+PASSED tests/test_azure.py::ReaderTest::test_readline_tiny_buffer
+PASSED tests/test_azure.py::ReaderTest::test_seek_beginning
+PASSED tests/test_azure.py::ReaderTest::test_seek_current
+PASSED tests/test_azure.py::ReaderTest::test_seek_end
+PASSED tests/test_azure.py::ReaderTest::test_seek_start
+PASSED tests/test_azure.py::WriterTest::test_abort_upload
+PASSED tests/test_azure.py::WriterTest::test_abort_upload_compressed
+PASSED tests/test_azure.py::WriterTest::test_abort_upload_text_mode
+PASSED tests/test_azure.py::WriterTest::test_binary_iterator
+PASSED tests/test_azure.py::WriterTest::test_buffered_writer_wrapper_works
+PASSED tests/test_azure.py::WriterTest::test_double_close
+PASSED tests/test_azure.py::WriterTest::test_flush_close
+PASSED tests/test_azure.py::WriterTest::test_gzip
+PASSED tests/test_azure.py::WriterTest::test_incorrect_input
+PASSED tests/test_azure.py::WriterTest::test_nonexisting_container
+PASSED tests/test_azure.py::WriterTest::test_write_01
+PASSED tests/test_azure.py::WriterTest::test_write_02
+PASSED tests/test_azure.py::WriterTest::test_write_03
+PASSED tests/test_azure.py::WriterTest::test_write_03a
+PASSED tests/test_azure.py::WriterTest::test_write_04
+PASSED tests/test_azure.py::WriterTest::test_write_blob_client
+PASSED tests/test_azure.py::WriterTest::test_write_container_client
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_empty
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_from_iterable
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_from_list
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_from_reader
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_iterable_exhaustion
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_multiple
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_reader_exhaustion
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_fill_size
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_len
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_peek
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_read
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_read_size
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_readline
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_readline_middle
+PASSED tests/test_bytebuffer.py::ByteBufferTest::test_readline_terminator
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj0-disable-None]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj1-disable-]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj2-infer_from_extension-file.txt]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj3-infer_from_extension-file.TXT]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj4-.unknown-]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj5-infer_from_extension-file.gz]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj6-infer_from_extension-file.GZ]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj7-infer_from_extension-]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj8-.gz-file.gz]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj9-infer_from_extension-file.zst]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj10-infer_from_extension-file.ZST]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj11-infer_from_extension-]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj12-.zst-file.zst]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj13-infer_from_extension-file.xz]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj14-infer_from_extension-file.XZ]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj15-infer_from_extension-]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj16-.xz-file.xz]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj17-infer_from_extension-file.bz2]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj18-infer_from_extension-file.BZ2]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj19-infer_from_extension-]
+PASSED tests/test_compression.py::test_compression_wrapper_read[fileobj20-.bz2-file.bz2]
+PASSED tests/test_gcs.py::FakeBucketTest::test_blob_alternate_constuctor
+PASSED tests/test_gcs.py::FakeBucketTest::test_blob_registers_with_bucket
+PASSED tests/test_gcs.py::FakeBucketTest::test_delete
+PASSED tests/test_gcs.py::FakeBucketTest::test_get_multiple_blobs
+PASSED tests/test_gcs.py::FakeBucketTest::test_get_nonexistent_blob
+PASSED tests/test_gcs.py::FakeBucketTest::test_list_blobs
+PASSED tests/test_gcs.py::FakeClientTest::test_bucket
+PASSED tests/test_gcs.py::FakeClientTest::test_create_bucket
+PASSED tests/test_gcs.py::FakeClientTest::test_duplicate_bucket
+PASSED tests/test_gcs.py::FakeClientTest::test_nonexistent_bucket
+PASSED tests/test_gcs.py::OpenTest::test_read_never_returns_none
+PASSED tests/test_gcs.py::OpenTest::test_round_trip
+PASSED tests/test_gcs.py::WriterTest::test_default_open_kwargs
+PASSED tests/test_gcs.py::WriterTest::test_get_blob_kwargs_passthrough
+PASSED tests/test_gcs.py::WriterTest::test_non_existing_bucket
+PASSED tests/test_gcs.py::WriterTest::test_open_kwargs_passthrough
+PASSED tests/test_gcs.py::WriterTest::test_property_passthrough
+PASSED tests/test_hdfs.py::test_sanity_read_bytes
+PASSED tests/test_hdfs.py::test_sanity_read_text
+PASSED tests/test_hdfs.py::test_read[schema0]
+PASSED tests/test_hdfs.py::test_read[schema1]
+PASSED tests/test_hdfs.py::test_read_75[schema0]
+PASSED tests/test_hdfs.py::test_read_75[schema1]
+PASSED tests/test_hdfs.py::test_unzip[schema0]
+PASSED tests/test_hdfs.py::test_unzip[schema1]
+PASSED tests/test_hdfs.py::test_context_manager[schema0]
+PASSED tests/test_hdfs.py::test_context_manager[schema1]
+PASSED tests/test_hdfs.py::test_write[schema0]
+PASSED tests/test_hdfs.py::test_write[schema1]
+PASSED tests/test_hdfs.py::test_write_zip[schema0]
+PASSED tests/test_hdfs.py::test_write_zip[schema1]
+PASSED tests/test_http.py::HttpTest::test_headers
+PASSED tests/test_http.py::HttpTest::test_headers_are_as_assigned
+PASSED tests/test_http.py::HttpTest::test_https_seek_forward
+PASSED tests/test_http.py::HttpTest::test_https_seek_reverse
+PASSED tests/test_http.py::HttpTest::test_https_seek_start
+PASSED tests/test_http.py::HttpTest::test_read_all
+PASSED tests/test_http.py::HttpTest::test_seek_from_current
+PASSED tests/test_http.py::HttpTest::test_seek_from_end
+PASSED tests/test_http.py::HttpTest::test_seek_from_start
+PASSED tests/test_http.py::HttpTest::test_session_attribute
+PASSED tests/test_http.py::HttpTest::test_timeout_attribute
+PASSED tests/test_http.py::test_seek_implicitly_enabled
+PASSED tests/test_http.py::test_seek_implicitly_disabled
+PASSED tests/test_s3.py::IncrementalBackoffTest::test_every_read_fails
+PASSED tests/test_s3.py::IncrementalBackoffTest::test_every_second_read_fails
+PASSED tests/test_s3.py::ReaderTest::test_binary_iterator
+PASSED tests/test_s3.py::ReaderTest::test_defer_seek
+PASSED tests/test_s3.py::ReaderTest::test_detect_eof
+PASSED tests/test_s3.py::ReaderTest::test_iter
+PASSED tests/test_s3.py::ReaderTest::test_iter_context_manager
+PASSED tests/test_s3.py::ReaderTest::test_read
+PASSED tests/test_s3.py::ReaderTest::test_read0_does_not_return_data
+PASSED tests/test_s3.py::ReaderTest::test_read_empty_file
+PASSED tests/test_s3.py::ReaderTest::test_read_empty_file_no_actual_size
+PASSED tests/test_s3.py::ReaderTest::test_read_gzip
+PASSED tests/test_s3.py::ReaderTest::test_readline
+PASSED tests/test_s3.py::ReaderTest::test_readline_tiny_buffer
+PASSED tests/test_s3.py::ReaderTest::test_seek_beginning
+PASSED tests/test_s3.py::ReaderTest::test_seek_empty_file_from_end
+PASSED tests/test_s3.py::ReaderTest::test_seek_end
+PASSED tests/test_s3.py::ReaderTest::test_seek_past_end
+PASSED tests/test_s3.py::ReaderTest::test_seek_past_end_from_end
+PASSED tests/test_s3.py::ReaderTest::test_seek_start
+PASSED tests/test_s3.py::ReaderTest::test_text_iterator
+PASSED tests/test_s3.py::ReaderTest::test_to_boto3
+PASSED tests/test_s3.py::MultipartWriterTest::test_buffered_writer_wrapper_works
+PASSED tests/test_s3.py::MultipartWriterTest::test_double_close
+PASSED tests/test_s3.py::MultipartWriterTest::test_flush_close
+PASSED tests/test_s3.py::MultipartWriterTest::test_gzip
+PASSED tests/test_s3.py::MultipartWriterTest::test_nonexisting_bucket
+PASSED tests/test_s3.py::MultipartWriterTest::test_read_nonexisting_key
+PASSED tests/test_s3.py::MultipartWriterTest::test_to_boto3
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_01
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_01a
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_02
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_03
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_04
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_gz_not_using_context_manager
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_gz_using_context_manager
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_gz_with_error
+PASSED tests/test_s3.py::MultipartWriterTest::test_write_text_with_error
+PASSED tests/test_s3.py::MultipartWriterTest::test_writebuffer
+PASSED tests/test_s3.py::SinglepartWriterTest::test_buffered_writer_wrapper_works
+PASSED tests/test_s3.py::SinglepartWriterTest::test_double_close
+PASSED tests/test_s3.py::SinglepartWriterTest::test_ensure_no_side_effects_on_exception
+PASSED tests/test_s3.py::SinglepartWriterTest::test_flush_close
+PASSED tests/test_s3.py::SinglepartWriterTest::test_nonexisting_bucket
+PASSED tests/test_s3.py::SinglepartWriterTest::test_seekable
+PASSED tests/test_s3.py::SinglepartWriterTest::test_str
+PASSED tests/test_s3.py::SinglepartWriterTest::test_truncate
+PASSED tests/test_s3.py::SinglepartWriterTest::test_write_01
+PASSED tests/test_s3.py::SinglepartWriterTest::test_write_01a
+PASSED tests/test_s3.py::SinglepartWriterTest::test_write_02
+PASSED tests/test_s3.py::SinglepartWriterTest::test_write_04
+PASSED tests/test_s3.py::SinglepartWriterTest::test_writebuffer
+PASSED tests/test_s3.py::IterBucketTest::test_accepts_boto3_bucket
+PASSED tests/test_s3.py::IterBucketTest::test_deprecated_top_level_s3_iter_bucket
+PASSED tests/test_s3.py::IterBucketTest::test_iter_bucket
+PASSED tests/test_s3.py::IterBucketTest::test_iter_bucket_404
+PASSED tests/test_s3.py::IterBucketTest::test_iter_bucket_non_404
+PASSED tests/test_s3.py::IterBucketTest::test_list_bucket
+PASSED tests/test_s3.py::IterBucketTest::test_list_bucket_long
+PASSED tests/test_s3.py::IterBucketConcurrentFuturesTest::test
+PASSED tests/test_s3.py::IterBucketMultiprocessingTest::test
+PASSED tests/test_s3.py::IterBucketSingleProcessTest::test
+PASSED tests/test_s3.py::IterBucketCredentialsTest::test
+PASSED tests/test_s3.py::DownloadKeyTest::test_happy
+PASSED tests/test_s3.py::DownloadKeyTest::test_intermittent_error
+PASSED tests/test_s3.py::DownloadKeyTest::test_intermittent_error_retries
+PASSED tests/test_s3.py::DownloadKeyTest::test_persistent_error
+PASSED tests/test_s3.py::DownloadKeyTest::test_propagates_other_exception
+PASSED tests/test_s3.py::OpenTest::test_read_never_returns_none
+PASSED tests/test_s3.py::RetryIfFailedTest::test_failure_client_error
+PASSED tests/test_s3.py::RetryIfFailedTest::test_failure_exception
+PASSED tests/test_s3.py::RetryIfFailedTest::test_success
+PASSED tests/test_s3.py::test_client_propagation_singlepart
+PASSED tests/test_s3.py::test_client_propagation_multipart
+PASSED tests/test_s3.py::test_resource_propagation_reader
+PASSED tests/test_s3_version.py::TestVersionId::test_bad_id
+PASSED tests/test_s3_version.py::TestVersionId::test_bad_mode
+PASSED tests/test_s3_version.py::TestVersionId::test_good_id
+PASSED tests/test_s3_version.py::TestVersionId::test_newest_version
+PASSED tests/test_s3_version.py::TestVersionId::test_no_version
+PASSED tests/test_s3_version.py::TestVersionId::test_oldest_version
+PASSED tests/test_s3_version.py::TestVersionId::test_version_to_boto3
+PASSED tests/test_smart_open.py::test_compression_extensions
+PASSED tests/test_smart_open.py::ParseUriTest::test_azure_blob_uri
+PASSED tests/test_smart_open.py::ParseUriTest::test_azure_blob_uri_contains_slash
+PASSED tests/test_smart_open.py::ParseUriTest::test_azure_blob_uri_root_container
+PASSED tests/test_smart_open.py::ParseUriTest::test_gs_uri
+PASSED tests/test_smart_open.py::ParseUriTest::test_gs_uri_contains_question_mark
+PASSED tests/test_smart_open.py::ParseUriTest::test_gs_uri_contains_slash
+PASSED tests/test_smart_open.py::ParseUriTest::test_host_and_port
+PASSED tests/test_smart_open.py::ParseUriTest::test_invalid_port
+PASSED tests/test_smart_open.py::ParseUriTest::test_invalid_port2
+PASSED tests/test_smart_open.py::ParseUriTest::test_leading_slash_local_file
+PASSED tests/test_smart_open.py::ParseUriTest::test_pathlib_monkeypatch
+PASSED tests/test_smart_open.py::ParseUriTest::test_pathlib_monkeypatch_read_gz
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_handles_fragments
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_handles_querystring
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_invalid_uri_missing_colon
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_invalid_url_atmark_in_bucket_name
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_contains_question_mark
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_contains_slash
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_atmark_in_key_name
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_atmark_in_key_name2
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_atmark_in_key_name3
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_has_colon_in_secret
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_at_symbol_in_key_name0
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_at_symbol_in_key_name1
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_colon_in_key_name
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_credentials
+PASSED tests/test_smart_open.py::ParseUriTest::test_s3_uri_with_credentials2
+PASSED tests/test_smart_open.py::ParseUriTest::test_scheme
+PASSED tests/test_smart_open.py::ParseUriTest::test_scp
+PASSED tests/test_smart_open.py::ParseUriTest::test_scp_with_pass
+PASSED tests/test_smart_open.py::ParseUriTest::test_sftp
+PASSED tests/test_smart_open.py::ParseUriTest::test_sftp_with_user_and_pass
+PASSED tests/test_smart_open.py::ParseUriTest::test_ssh
+PASSED tests/test_smart_open.py::ParseUriTest::test_ssh_complex_password_with_colon
+PASSED tests/test_smart_open.py::ParseUriTest::test_ssh_with_pass
+PASSED tests/test_smart_open.py::ParseUriTest::test_uri_from_issue_223_works
+PASSED tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http
+PASSED tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http_with_query
+PASSED tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http_with_user
+PASSED tests/test_smart_open.py::ParseUriTest::test_webhdfs_uri_to_http_with_user_and_query
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_bz2
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_bz2_query
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_cert
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_gz
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_gz_query
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_pass
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_http_read
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_https_readline
+PASSED tests/test_smart_open.py::SmartOpenHttpTest::test_read_ssh
+PASSED tests/test_smart_open.py::RealFileSystemTests::test_ab
+PASSED tests/test_smart_open.py::RealFileSystemTests::test_aplus
+PASSED tests/test_smart_open.py::RealFileSystemTests::test_at
+PASSED tests/test_smart_open.py::RealFileSystemTests::test_atplus
+PASSED tests/test_smart_open.py::RealFileSystemTests::test_rt
+PASSED tests/test_smart_open.py::RealFileSystemTests::test_wt
+PASSED tests/test_smart_open.py::CompressionRealFileSystemTests::test_ab
+PASSED tests/test_smart_open.py::CompressionRealFileSystemTests::test_aplus
+PASSED tests/test_smart_open.py::CompressionRealFileSystemTests::test_at
+PASSED tests/test_smart_open.py::CompressionRealFileSystemTests::test_atplus
+PASSED tests/test_smart_open.py::CompressionRealFileSystemTests::test_rt
+PASSED tests/test_smart_open.py::CompressionRealFileSystemTests::test_wt
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_file
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_file_buffering
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_file_buffering2
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_file_errors
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_hdfs
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_open_and_read_pathlib_path
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_open_binary
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_open_with_keywords
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_open_with_keywords_explicit_r
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_never_returns_none
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_binary
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_cr
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_crlf
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_empty
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_lf
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_none
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_read_newline_slurp
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_readline
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_readline_eof
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_readline_iter
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_s3_iter_lines
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_s3_iter_moto
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_s3_read_moto
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_s3_seek_moto
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_s3_tell
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_shortcut
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_webhdfs
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_webhdfs_encoding
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_webhdfs_read
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_cr
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_crlf
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_empty
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_lf
+PASSED tests/test_smart_open.py::SmartOpenReadTest::test_write_newline_none
+PASSED tests/test_smart_open.py::SmartOpenS3KwargsTest::test_credentials
+PASSED tests/test_smart_open.py::SmartOpenS3KwargsTest::test_host
+PASSED tests/test_smart_open.py::SmartOpenS3KwargsTest::test_no_kwargs
+PASSED tests/test_smart_open.py::SmartOpenS3KwargsTest::test_s3_upload
+PASSED tests/test_smart_open.py::SmartOpenTest::test_append_binary_absolute_path
+PASSED tests/test_smart_open.py::SmartOpenTest::test_append_utf8
+PASSED tests/test_smart_open.py::SmartOpenTest::test_binary
+PASSED tests/test_smart_open.py::SmartOpenTest::test_expanded_path
+PASSED tests/test_smart_open.py::SmartOpenTest::test_file_mode_mock
+PASSED tests/test_smart_open.py::SmartOpenTest::test_hdfs
+PASSED tests/test_smart_open.py::SmartOpenTest::test_incorrect
+PASSED tests/test_smart_open.py::SmartOpenTest::test_newline
+PASSED tests/test_smart_open.py::SmartOpenTest::test_newline_csv
+PASSED tests/test_smart_open.py::SmartOpenTest::test_s3_metadata_write
+PASSED tests/test_smart_open.py::SmartOpenTest::test_s3_mode_mock
+PASSED tests/test_smart_open.py::SmartOpenTest::test_s3_modes_moto
+PASSED tests/test_smart_open.py::SmartOpenTest::test_text
+PASSED tests/test_smart_open.py::SmartOpenTest::test_write_bad_encoding_replace
+PASSED tests/test_smart_open.py::SmartOpenTest::test_write_bad_encoding_strict
+PASSED tests/test_smart_open.py::SmartOpenTest::test_write_utf8
+PASSED tests/test_smart_open.py::SmartOpenTest::test_write_utf8_absolute_path
+PASSED tests/test_smart_open.py::WebHdfsWriteTest::test_initialize_write
+PASSED tests/test_smart_open.py::WebHdfsWriteTest::test_write
+PASSED tests/test_smart_open.py::CompressionFormatTest::test_gzip_text
+PASSED tests/test_smart_open.py::CompressionFormatTest::test_open_gz
+PASSED tests/test_smart_open.py::CompressionFormatTest::test_write_read_bz2
+PASSED tests/test_smart_open.py::CompressionFormatTest::test_write_read_gz
+PASSED tests/test_smart_open.py::MultistreamsBZ2Test::test_can_read_multistream_bz2
+PASSED tests/test_smart_open.py::MultistreamsBZ2Test::test_file_smart_open_can_read_multistream_bz2
+PASSED tests/test_smart_open.py::S3OpenTest::test_bad_mode
+PASSED tests/test_smart_open.py::S3OpenTest::test_gzip_read_mode
+PASSED tests/test_smart_open.py::S3OpenTest::test_gzip_write_mode
+PASSED tests/test_smart_open.py::S3OpenTest::test_r
+PASSED tests/test_smart_open.py::S3OpenTest::test_read_encoding
+PASSED tests/test_smart_open.py::S3OpenTest::test_read_encoding_implicit_text
+PASSED tests/test_smart_open.py::S3OpenTest::test_respects_endpoint_url_read
+PASSED tests/test_smart_open.py::S3OpenTest::test_respects_endpoint_url_write
+PASSED tests/test_smart_open.py::S3OpenTest::test_rw_encoding
+PASSED tests/test_smart_open.py::S3OpenTest::test_rw_gzip
+PASSED tests/test_smart_open.py::S3OpenTest::test_transport_params_is_not_mutable
+PASSED tests/test_smart_open.py::S3OpenTest::test_write_bad_encoding_replace
+PASSED tests/test_smart_open.py::S3OpenTest::test_write_bad_encoding_strict
+PASSED tests/test_smart_open.py::S3OpenTest::test_write_encoding
+PASSED tests/test_smart_open.py::S3OpenTest::test_write_text_gzip
+PASSED tests/test_smart_open.py::CheckKwargsTest::test
+PASSED tests/test_smart_open.py::test_s3_gzip_compress_sanity
+PASSED tests/test_smart_open.py::test_s3_read_explicit[s3://bucket/gzipped-.gz]
+PASSED tests/test_smart_open.py::test_s3_read_explicit[s3://bucket/bzipped-.bz2]
+PASSED tests/test_smart_open.py::test_s3_write_explicit[.gz-\x1f\x8b\x08\x087'\x93`\x02\xffkey\x00\xbb\xb0\xf7\xc2V\x85\x8b\x8d\x17v_\xec\xbe\xd8qa\xef\xc5n\x85\x0b\x9b@\xfc\r\x17\xb6\lV\xb8\xb0\x05\xc8\xd8\x06R\xd1qa\xdf\xc5\x06 n\xbd\xb0\x03\x00\xa8\xcd3\xf43\x00\x00\x00]
+PASSED tests/test_smart_open.py::test_s3_write_explicit[.bz2-BZh91AY&SY?\x07\x8f?\x00\x00\x13\x10J@\x00jHWK`\x00 \x001M2111\x06\x93CM4\xd1\x88\x98V\x14@P"WP\xf3\xe3\xeaD\x08\xad\x869\xbf+\xe2\xeeH\xa7\n\x12\x07\xe0\xf1\xe7\xe0]
+PASSED tests/test_smart_open.py::test_s3_write_implicit[s3://bucket/key.gz-.gz-\x1f\x8b\x08\x087'\x93`\x02\xffkey\x00\xbb\xb0\xf7\xc2V\x85\x8b\x8d\x17v_\xec\xbe\xd8qa\xef\xc5n\x85\x0b\x9b@\xfc\r\x17\xb6\lV\xb8\xb0\x05\xc8\xd8\x06R\xd1qa\xdf\xc5\x06 n\xbd\xb0\x03\x00\xa8\xcd3\xf43\x00\x00\x00]
+PASSED tests/test_smart_open.py::test_s3_write_implicit[s3://bucket/key.bz2-.bz2-BZh91AY&SY?\x07\x8f?\x00\x00\x13\x10J@\x00jHWK`\x00 \x001M2111\x06\x93CM4\xd1\x88\x98V\x14@P"WP\xf3\xe3\xeaD\x08\xad\x869\xbf+\xe2\xeeH\xa7\n\x12\x07\xe0\xf1\xe7\xe0]
+PASSED tests/test_smart_open.py::test_s3_disable_compression[s3://bucket/key.gz-.gz-\x1f\x8b\x08\x087'\x93`\x02\xffkey\x00\xbb\xb0\xf7\xc2V\x85\x8b\x8d\x17v_\xec\xbe\xd8qa\xef\xc5n\x85\x0b\x9b@\xfc\r\x17\xb6\lV\xb8\xb0\x05\xc8\xd8\x06R\xd1qa\xdf\xc5\x06 n\xbd\xb0\x03\x00\xa8\xcd3\xf43\x00\x00\x00]
+PASSED tests/test_smart_open.py::test_s3_disable_compression[s3://bucket/key.bz2-.bz2-BZh91AY&SY?\x07\x8f?\x00\x00\x13\x10J@\x00jHWK`\x00 \x001M2111\x06\x93CM4\xd1\x88\x98V\x14@P"WP\xf3\xe3\xeaD\x08\xad\x869\xbf+\xe2\xeeH\xa7\n\x12\x07\xe0\xf1\xe7\xe0]
+PASSED tests/test_smart_open.py::test_get_binary_mode[r-rb]
+PASSED tests/test_smart_open.py::test_get_binary_mode[r+-rb+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[rt-rb]
+PASSED tests/test_smart_open.py::test_get_binary_mode[rt+-rb+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[r+t-rb+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[w-wb]
+PASSED tests/test_smart_open.py::test_get_binary_mode[w+-wb+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[wt-wb]
+PASSED tests/test_smart_open.py::test_get_binary_mode[wt+-wb+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[w+t-wb+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[a-ab]
+PASSED tests/test_smart_open.py::test_get_binary_mode[a+-ab+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[at-ab]
+PASSED tests/test_smart_open.py::test_get_binary_mode[at+-ab+]
+PASSED tests/test_smart_open.py::test_get_binary_mode[a+t-ab+]
+PASSED tests/test_smart_open.py::test_get_binary_mode_bad[mode0]
+PASSED tests/test_smart_open.py::test_get_binary_mode_bad[mode1]
+PASSED tests/test_smart_open.py::test_get_binary_mode_bad[mode2]
+PASSED tests/test_smart_open.py::test_get_binary_mode_bad[mode3]
+PASSED tests/test_smart_open.py::test_get_binary_mode_bad[mode4]
+PASSED tests/test_smart_open.py::test_get_binary_mode_bad[mode5]
+PASSED tests/test_smart_open.py::test_backwards_compatibility_wrapper
+PASSED tests/test_smart_open.py::test_read_file_descriptor
+PASSED tests/test_smart_open.py::test_write_file_descriptor
+PASSED tests/test_smart_open.py::test_to_boto3
+PASSED tests/test_ssh.py::SSHOpen::test_open
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_key_filename
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_openssh_config
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_missing_port
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_override_port
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_override_port2
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_openssh_config_override_user
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_prefetch
+PASSED tests/test_ssh.py::SSHOpen::test_open_with_transport_params
+PASSED tests/test_ssh.py::SSHOpen::test_open_without_password
+PASSED tests/test_ssh.py::SSHOpen::test_open_without_prefetch
+PASSED tests/test_ssh.py::SSHOpen::test_percent_encoding
+PASSED tests/test_ssh.py::SSHOpen::test_reconnect_after_session_timeout
+PASSED tests/test_transport.py::TransportTest::test_registry_errors_get_transport_for_module_with_missing_deps
+PASSED tests/test_transport.py::TransportTest::test_registry_errors_on_double_register_scheme
+PASSED tests/test_transport.py::TransportTest::test_registry_requires_declared_schemes
+PASSED tests/test_utils.py::test_clamp[5-0-10-5]
+PASSED tests/test_utils.py::test_clamp[11-0-10-10]
+PASSED tests/test_utils.py::test_clamp[-1-0-10-0]
+PASSED tests/test_utils.py::test_clamp[10-0-None-10]
+PASSED tests/test_utils.py::test_clamp[-10-0-None-0]
+PASSED tests/test_utils.py::test_clamp_defaults[10-params0-10]
+PASSED tests/test_utils.py::test_clamp_defaults[-10-params1-0]
+PASSED tests/test_utils.py::test_clamp_defaults[-10-params2--5]
+PASSED tests/test_utils.py::test_clamp_defaults[10-params3-5]
+PASSED tests/test_utils.py::test_check_kwargs
+PASSED tests/test_utils.py::test_safe_urlsplit[s3://bucket/key-expected0]
+PASSED tests/test_utils.py::test_safe_urlsplit[s3://bucket/key?-expected1]
+PASSED tests/test_utils.py::test_safe_urlsplit[s3://bucket/???-expected2]
+PASSED tests/test_utils.py::test_safe_urlsplit[https://host/path?foo=bar-expected3]
+SKIPPED [1] tests/test_package.py:18: requires missing dependencies
+SKIPPED [1] tests/test_package.py:13: requires missing dependencies
+SKIPPED [1] tests/test_package.py:24: requires missing dependencies
+SKIPPED [1] tests/test_s3.py:127: The test case needs a Moto server running on the local 5000 port.
+FAILED tests/test_s3.py::ReaderTest::test_seek_current - AssertionError: {} != defaultdict(<class 'int'>, {'GetObject': 1})
+- {}
++ defaultdict(<class 'int'>, {'GetObject': 1})
+FAILED tests/test_s3.py::ReaderTest::test_seek_forward_within_buffer - AssertionError: {'GetObject': 1} != defaultdict(<class 'int'>, {'GetObject': 3})
+- {'GetObject': 1}
++ defaultdict(<class 'int'>, {'GetObject': 3})
+======= 2 failed, 415 passed, 4 skipped, 4 warnings in 144.38s (0:02:24) =======
+Updated 1 path from be14890
+SWE-rebench results:
+FAILED

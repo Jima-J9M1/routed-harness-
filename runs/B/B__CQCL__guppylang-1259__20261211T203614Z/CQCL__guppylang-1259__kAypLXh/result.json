@@ -1,0 +1,105 @@
+{
+    "id": "0f20f67b-5249-4b3c-8bf4-3f64f2481219",
+    "task_name": "swe-rebench/CQCL__guppylang-1259",
+    "trial_name": "CQCL__guppylang-1259__kAypLXh",
+    "trial_uri": "file:///Users/jima/Documents/10academy/week1/routed-harness/runs/B/B__CQCL__guppylang-1259__20261211T203614Z/CQCL__guppylang-1259__kAypLXh",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "CQCL__guppylang-1259",
+        "ref": "sha256:350df2822ad34cd9aaee1faf9334f64cd97a07c809678719c18650dc012d8392"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "8340b8b1281f9569c7b41a8486658523a78ceef62d48f735a7d0b68e06141774",
+    "config": {
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/CQCL__guppylang-1259",
+            "ref": "sha256:350df2822ad34cd9aaee1faf9334f64cd97a07c809678719c18650dc012d8392",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "CQCL__guppylang-1259__kAypLXh",
+        "trials_dir": "runs/B/B__CQCL__guppylang-1259__20261211T203614Z",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": 3.0,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "routed_pi:RoutedPi",
+            "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {}
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts_json": null,
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "job_id": "548e76e8-c1b6-4cc3-a177-c4098a0f7926"
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "provider": "nvidia"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 263231,
+        "n_cache_tokens": 223872,
+        "n_output_tokens": 4364,
+        "cost_usd": 0.002539735,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-12-11T20:36:28.972373Z",
+    "finished_at": "2026-12-11T20:40:23.195147Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T20:36:29.027818Z",
+        "finished_at": "2026-12-11T20:36:35.016280Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T20:36:35.016444Z",
+        "finished_at": "2026-12-11T20:39:01.794824Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T20:39:01.796481Z",
+        "finished_at": "2026-12-11T20:40:09.583828Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T20:40:09.755341Z",
+        "finished_at": "2026-12-11T20:40:21.044045Z"
+    },
+    "step_results": null
+}

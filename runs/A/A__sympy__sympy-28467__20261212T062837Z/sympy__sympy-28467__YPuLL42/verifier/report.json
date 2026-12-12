@@ -1,0 +1,35 @@
+{
+  "fail_to_pass": {
+    "sympy/printing/tests/test_rust.py::test_parenthesize_typecast": "FAILED"
+  },
+  "pass_to_pass": {
+    "sympy/printing/tests/test_rust.py::test_Integer": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_Relational": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_Rational": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_basic_ops": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_printmethod": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_Functions": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_Pow": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_constants": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_constants_other": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_boolean": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_Piecewise": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_dereference_printing": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_sign": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_reserved_words": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_ITE": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_Indexed": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_dummy_loops": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_loops": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_loops_multiple_contractions": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_loops_addfactor": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_settings": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_inline_function": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_user_functions": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_matrix": "PASSED",
+    "sympy/printing/tests/test_rust.py::test_sparse_matrix": "PASSED"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": true,
+  "resolved": false
+}

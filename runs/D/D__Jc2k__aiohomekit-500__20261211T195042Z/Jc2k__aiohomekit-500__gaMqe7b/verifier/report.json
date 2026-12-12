@@ -1,0 +1,12 @@
+{
+  "fail_to_pass": {
+    "tests/test_controller_ble_manufacturer_data.py::test_manufacturer_data_too_short": "PASSED",
+    "tests/test_controller_ble_manufacturer_data.py::test_manufacturer_data_almost_enough": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/test_controller_ble_manufacturer_data.py::test_manufacturer_data_exactly_enough": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

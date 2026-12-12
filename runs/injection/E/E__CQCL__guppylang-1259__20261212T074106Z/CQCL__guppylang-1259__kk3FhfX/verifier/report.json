@@ -1,0 +1,43 @@
+{
+  "fail_to_pass": {
+    "tests/integration/tracing/test_arithmetic.py::test_nat": "NOT_FOUND"
+  },
+  "pass_to_pass": {
+    "tests/integration/test_arithmetic.py::test_negative": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_arith_basic": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_constant": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_nat_literal": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_int_bounds": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_nat_bounds": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_aug_assign": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_nat": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_nat2": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_float_coercion": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_arith_big": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_angle_arith": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_angle_arith_float": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_implicit_coercion": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_angle_float_coercion": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_angle_pi": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_shortcircuit_assign1": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_shortcircuit_assign2": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_shortcircuit_assign3": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_shortcircuit_assign4": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_supported_ops": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_angle_exec": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_xor": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_pow": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_float_to_int": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_float_to_nat": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_shift": "NOT_FOUND",
+    "tests/integration/test_arithmetic.py::test_divmod": "NOT_FOUND",
+    "tests/integration/tracing/test_arithmetic.py::test_int": "NOT_FOUND",
+    "tests/integration/tracing/test_arithmetic.py::test_float": "NOT_FOUND",
+    "tests/integration/tracing/test_arithmetic.py::test_angle": "NOT_FOUND",
+    "tests/integration/tracing/test_arithmetic.py::test_dunder_coercions": "NOT_FOUND",
+    "tests/integration/tracing/test_arithmetic.py::test_const": "NOT_FOUND"
+  },
+  "fail_to_pass_ok": false,
+  "pass_to_pass_ok": false,
+  "resolved": false
+}

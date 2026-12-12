@@ -1,0 +1,51 @@
+{
+    "task": {
+        "path": null,
+        "git_url": null,
+        "git_commit_id": null,
+        "name": "swe-rebench/BrianPugh__cyclopts-701",
+        "ref": "sha256:d9e7dc3b0d5a5b56d2c9ead87fe6e9a23fe3df1724faae85dcb0a13d58107c4e",
+        "overwrite": false,
+        "download_dir": null,
+        "source": "swe-rebench/swe-rebench-leaderboard"
+    },
+    "trial_name": "BrianPugh__cyclopts-701__8rgPSpZ",
+    "trials_dir": "runs/injection/E/E__BrianPugh__cyclopts-701__20261212T082132Z",
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": 3.0,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+        "name": null,
+        "import_path": "routed_pi:RoutedPi",
+        "model_name": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+        "override_timeout_sec": null,
+        "override_setup_timeout_sec": null,
+        "max_timeout_sec": null,
+        "kwargs": {},
+        "env": {}
+    },
+    "environment": {
+        "type": "docker",
+        "import_path": null,
+        "force_build": false,
+        "delete": true,
+        "override_cpus": null,
+        "override_memory_mb": null,
+        "override_storage_mb": null,
+        "override_gpus": null,
+        "suppress_override_warnings": false,
+        "mounts_json": null,
+        "env": {},
+        "kwargs": {}
+    },
+    "verifier": {
+        "override_timeout_sec": null,
+        "max_timeout_sec": null,
+        "env": {},
+        "disable": false
+    },
+    "artifacts": [],
+    "job_id": "132a71ee-850d-45fe-86de-842b7bd449d8"
+}

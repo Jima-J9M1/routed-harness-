@@ -1,0 +1,1 @@
+{"ev": "outcome", "config": "A", "task": "PlasmaControl__DESC-1901", "trial": "PlasmaControl__DESC-1901__PXBYSFs", "job": "A__PlasmaControl__DESC-1901__20261211T195705Z", "reward": null, "exception": "EnvironmentStartTimeoutError", "run_dir": "runs/A/A__PlasmaControl__DESC-1901__20261211T195705Z/PlasmaControl__DESC-1901__PXBYSFs"}
